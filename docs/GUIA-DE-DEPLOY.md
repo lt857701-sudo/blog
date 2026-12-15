@@ -2,7 +2,7 @@
 
 ## 1. Preparar o repositório no GitHub
 
-1. Garanta que todos os arquivos validados (incluindo `package-lock.json`, `vercel.json`, `public/img/`, `public/og-default.png`, `public/llms.txt`, `public/robots.txt` e `.github/`) estejam versionados na branch principal `main`. `_referencia/`, `.env*`, `node_modules/` e `dist/` não entram no repositório.
+1. Garanta que todos os arquivos validados (incluindo `package-lock.json`, `vercel.json`, `public/img/`, `public/og-default.webp`, `public/logo-treezy.png`, `public/apple-touch-icon.png`, `public/llms.txt`, `public/robots.txt` e `.github/`) estejam versionados na branch principal `main`. `_referencia/`, `.env*`, `node_modules/` e `dist/` não entram no repositório.
 2. Comandos para envio inicial:
 
 ```bash
@@ -26,7 +26,7 @@ A cada `git push` ou Pull Request para `main`, o workflow `.github/workflows/val
    - **Build Command**: `npm run build`
    - **Output Directory**: `dist`
 3. A única função serverless é `api/gone.js`, publicada automaticamente pela Vercel em `/api/gone` e usada pelos rewrites de 410 das rotas antigas. Os 301/410 estão declarados em `vercel.json` (gerado por `npm run sync:redirects`).
-4. Todas as imagens estáticas referenciadas em Markdown (`/img/...`, `/og-default.png` e `/favicon.svg`) ficam dentro de `public/`.
+4. Todas as imagens estáticas referenciadas em Markdown (`/img/...`), a imagem OG padrão (`/og-default.webp`), os ícones (`/favicon.svg`, `/apple-touch-icon.png`, `/logo-treezy.png`) ficam dentro de `public/`.
 
 ## 3. Variáveis de ambiente (opcionais)
 
@@ -34,6 +34,7 @@ Nenhuma variável é obrigatória para o blog funcionar. Configure na Vercel (*S
 
 | Variável | Para que serve |
 | --- | --- |
+| `PUBLIC_GOOGLE_SITE_VERIFICATION` | Código de verificação da propriedade no Google Search Console. Quando configurado, injeta `<meta name="google-site-verification" content="...">` em todas as páginas. |
 | `PUBLIC_GA_ID` | ID do Google Analytics 4 (`G-XXXXXXXXXX`). O script só é carregado depois que o visitante autoriza "Análise e desempenho". |
 | `PUBLIC_ADSENSE_CLIENT` | Identificador do Google AdSense (`ca-pub-XXXXXXXXXXXXXXXX`). Ativa a meta `google-adsense-account`, o script do AdSense, a linha do `/ads.txt` e os espaços publicitários. |
 | `PUBLIC_ADSENSE_SLOT_ARTIGO` | ID numérico do bloco de anúncio exibido ao fim dos artigos. |
@@ -65,3 +66,15 @@ Nenhuma variável é obrigatória para o blog funcionar. Configure na Vercel (*S
 3. No GitHub (*Settings → Secrets and variables → Actions*), cadastre `VERCEL_DEPLOY_HOOK_URL` para habilitar o rebuild diário automático de conteúdos agendados (`.github/workflows/scheduled-build.yml`).
 4. Depois que o DNS estiver apontado, force um novo deploy de produção para a Vercel atribuir os domínios e emitir o certificado HTTPS.
 5. Valide no domínio real: `https://treezy.com.br/` (200), `https://www.treezy.com.br/` (308 → raiz), `/servicos/` e as 3 páginas de serviço (200), `/ads.txt`, `/robots.txt`, `/llms.txt`, `/sitemap-index.xml`, `/rss.xml` e os 301/410 descritos em `docs/MAPA-DE-PAGINAS.md`.
+
+## 6. Google Search Console (indexação)
+
+1. Acesse o [Google Search Console](https://search.google.com/search-console) com a conta Google responsável pelo site e adicione a propriedade do tipo **Prefixo do URL**: `https://treezy.com.br/`.
+2. Escolha a verificação por **Tag HTML**. Copie apenas o valor do atributo `content` (ex.: `abc123...`, sem aspas).
+3. Cadastre esse valor na Vercel como `PUBLIC_GOOGLE_SITE_VERIFICATION` (*Settings → Environment Variables*, em Production) e gere um novo deploy. O `<head>` de todas as páginas passará a incluir `<meta name="google-site-verification" content="...">`.
+4. Clique em **Verificar** no Search Console.
+5. Em **Sitemaps**, envie `https://treezy.com.br/sitemap-index.xml`.
+6. Use **Inspeção de URL** nas páginas principais (`/`, `/blog/`, `/servicos/` e nos 6 artigos) e clique em **Solicitar indexação**.
+7. Alternativa sem variável: verificação por **Registro TXT** no Registro.br (adicione o TXT `google-site-verification=...` sem apagar o SPF existente).
+
+O site já entrega: `robots.txt` liberando busca (bloqueando só `/busca/` e `/api/`), `sitemap-index.xml`, canonicals, `meta robots` com `max-image-preview:large`, Open Graph/Twitter Card, JSON-LD (Organization, WebSite, BreadcrumbList, BlogPosting, Service, CollectionPage, ProfilePage, AboutPage), RSS e `llms.txt`.

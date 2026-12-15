@@ -53,7 +53,7 @@ Documento vivo da reforma estrutural do portal. Atualizar o status de cada fase 
 ### Fase 3 — SEO técnico completo
 - [ ] `SEO.astro`: `robots` com `max-image-preview:large`, `theme-color`, `og:image:width/height/type`, `twitter:image:alt`, verification tags, vínculo `article:section/tag`, `author`.
 - [ ] `lib/seo.ts`: Organization com `sameAs` e logo real; Article com `publisher.logo` + `isPartOf`; `Person` nas páginas de autor; `CollectionPage`/`ItemList` em listagens; `FAQPage` onde houver FAQ real; `WebPage` institucional.
-- [ ] Otimizar `public/og-default.png` (hoje 1,1 MB) para PNG/JPG 1200×630 com ~100 KB e gerar `logo-treezy.png` + `apple-touch-icon.png`.
+- [x] Otimizar `og-default` para WebP 1200×630 (~47 KB) e gerar `logo-treezy.png` (512×512) + `apple-touch-icon.png` (180×180).
 - [ ] Dimensões (`width`/`height`), `loading` e `decoding` em todas as imagens; `fetchpriority="high"` no hero; `preload` do LCP.
 - [ ] `public/site.webmanifest` + `theme-color`.
 - [ ] Fontes: avaliar auto-hospedagem (Fontsource) para eliminar requisições ao Google Fonts e melhorar LCP/privacidade.

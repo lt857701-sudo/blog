@@ -1,5 +1,7 @@
 import site from '../data/site.json';
 
+const logoPath = '/logo-treezy.png';
+
 export function buildCanonicalUrl(pathname: string, siteUrl = site.url): string {
   const base = siteUrl.replace(/\/+$/, '');
   if (!pathname || pathname === '/') {
@@ -22,9 +24,9 @@ export function buildOrganizationJsonLd(params?: { services?: Array<{ name: stri
     url: buildCanonicalUrl('/'),
     logo: {
       '@type': 'ImageObject',
-      url: absUrl(site.ogImagemPadrao),
-      width: 1200,
-      height: 630,
+      url: absUrl(logoPath),
+      width: 512,
+      height: 512,
     },
     description: site.descricao,
     publishingPrinciples: buildCanonicalUrl('/politica-editorial/'),
@@ -66,9 +68,9 @@ export function buildServiceJsonLd(params: {
       url: buildCanonicalUrl('/'),
       logo: {
         '@type': 'ImageObject',
-        url: absUrl(site.ogImagemPadrao),
-        width: 1200,
-        height: 630,
+        url: absUrl(logoPath),
+        width: 512,
+        height: 512,
       },
     },
   };
@@ -146,9 +148,9 @@ export function buildArticleJsonLd(params: {
       name: site.nome,
       logo: {
         '@type': 'ImageObject',
-        url: absUrl(site.ogImagemPadrao),
-        width: 1200,
-        height: 630,
+        url: absUrl(logoPath),
+        width: 512,
+        height: 512,
       },
     },
     isPartOf: {

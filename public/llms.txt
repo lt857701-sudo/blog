@@ -4,31 +4,40 @@
 
 ## Páginas principais
 
-- [Início](https://treezy.com.br/): destaques, últimos artigos e categorias do blog.
+- [Início](https://treezy.com.br/): destaques, últimos artigos, serviços e categorias do blog.
 - [Blog](https://treezy.com.br/blog/): todos os artigos publicados em ordem de publicação.
+- [Serviços](https://treezy.com.br/servicos/): criação de sites, CRM e sistemas sob medida e automação com IA para empresas.
+- [Patrocinados](https://treezy.com.br/patrocinados/): como funciona o espaço patrocinado identificado do Treezy e patrocinadores ativos.
 - [Autores](https://treezy.com.br/autores/): quem escreve e revisa o conteúdo.
 - [Sobre](https://treezy.com.br/sobre/): o que é o Treezy, temas cobertos e método de produção.
 - [Política editorial](https://treezy.com.br/politica-editorial/): critérios de apuração, fontes, uso de IA, correções e publicidade.
-- [Contato](https://treezy.com.br/contato/): canais editoriais e de privacidade (sem formulários).
-- [Feed RSS](https://treezy.com.br/rss.xml): artigos publicados em XML.
+- [Contato](https://treezy.com.br/contato/): canais editoriais, comerciais e de privacidade.
+- [Feed RSS (página)](https://treezy.com.br/feed/): como assinar o feed do Treezy.
+- [Feed RSS (XML)](https://treezy.com.br/rss.xml): artigos publicados em XML.
+
+## Serviços
+
+- [Criação de sites](https://treezy.com.br/servicos/criacao-de-sites/): sites institucionais, landing pages e páginas de serviço rápidas, responsivas e preparadas para SEO.
+- [CRM e sistemas](https://treezy.com.br/servicos/crm-e-sistemas/): sistemas web sob medida para organizar leads, clientes, tarefas e relatórios.
+- [Automação com IA](https://treezy.com.br/servicos/automacao-com-ia/): integrações entre sistemas, atendimento com agentes de IA e supervisão humana.
 
 ## Categorias
 
-- [SEO e Marketing Digital](https://treezy.com.br/blog/seo-marketing-digital/): SEO técnico, conteúdo, analytics e conversão.
-- [Links e Redes Sociais](https://treezy.com.br/blog/links-redes-sociais/): parâmetros UTM, link na bio, QR Code e WhatsApp.
+- [SEO e Marketing Digital](https://treezy.com.br/blog/seo-marketing-digital/): SEO técnico, GEO/AEO, conteúdo, analytics e conversão.
+- [Links e Redes Sociais](https://treezy.com.br/blog/links-redes-sociais/): link na bio, link do WhatsApp, parâmetros UTM, QR Code e redes sociais.
 - [Tecnologia e Desenvolvimento](https://treezy.com.br/blog/tecnologia-desenvolvimento/): web, DNS, segurança, Core Web Vitals e imagens WebP.
-- [Produtividade Digital](https://treezy.com.br/blog/produtividade-digital/): senhas seguras, acessos, organização e automação pessoal.
-- [Inteligência Artificial](https://treezy.com.br/blog/inteligencia-artificial/): automação com IA, supervisão humana, privacidade e análise crítica.
-- [Negócios Digitais](https://treezy.com.br/blog/negocios-digitais/): métricas, KPIs, operação e sistemas.
+- [Produtividade Digital](https://treezy.com.br/blog/produtividade-digital/): gerenciador de senhas, acessos seguros, organização e automação pessoal.
+- [Inteligência Artificial](https://treezy.com.br/blog/inteligencia-artificial/): agentes de IA no WhatsApp, automação com IA, supervisão humana e privacidade.
+- [Negócios Digitais](https://treezy.com.br/blog/negocios-digitais/): CRM para pequenas empresas, vendas, operação e sistemas.
 
 ## Artigos publicados
 
-- [Checklist de SEO técnico antes de publicar um site novo](https://treezy.com.br/blog/checklist-seo-tecnico-publicacao/): 12 verificações de rastreamento, indexação, canonical, sitemap, dados estruturados e Core Web Vitals.
-- [Parâmetros UTM: o que são e como padronizar seus links](https://treezy.com.br/blog/como-padronizar-parametros-utm/): utm_source, utm_medium, utm_campaign, regras de padronização e leitura no GA4.
-- [Imagens WebP e Core Web Vitals: o que impacta o carregamento](https://treezy.com.br/blog/imagens-webp-e-core-web-vitals/): LCP, INP, CLS, WebP, dimensões explícitas e carregamento preguiçoso.
-- [Senhas seguras: boas práticas para criar e guardar em equipes](https://treezy.com.br/blog/boas-praticas-para-senhas-e-acessos/): comprimento, gerenciador de senhas, 2FA e privilégio mínimo.
-- [Automação com IA em processos internos: onde manter supervisão humana](https://treezy.com.br/blog/automacao-e-ia-com-supervisao-humana/): onde automatizar, onde revisar e como tratar privacidade.
-- [Métricas e KPIs para negócios digitais: o que acompanhar](https://treezy.com.br/blog/metricas-essenciais-para-negocios-digitais/): aquisição, conversão, tempo de resposta e retenção.
+- [Como aparecer no ChatGPT e no Google AI Overviews](https://treezy.com.br/blog/como-aparecer-no-chatgpt/): guia prático de GEO e AEO, rastreadores de IA, dados estruturados e como medir citações.
+- [Link na bio e link do WhatsApp: como criar, organizar e medir](https://treezy.com.br/blog/link-na-bio-e-link-do-whatsapp/): formato wa.me, mensagem pronta, links do Instagram, parâmetros UTM e medição.
+- [Core Web Vitals em 2026: como melhorar LCP, INP e CLS](https://treezy.com.br/blog/core-web-vitals-como-melhorar/): faixas boas das métricas, dados de campo (CrUX) e plano prático de otimização.
+- [Gerenciador de senhas: como escolher e usar com segurança](https://treezy.com.br/blog/gerenciador-de-senhas/): como funciona a criptografia, opções gratuitas e pagas, passkeys, 2FA e configuração em 7 passos.
+- [Agente de IA no WhatsApp: como funciona e como aplicar](https://treezy.com.br/blog/agente-de-ia-no-whatsapp/): API oficial versus alternativas, o que automatizar, supervisão humana e LGPD.
+- [CRM para pequenas empresas: como escolher e implantar](https://treezy.com.br/blog/crm-para-pequenas-empresas/): quando sair da planilha, CRM pronto versus sob medida, implantação em 7 passos e privacidade.
 
 ## Privacidade e cookies
 
@@ -38,6 +47,6 @@
 
 ## Observações
 
-- O site não tem login, cadastro, comentários nem formulários de contato.
-- Estatísticas de audiência e anúncios (quando configurados) dependem de consentimento do visitante.
-- Conteúdo educativo: não constitui garantia de resultados em campanhas, rankings ou segurança.
+- O site não tem login, cadastro nem comentários.
+- Estatísticas de audiência e anúncios (quando configurados) dependem de consentimento do visitante (LGPD e Google Consent Mode v2).
+- Conteúdo educativo e informativo: não constitui garantia de resultados em campanhas, rankings ou segurança.

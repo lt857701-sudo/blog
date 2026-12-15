@@ -34,6 +34,7 @@ const {
 
 const adsenseClient = (import.meta.env.PUBLIC_ADSENSE_CLIENT || '').trim();
 const adsenseEnabled = /^ca-pub-\d{16}$/.test(adsenseClient);
+const googleVerification = (import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION || '').trim();
 
 const canonicalUrl = canonical || buildCanonicalUrl(Astro.url.pathname);
 const absImage = image.startsWith('http')
@@ -51,6 +52,7 @@ const ldArray = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ) : (
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 )}
+{googleVerification && <meta name="google-site-verification" content={googleVerification} />}
 {adsenseEnabled && <meta name="google-adsense-account" content={adsenseClient} />}
 
 <meta property="og:locale" content="pt_BR" />
