@@ -2,62 +2,77 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import meuIpHandler from './api/meu-ip.js';
+import goneHandler from './api/gone.js';
+import { createLegacyMatcher } from './scripts/lib/legado.mjs';
 
-function devApiMeuIpPlugin() {
+function devLegadoPlugin() {
   return {
-    name: 'treezy-dev-meu-ip',
+    name: 'treezy-dev-legado',
     configureServer(server) {
-      server.middlewares.use('/api/meu-ip', (req, res) => {
-        meuIpHandler(req, res);
-      });
+      let match;
+      try {
+        match = createLegacyMatcher();
+      } catch (err) {
+        console.warn(`[dev-legado] ${err.message}`);
+        return;
+      }
+
+      const middleware = (req, res, next) => {
+        if (!req.url || (req.method !== 'GET' && req.method !== 'HEAD')) return next();
+
+        let pathname;
+        try {
+          pathname = new URL(req.url, 'http://localhost').pathname;
+        } catch {
+          return next();
+        }
+
+        const result = match(pathname);
+        if (!result) return next();
+
+        if (result.type === 'redirect') {
+          res.statusCode = result.statusCode || 301;
+          res.setHeader('Location', result.destination);
+          res.end();
+          return;
+        }
+
+        if (result.type === 'gone') {
+          goneHandler(req, res);
+          return;
+        }
+
+        next();
+      };
+
+      // Roda depois que o Astro instala os middlewares internos (inclusive o de
+      // trailingSlash) e entra no topo da pilha, para o dev reproduzir a Vercel.
+      return () => {
+        server.middlewares.stack.unshift({ route: '', handle: middleware });
+      };
     },
   };
 }
 
-function getPublishedSlugsAndTaxonomies() {
-  const root = process.cwd();
-  const readDir = (col) => {
-    const dir = path.join(root, 'src', 'content', col);
-    if (!fs.existsSync(dir)) return [];
-    return fs
-      .readdirSync(dir)
-      .filter((f) => f.endsWith('.md') && !f.startsWith('_'))
-      .map((f) => fs.readFileSync(path.join(dir, f), 'utf8'));
-  };
-
-  const isDraft = (raw) => /\nrascunho:\s*true\b/.test(raw);
-  const getField = (raw, key) => {
-    const m = raw.match(new RegExp(`\\n${key}:\\s*["']?([^\\n"']+)["']?`));
-    return m ? m[1].trim() : '';
-  };
-
-  const blogRaw = readDir('blog').filter((r) => !isDraft(r));
-  const novidadesRaw = readDir('novidades').filter((r) => !isDraft(r));
-  const parceirosRaw = readDir('parceiros').filter(
-    (r) => !isDraft(r) && /\nautorizado:\s*true\b/.test(r)
-  );
-  const toolsRaw = readDir('ferramentas').filter(
-    (r) => !isDraft(r) && /\nstatus:\s*["']?ativa["']?\b/.test(r)
-  );
-
-  return {
-    hasNovidades: novidadesRaw.length > 0,
-    hasParceiros: parceirosRaw.length > 0,
-    activeBlogCategories: new Set(blogRaw.map((r) => getField(r, 'categoria')).filter(Boolean)),
-    activeToolGroups: new Set(toolsRaw.map((r) => getField(r, 'grupo')).filter(Boolean)),
-  };
+function getActiveBlogCategories() {
+  const dir = path.join(process.cwd(), 'src', 'content', 'blog');
+  if (!fs.existsSync(dir)) return new Set();
+  const ativas = new Set();
+  for (const file of fs.readdirSync(dir)) {
+    if (!file.endsWith('.md') || file.startsWith('_')) continue;
+    const raw = fs.readFileSync(path.join(dir, file), 'utf8');
+    if (/\nrascunho:\s*true\b/.test(raw)) continue;
+    const m = raw.match(/\ncategoria:\s*["']?([^\n"']+)["']?/);
+    if (m) ativas.add(m[1].trim());
+  }
+  return ativas;
 }
 
 const blogCategories = JSON.parse(
   fs.readFileSync(path.join(process.cwd(), 'src', 'data', 'categorias-blog.json'), 'utf8')
 ).map((c) => c.slug);
 
-const toolGroups = JSON.parse(
-  fs.readFileSync(path.join(process.cwd(), 'src', 'data', 'categorias-ferramentas.json'), 'utf8')
-).map((g) => g.slug);
-
-const seoState = getPublishedSlugsAndTaxonomies();
+const activeBlogCategories = getActiveBlogCategories();
 
 export default defineConfig({
   site: 'https://treezy.com.br',
@@ -70,19 +85,8 @@ export default defineConfig({
         if (pathname === '/busca/' || pathname === '/404/' || pathname === '/404.html') {
           return false;
         }
-        if (pathname === '/novidades/' && !seoState.hasNovidades) {
-          return false;
-        }
-        if (pathname === '/empresas-parceiras/' && !seoState.hasParceiros) {
-          return false;
-        }
         for (const cat of blogCategories) {
-          if (pathname === `/blog/${cat}/` && !seoState.activeBlogCategories.has(cat)) {
-            return false;
-          }
-        }
-        for (const grp of toolGroups) {
-          if (pathname === `/ferramentas/${grp}/` && !seoState.activeToolGroups.has(grp)) {
+          if (pathname === `/blog/${cat}/` && !activeBlogCategories.has(cat)) {
             return false;
           }
         }
@@ -91,6 +95,6 @@ export default defineConfig({
     }),
   ],
   vite: {
-    plugins: [devApiMeuIpPlugin()],
+    plugins: [devLegadoPlugin()],
   },
 });

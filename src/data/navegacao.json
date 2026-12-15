@@ -1,26 +1,23 @@
 {
   "principal": [
-    { "id": "inicio", "label": "Início", "href": "/", "ocultarSeVazio": null },
-    { "id": "blog", "label": "Blog", "href": "/blog/", "ocultarSeVazio": null },
-    { "id": "ferramentas", "label": "Ferramentas", "href": "/ferramentas/", "ocultarSeVazio": null },
-    { "id": "solucoes", "label": "Soluções", "href": "/solucoes/", "ocultarSeVazio": null },
-    { "id": "novidades", "label": "Novidades", "href": "/novidades/", "ocultarSeVazio": "novidades" },
-    { "id": "parceiras", "label": "Empresas parceiras", "href": "/empresas-parceiras/", "ocultarSeVazio": "parceiros" },
-    { "id": "anuncie", "label": "Anuncie no Treezy", "href": "/anuncie/", "ocultarSeVazio": null }
+    { "id": "inicio", "label": "Início", "href": "/" },
+    { "id": "blog", "label": "Blog", "href": "/blog/" },
+    { "id": "servicos", "label": "Serviços", "href": "/servicos/" },
+    { "id": "patrocinados", "label": "Patrocinados", "href": "/patrocinados/" },
+    { "id": "sobre", "label": "Sobre", "href": "/sobre/" },
+    { "id": "contato", "label": "Contato", "href": "/contato/" }
   ],
   "rodape": {
     "explorar": [
-      { "label": "Blog", "href": "/blog/", "ocultarSeVazio": null },
-      { "label": "Ferramentas", "href": "/ferramentas/", "ocultarSeVazio": null },
-      { "label": "Soluções", "href": "/solucoes/", "ocultarSeVazio": null },
-      { "label": "Novidades", "href": "/novidades/", "ocultarSeVazio": "novidades" },
-      { "label": "Empresas parceiras", "href": "/empresas-parceiras/", "ocultarSeVazio": "parceiros" },
-      { "label": "Anuncie no Treezy", "href": "/anuncie/", "ocultarSeVazio": null }
+      { "label": "Serviços", "href": "/servicos/" },
+      { "label": "Patrocinados", "href": "/patrocinados/" },
+      { "label": "Blog", "href": "/blog/" },
+      { "label": "Autores", "href": "/autores/" },
+      { "label": "Feed RSS", "href": "/feed/" }
     ],
     "institucional": [
       { "label": "Sobre", "href": "/sobre/" },
       { "label": "Contato", "href": "/contato/" },
-      { "label": "Autores", "href": "/autores/" },
       { "label": "Política editorial", "href": "/politica-editorial/" }
     ],
     "legal": [

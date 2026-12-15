@@ -6,17 +6,18 @@ const breadcrumbs = [{ label: 'Início', href: '/' }, { label: 'Busca' }];
 ---
 
 <Pagina
-  title="Busca — Treezy"
-  description="Pesquise artigos, ferramentas digitais, soluções e páginas no portal Treezy."
+  title="Busca no Treezy — encontre artigos e guias"
+  description="Pesquise por tema nos artigos do blog Treezy: SEO, marketing digital, inteligência artificial, produtividade e negócios digitais."
   noindex={true}
   breadcrumbs={breadcrumbs}
   jsonLd={buildBreadcrumbJsonLd(breadcrumbs)}
 >
   <section class="s">
-    <div class="w article-wrap">
-      <h1>Buscar no Treezy</h1>
+    <div class="w article-wrap" style="margin: 0 auto;">
+      <p class="hero-eyebrow">Busca no blog</p>
+      <h1>Buscar no blog Treezy</h1>
       <p class="lead" style="margin: 10px 0 20px;">
-        Pesquise artigos, ferramentas digitais, soluções e páginas institucionais.
+        Digite um tema ou palavra-chave para encontrar artigos, guias e páginas institucionais.
       </p>
 
       <form id="page-search-form" style="display: flex; gap: 10px; flex-wrap: wrap;" role="search">
@@ -25,7 +26,7 @@ const breadcrumbs = [{ label: 'Início', href: '/' }, { label: 'Busca' }];
           id="page-search-input"
           name="q"
           type="search"
-          placeholder="Digite um tema, ferramenta ou solução..."
+          placeholder="Ex.: parâmetros UTM, Core Web Vitals, senhas seguras"
           style="flex: 1 1 280px;"
         />
         <button type="submit" class="btn">Buscar</button>
@@ -73,7 +74,7 @@ const breadcrumbs = [{ label: 'Início', href: '/' }, { label: 'Busca' }];
     if (!statusEl || !resultsEl) return;
     const term = query.trim();
     if (!term) {
-      statusEl.textContent = 'Digite um termo para pesquisar no conteúdo publicado.';
+      statusEl.textContent = 'Digite um tema ou palavra-chave para pesquisar no blog.';
       resultsEl.innerHTML = '';
       return;
     }
@@ -83,19 +84,19 @@ const breadcrumbs = [{ label: 'Início', href: '/' }, { label: 'Busca' }];
 
     if (!client) {
       statusEl.textContent =
-        'O índice de busca estática (Pagefind) é gerado após o comando de build (npm run build).';
+        'A busca estática (Pagefind) é gerada no build de produção (npm run build). Rode o build para testar localmente.';
       resultsEl.innerHTML = '';
       return;
     }
 
     const search = await client.search(term);
     if (!search.results.length) {
-      statusEl.textContent = `Nenhum resultado encontrado para “${term}”.`;
+      statusEl.textContent = `Nenhum resultado encontrado para "${term}". Tente um termo mais curto ou veja as categorias do blog.`;
       resultsEl.innerHTML = '';
       return;
     }
 
-    statusEl.textContent = `${search.results.length} resultado(s) para “${term}”.`;
+    statusEl.textContent = `${search.results.length} resultado(s) para "${term}".`;
     const slice = search.results.slice(0, 15);
     const items = await Promise.all(slice.map((r) => r.data()));
 

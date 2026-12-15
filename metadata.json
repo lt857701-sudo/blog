@@ -1,6 +1,0 @@
-{
-  "name": "Treezy",
-  "description": "Portal de tecnologia, marketing, negócios e soluções digitais.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}

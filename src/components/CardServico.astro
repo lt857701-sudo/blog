@@ -1,0 +1,19 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+export interface Props {
+  entry: CollectionEntry<'servicos'>;
+  index?: number;
+}
+
+const { entry, index } = Astro.props;
+---
+
+<a class="card" href={`/servicos/${entry.id}/`}>
+  {typeof index === 'number' && (
+    <p class="cat-index">{String(index + 1).padStart(2, '0')}</p>
+  )}
+  <h3 style="margin-top: 2px;">{entry.data.titulo}</h3>
+  <p>{entry.data.resumo}</p>
+  <p class="kicker" style="margin-top: 12px;">Ver escopo →</p>
+</a>

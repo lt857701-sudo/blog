@@ -1,49 +1,75 @@
 # Design System: Treezy
 
-**Referências aplicadas:** Layouts editoriais modernos claros (revista digital e jornal modular) e diretrizes `stitch-skills` (`taste-design` + `design-md`).
+**Direção (unslop):** editorial, quente, preciso. O Treezy é um blog independente brasileiro sobre SEO, marketing, IA e negócios digitais que também vende sites, CRM e automação. O mundo visual vem da mesa de leitura em luz natural: papel, pedra travertino, linho, tinta e folhagem — os mesmos materiais da foto da hero. Créditos da metodologia: unslop, de Damir Sokolovsky (@heydamir), CC BY 4.0.
 
-## 1. Visual Theme & Atmosphere
-Portal editorial e central de utilitários digitais com estética de revista contemporânea clara ("Gallery-Airy Editorial Light"): superfícies brancas puras sobre fundo neutro suave, fotografia editorial em destaque, hierarquia tipográfica geométrica de leitura confortável e contraste nítido sem blocos pretos ou gradientes neon.
+- **Produto:** conteúdo prático e serviços digitais para negócios, em português.
+- **Caráter:** editorial, quente, preciso.
+- **Mundo:** mesa de leitura — papel, travertino, tinta e verde de folhagem.
+- **Momentos:** a foto nítida da hero com os cards de vidro; as capas dos artigos; a tipografia serifada nos títulos.
+- **Assinatura:** quadrado de 6px antes dos rótulos de seção/eyebrow e a régua fina abaixo dos cabeçalhos de seção (`.section-head--rule`).
 
-## 2. Color Palette & Roles
-- **Canvas Off-White** (`#F7F8FA`) — Fundo base das faixas alternadas e respiro estrutural.
-- **Pure Editorial Surface** (`#FFFFFF`) — Superfície principal dos cartões, cabeçalho e área de leitura.
-- **Soft Slate Surface** (`#F1F3F6`) — Fundo discreto de busca, mini-ícones e rodapé claro.
-- **Deep Graphite Ink** (`#111827`) — Títulos principais, texto de alta prioridade e marca tipográfica.
-- **Editorial Body Slate** (`#4B5563`) — Parágrafos, resumos e corpo dos artigos (`max-width: 70ch`).
-- **Muted Zinc Meta** (`#6B7280`) — Datas, tempo de leitura, autores e legendas.
-- **Whisper Hairline Border** (`#E5E7EB`) — Bordas sutis de `1px` nos cartões e divisores de seção.
-- **Editorial Indigo** (`#4338CA` / hover `#3730A3`, soft tint `#EEF2FF`) — Único destaque de marca para botões principais, tags de categoria, foco e links ativos (saturação calibrada, sem roxo neon ou verde/preto sintético).
-- **Sponsored Amber Disclosure** (`#92400E` sobre `#FFFBEB`, borda `#D97706`) — Reservado exclusivamente para identificação transparente de publicidade e conteúdo patrocinado.
+## 1. Cores (rampa quente)
 
-## 3. Typography Rules
-- **Display & Headings:** `Plus Jakarta Sans` (700/800), `letter-spacing: -0.025em`, `text-wrap: balance`, escala fluida via `clamp()`.
-- **Body & UI:** `Plus Jakarta Sans` (400/500/600), entrelinha `1.65`, corpo mínimo `0.95rem–1rem`.
-- **Mono & Tabular Data:** `JetBrains Mono` (400/500), `font-variant-numeric: tabular-nums`, usada em índices (`01`–`06`), datas, tempos de leitura e saídas das ferramentas.
-- **Proibições:** Sem `Inter`, sem serifa genérica de sistema e sem emojis na interface.
+| Papel | Token | Valor |
+| :--- | :--- | :--- |
+| Fundo alternado | `--bg` | `#f6f2ea` |
+| Superfície / cartão | `--surface` | `#fdfbf7` |
+| Superfície elevada / suave | `--surface-soft` | `#f1ece2` |
+| Superfície de destaque | `--surface-tint` | `#e9e2d4` |
+| Tinta primária | `--ink` | `#1f1b16` |
+| Texto secundário | `--ink-body` | `#4f473c` |
+| Texto discreto / meta | `--ink-muted` | `#776d5f` |
+| **Acento único** (verde pinheiro) | `--brand` | `#35543f` (hover `#2b4534`) |
+| Hairline | `--border` | `rgba(31, 27, 22, 0.10)` |
+| Hairline forte | `--border-strong` | `rgba(31, 27, 22, 0.22)` |
+| Patrocinado | `--sponsored-*` | `#fbf4e4` / `#dfc08a` / `#7a5316` |
 
-## 4. Component Stylings
-- **Botões:** Cantos arredondados (`999px` em CTA de cabeçalho/chips de destaque e `10px` em ações de formulário), preenchimento sólido em Indigo Editorial (`#4338CA`) para ação principal, borda neutra sutil para ação secundária, resposta tátil de `-1px` no clique e zero brilho neon externo.
-- **Cartões Editoriais:** Cantos arredondados suaves (`16px` nos destaques e `14px` nos artigos e ferramentas), borda `1px` (`#E5E7EB`), sombra difusa sutil (`0 6px 24px -12px rgba(17, 24, 39, 0.08)`), transição fluida em `transform` e `box-shadow` ao passar o ponteiro.
-- **Hero Showcase:** Painel fotográfico arredondado (`20px`) dentro do container principal, com leitura editorial limpa à esquerda sobre véu graduado discreto e dock branco inferior direito exibindo prévias clicáveis das matérias em destaque (inspiração direta de Typiq e Binduz).
-- **Tags de Categoria:** Chip compacto de texto nítido (`#EEF2FF` / `#4338CA`, `6px` de raio) acima do título do artigo, sem excesso de ornamentos.
-- **Inputs e Formulários:** Rótulo acima do campo, borda `#D1D5DB`, anel de foco Indigo suave e mensagens de validação inline abaixo do botão.
+- Sem gradientes de matiz, sem texto em gradiente, sem glows coloridos, sem lavanda/índigo.
+- O acento aparece em poucos lugares: botão primário, links, rubrica de categoria/seção, foco e seleção. O resto é tinta sobre papel.
+- O rodapé usa `#f0ebe0` com tinta; não há áreas escuras no chrome.
+- Exceção deliberada: a foto da hero e os dois cards de vidro (pedido explícito do responsável), com tinta escura translúcida e texto branco.
 
-## 5. Layout Principles
-- **Contenção Máxima:** Container centrado em `1220px` com `24px` de respiro lateral e colapso total para coluna única abaixo de `768px`.
-- **Ritmo Editorial Assimétrico:**
-  1. **Hero Showcase** widescreen arredondado com mini-dock de matérias em destaque.
-  2. **Em Alta / Destaques (Bento assimétrico):** Card principal em destaque à esquerda + lista compacta de cards horizontais à direita + filtros de categoria no cabeçalho da seção.
-  3. **Feed Principal + Barra Lateral Editorial (2 colunas 68/32):** Lista horizontal de artigos recentes à esquerda acompanhada de card institucional da redação, lista visual de categorias e ferramentas populares na barra lateral direita.
-  4. **Ferramentas Gratuitas & Soluções Empresariais:** Grade limpa clara com ícones discretos em `#EEF2FF` e numeração tabular.
-- **Zero Sobreposição Quebrada e Zero Dados Inventados:** Nenhum contador falso de visualizações, curtidas ou métricas inventadas.
+## 2. Tipografia
 
-## 6. Motion & Interaction
-- Transições suaves apenas com `transform`, `opacity`, `border-color` e `box-shadow` (`180ms–240ms cubic-bezier(0.16, 1, 0.3, 1)`), respeitando integralmente `prefers-reduced-motion: reduce`.
+- **Títulos (h1, h2, h3, wordmark do rodapé):** `Newsreader` (serifada editorial), peso 500, line-height 1.08–1.3. Hierarquia por tamanho e cor, não por peso.
+- **Interface e corpo:** `Instrument Sans` 400/500/600.
+- **Meta, índices e números:** `JetBrains Mono` 400 (tabular-nums).
+- **Rótulos:** caixa de frase, sem `text-transform: uppercase`, sem tracking largo; 12px, peso 600, cor de acento.
+- Sem pesos 700–900, sem itálico de ênfase, sem tracking negativo em texto pequeno (só em títulos grandes: h1 `-0.015em`, h2 `-0.01em`).
 
-## 7. Anti-Patterns (Banned)
-- Sem blocos pretos com verde neon.
-- Sem emojis na interface ou nos cards.
-- Sem fonte `Inter`.
-- Sem números inventados, depoimentos fictícios ou métricas falsas.
-- Sem quebra horizontal em dispositivos móveis (`375px` a `1440px`).
+## 3. Espaçamento, raios e profundidade
+
+- Grid de 4px em paddings, gaps e margens (seções 56px, hero 28–48px, cards 20px, controles 8–12px).
+- Raios: tags/chips 6–8px, botões e inputs 8px, cards 14px, painéis 20px. Nada de pílulas em botões, chips ou busca.
+- Profundidade: hairline de 1px e degraus de superfície; sem sombras coloridas. Sombra neutra suave só em elementos flutuantes (hero, banner de cookies).
+
+## 4. Componentes
+
+- **Botões:** primário em verde `--brand` (texto branco), secundário/outline transparente com hairline e tinta; `:active` com escala 0.98. Na hero, CTA secundário em vidro (`.btn--glass`).
+- **Cards editoriais:** fundo `--surface`, borda hairline, raio 14px, padding 20px, sem sombra. Hover só muda borda e fundo levemente (`#fbf8f2`), sem `translateY` e sem zoom na imagem.
+- **Rubrica de categoria (`.cat-tag`):** texto verde 12px/600, sem fundo de pílula.
+- **Filtros (`.filter-chip`):** raio 8px, borda hairline; ativo = tinta sólida com texto claro.
+- **Cabeçalho:** fundo `rgba(253,251,247,0.94)` com blur, hairline inferior; marca com tile verde 28px (raio 6px) + wordmark em Instrument Sans 600; nav em 500 com sublinhado verde no item ativo; busca em campo suave com raio 8px.
+- **Hero (home):** painel fotográfico `hero-portal.webp` sem overlay; dois cards de vidro (blur 24px + saturate 180%, tinta `rgba(28,24,18,0.4)`, brilho especular e realces internos, raio 28px): card de texto com H1 em Newsreader branco, texto de apoio, CTA “Ler o blog” (verde) e “Ver serviços” (vidro); dock com 2 artigos em pílulas de vidro internas. No mobile, os cards ficam empilhados sobre a foto.
+- **Sidebar:** card “Redação Treezy” centralizado com avatar em tile suave; listas de categorias em linhas quietas (hover `--surface-soft`).
+- **Artigo:** coluna de 72ch, H1/H2 em Newsreader, H3 em Newsreader 1.3rem, links verdes sublinhados, tabelas com cabeçalho `--surface-soft`, código em `#211c16` com texto `#f3eee3` e blockquote com filete verde à esquerda.
+- **FAQ de serviços:** `<details>` com borda hairline e raio 8px; sem pílulas.
+- **Rodapé:** fundo `#f0ebe0`, wordmark “Treezy” em Newsreader 500, títulos de coluna em 12px/600 sem caixa alta, links 14px com hover em tinta.
+- **Banner de cookies:** superfície `--surface`, hairline, raio 14px, sombra neutra; sem faixa colorida no topo.
+- **Anúncios (AdSense):** `.ad-slot` em `--surface-soft`, rótulo “Publicidade” discreto, oculto até consentimento.
+
+## 5. Movimento
+
+- Uma curva (`cubic-bezier(0.22, 1, 0.36, 1)`) e durações de 140–160ms em hover/foco; `:active` com escala 0.98.
+- Sem animações em loop, sem parallax, sem hover com salto ou zoom; transições restritas a cor, fundo, borda, opacidade e transform.
+- `prefers-reduced-motion: reduce` desliga transições.
+
+## 6. Proibições
+
+- Sem emojis na interface.
+- Sem índigo/roxo, lavanda, gradientes de matiz, glow colorido, texto em gradiente ou blobs.
+- Sem `text-transform: uppercase` com tracking em rótulos.
+- Sem pesos 700–900 em títulos, sem fonte Inter.
+- Sem números, clientes, cases ou depoimentos inventados.
+- Sem pílulas em botões/chips/busca; sem hover que move cards ou dá zoom em imagens.
+- Sem quebra horizontal de 375px a 1440px.

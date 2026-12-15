@@ -1,0 +1,40 @@
+---
+import site from '../data/site.json';
+
+export interface Props {
+  titulo?: string;
+  descricao?: string;
+}
+
+const {
+  titulo = 'Vamos conversar sobre o seu projeto?',
+  descricao = 'Conte em poucas linhas o que você precisa e como a operação funciona hoje. A partir disso, indicamos o melhor caminho e montamos uma proposta com escopo, prazo e investimento.',
+} = Astro.props;
+
+const whatsappNumero = (site.contato.whatsappNumero || '').replace(/\D/g, '');
+const whatsappExibicao = site.contato.whatsappExibicao || '';
+const whatsappMensagem = encodeURIComponent('Olá! Vim pelo site da Treezy e gostaria de falar sobre um projeto.');
+const whatsappHref = whatsappNumero ? `https://wa.me/${whatsappNumero}?text=${whatsappMensagem}` : '';
+---
+
+<section class="s" id="contato">
+  <div class="w">
+    <div class="card card--soft" style="max-width: 780px; padding: 24px;">
+      <p class="section-label">Atendimento comercial</p>
+      <h2 style="margin-bottom: 8px;">{titulo}</h2>
+      <p style="margin-bottom: 20px;">{descricao}</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+        {whatsappHref && (
+          <a class="btn" href={whatsappHref} target="_blank" rel="noopener noreferrer">
+            Falar no WhatsApp{whatsappExibicao ? ` · ${whatsappExibicao}` : ''}
+          </a>
+        )}
+        <a class="btn btn--outline" href="/contato/">Página de contato</a>
+      </div>
+      <p class="meta" style="margin-top: 16px;">
+        Sem formulários: o primeiro contato é direto pelo WhatsApp. Escopo, prazo e investimento
+        são definidos em proposta após o diagnóstico inicial.
+      </p>
+    </div>
+  </div>
+</section>

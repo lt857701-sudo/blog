@@ -1,25 +1,17 @@
 ---
 import navegacao from '../data/navegacao.json';
-import { getSectionCounts } from '../lib/conteudo';
 
 export interface Props {
   active?: string;
 }
 
 const { active = '' } = Astro.props;
-const counts = await getSectionCounts();
-
-const menuItems = navegacao.principal.filter((item) => {
-  if (!item.ocultarSeVazio) return true;
-  if (item.ocultarSeVazio === 'novidades') return counts.novidades > 0;
-  if (item.ocultarSeVazio === 'parceiros') return counts.parceiros > 0;
-  return true;
-});
+const menuItems = navegacao.principal;
 ---
 
 <header class="site-header" id="site-header">
   <div class="w header-inner">
-    <a href="/" class="brand-mark" aria-label="Treezy — Página inicial">
+    <a href="/" class="brand-mark" aria-label="Treezy - Página inicial">
       <span class="brand-mark__icon" aria-hidden="true">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <path d="M5 6h14M12 6v13" />
@@ -54,7 +46,7 @@ const menuItems = navegacao.principal.filter((item) => {
     </nav>
 
     <form class="header-search" action="/busca/" method="get" role="search">
-      <label for="header-search-input" class="sr-only">Buscar no Treezy</label>
+      <label for="header-search-input" class="sr-only">Buscar no blog Treezy</label>
       <svg
         class="header-search__icon"
         width="14"
@@ -74,12 +66,10 @@ const menuItems = navegacao.principal.filter((item) => {
         id="header-search-input"
         name="q"
         type="search"
-        placeholder="Buscar..."
+        placeholder="Buscar no blog..."
         autocomplete="off"
       />
     </form>
-
-    <a href="/solucoes/" class="btn btn--sm btn--pill header-cta">Soluções ↗</a>
   </div>
 </header>
 

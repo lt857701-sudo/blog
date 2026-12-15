@@ -1,0 +1,95 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import PatrocinadorBox from '../../components/PatrocinadorBox.astro';
+import { getPublishedPatrocinadores } from '../../lib/conteudo';
+import { buildBreadcrumbJsonLd, buildWebPageJsonLd } from '../../lib/seo';
+
+export async function getStaticPaths() {
+  const patrocinadores = await getPublishedPatrocinadores();
+  return patrocinadores.map((patrocinador) => ({
+    params: { slug: patrocinador.id },
+    props: { patrocinador },
+  }));
+}
+
+export interface Props {
+  patrocinador: CollectionEntry<'patrocinadores'>;
+}
+
+const { patrocinador } = Astro.props;
+const { Content } = await render(patrocinador);
+const seoTitle = patrocinador.data.seoTitle ?? `${patrocinador.data.titulo} — Treezy`;
+
+const breadcrumbs = [
+  { label: 'Início', href: '/' },
+  { label: 'Patrocinados', href: '/patrocinados/' },
+  { label: patrocinador.data.nome },
+];
+
+const jsonLd = [
+  buildBreadcrumbJsonLd(breadcrumbs),
+  buildWebPageJsonLd({
+    name: patrocinador.data.titulo,
+    description: patrocinador.data.resumo,
+    url: `/patrocinados/${patrocinador.id}/`,
+  }),
+];
+---
+
+<Base
+  title={seoTitle}
+  description={patrocinador.data.resumo}
+  image={patrocinador.data.imagem}
+  imageAlt={patrocinador.data.imagemAlt}
+  type="article"
+  activeNav="patrocinados"
+  jsonLd={jsonLd}
+>
+  <Breadcrumbs items={breadcrumbs} />
+
+  <section class="s">
+    <div class="w">
+      <article class="article-wrap" style="margin: 0 auto;">
+        <span class="badge-sponsored">
+          Conteúdo patrocinado{patrocinador.data.nome ? ` · ${patrocinador.data.nome}` : ''}
+        </span>
+        <h1 style="margin: 12px 0 8px;">{patrocinador.data.titulo}</h1>
+        <p class="meta">
+          Patrocinador: <strong>{patrocinador.data.nome}</strong>
+          {patrocinador.data.segmento ? ` · ${patrocinador.data.segmento}` : ''}
+        </p>
+
+        <div class="card-media" style="margin: 20px 0;">
+          <img
+            src={patrocinador.data.imagem}
+            alt={patrocinador.data.imagemAlt}
+            loading="eager"
+          />
+        </div>
+
+        {patrocinador.data.links.length > 0 && (
+          <PatrocinadorBox nome={patrocinador.data.nome} links={patrocinador.data.links} />
+        )}
+
+        <p class="lead" style="margin-bottom: 16px;">{patrocinador.data.resumo}</p>
+
+        <div class="prose">
+          <Content />
+        </div>
+
+        <div class="card card--soft" style="margin-top: 28px;">
+          <p class="section-label">Espaço patrocinado</p>
+          <p style="margin: 2px 0 12px;">
+            Quer saber como funciona o patrocínio no Treezy ou conhecer outros patrocinadores?
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <a class="btn btn--sm btn--outline" href="/patrocinados/">Como funciona →</a>
+            <a class="btn btn--sm btn--outline" href="/contato/">Falar com a redação</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+</Base>

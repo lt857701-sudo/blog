@@ -1,0 +1,23 @@
+[
+  "/en/directory",
+  "/en/directory/",
+  "/en/directory/:path*",
+  "/en/affiliate",
+  "/en/affiliate/",
+  "/en/affiliate/:path*",
+  "/en/login",
+  "/en/login/",
+  "/en/register",
+  "/en/register/",
+  "/en/lost-password",
+  "/en/lost-password/",
+  "/en/api-documentation",
+  "/en/api-documentation/",
+  "/en/pages",
+  "/en/pages/",
+  "/en/tools",
+  "/en/tools/",
+  "/en/tools/:path*",
+  "/franziska2",
+  "/franziska2/"
+]

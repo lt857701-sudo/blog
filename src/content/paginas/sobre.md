@@ -1,26 +1,44 @@
 ---
 titulo: "Sobre o Treezy"
-resumo: "Portal de tecnologia, marketing, negócios e soluções digitais com conteúdo editorial, ferramentas gratuitas e serviços próprios."
-dataAtualizacao: 2026-12-14
+seoTitle: "Sobre o Treezy: quem faz e como produzimos conteúdo"
+resumo: "Conheça o Treezy, blog editorial independente sobre SEO, marketing digital, IA e negócios digitais: temas, método de produção e compromissos."
+dataAtualizacao: 2026-12-15
 noindex: false
 ---
 
-## O que é o Treezy
+O **Treezy** é um blog editorial independente sobre SEO, marketing digital, inteligência artificial, produtividade e negócios digitais. Publicamos guias práticos, tutoriais e análises para ajudar o leitor a entender e aplicar o que importa no ambiente digital — com fontes oficiais, linguagem direta e sem promessas vazias.
 
-O **Treezy** é uma operação digital independente que reúne quatro pilares em um único portal:
+## Temas que cobrimos
 
-1. **Conteúdo editorial**: guias práticos, tutoriais, comparativos, análises e atualizações sobre tecnologia, SEO, marketing, inteligência artificial, produtividade e negócios digitais.
-2. **Ferramentas digitais gratuitas**: utilitários online com processamento prioritário no navegador, documentação clara de limites e transparência sobre privacidade.
-3. **Soluções digitais para empresas**: criação de sites, CRM e sistemas internos, automação de processos, inteligência artificial aplicada e produtos digitais sob demanda.
-4. **Publicidade e parcerias identificadas**: espaços comerciais transparentes, separados da linha editorial independente.
+- **SEO e Marketing Digital**: SEO técnico, conteúdo, tráfego orgânico, analytics e conversão.
+- **Links e Redes Sociais**: parâmetros UTM, link na bio, QR Code, WhatsApp e rastreamento de links.
+- **Tecnologia e Desenvolvimento**: desenvolvimento web, hospedagem, DNS, segurança, Core Web Vitals, APIs e infraestrutura.
+- **Produtividade Digital**: organização, automação pessoal, senhas seguras, gestão de acessos e fluxos digitais.
+- **Inteligência Artificial**: aplicações práticas de automação com IA, agentes, supervisão humana e análise crítica.
+- **Negócios Digitais**: métricas, KPIs, presença digital, vendas, operação, sistemas e CRM.
+
+## Como produzimos o conteúdo
+
+Cada artigo segue um processo simples e verificável:
+
+1. **Escolha do tema** a partir de dúvidas reais de busca e de problemas práticos do leitor.
+2. **Apuração em fontes primárias** — documentação oficial do Google, web.dev, NIST, ANPD, Sebrae e órgãos públicos — com os links reunidos no fim do texto.
+3. **Redação e revisão** pela equipe editorial, com checagem de dados, links, versões e limites de cada recomendação.
+4. **Atualização** quando uma regra, ferramenta ou métrica muda, com registro da data de atualização na página.
+
+Não publicamos métricas inventadas, casos sem comprovação ou avaliações pagas apresentadas como recomendações independentes. Os critérios completos estão na [Política editorial](/politica-editorial/).
+
+## Serviços Treezy
+
+Além do conteúdo editorial, a Treezy atende empresas com projetos sob demanda: [criação de sites](/servicos/criacao-de-sites/), [CRM e sistemas](/servicos/crm-e-sistemas/) e [automação com IA](/servicos/automacao-com-ia/). Escopo, prazo e investimento são definidos em proposta individual, sem promessa de resultado.
 
 ## Compromisso com clareza e transparência
 
-O Treezy adota uma linha editorial objetiva: não publicamos métricas inventadas, casos sem comprovação ou avaliações pagas apresentadas como recomendações independentes. Todo conteúdo comercial recebe identificação visível.
+O Treezy é um blog estático, sem cadastro, login ou comentários. Conteúdo patrocinado, quando existir, recebe identificação visível e o atributo `rel="sponsored"`. Links para documentações oficiais têm prioridade sobre blogs de terceiros.
 
 ## Identificação da operação
 
-- **Razão social**: [PLACEHOLDER: Razão social da operação]
-- **CNPJ**: [PLACEHOLDER: CNPJ]
-- **Endereço comercial**: [PLACEHOLDER: Endereço comercial confirmado, quando existir]
-- **Contato editorial**: [PLACEHOLDER: email editorial, ex: redacao@treezy.com.br]
+- **Razão social**: Treezy Mídia Digital Ltda. (fictício, para fins de exemplo)
+- **CNPJ**: 00.000.000/0001-00 (fictício, para fins de exemplo)
+- **Endereço comercial**: Rua Exemplo, 123 — Sala 1, Centro, Rio de Janeiro/RJ — CEP 00000-000 (fictício, para fins de exemplo)
+- **Contato editorial**: theezyblog@proton.me

@@ -1,23 +1,34 @@
 ---
 import { getEntry, render } from 'astro:content';
 import Pagina from '../layouts/Pagina.astro';
-import { buildBreadcrumbJsonLd } from '../lib/seo';
+import { buildBreadcrumbJsonLd, buildWebPageJsonLd } from '../lib/seo';
 
 const entry = await getEntry('paginas', 'sobre');
 if (!entry) throw new Error('Página sobre.md não encontrada em src/content/paginas/');
 const { Content } = await render(entry);
 const breadcrumbs = [{ label: 'Início', href: '/' }, { label: entry.data.titulo }];
+const title = entry.data.seoTitle ?? `${entry.data.titulo} — Treezy`;
+const jsonLd = [
+  buildBreadcrumbJsonLd(breadcrumbs),
+  buildWebPageJsonLd({
+    type: 'AboutPage',
+    name: entry.data.titulo,
+    description: entry.data.resumo,
+    url: '/sobre/',
+    dateModified: entry.data.dataAtualizacao,
+  }),
+];
 ---
 
 <Pagina
-  title={`${entry.data.titulo} — Treezy`}
+  title={title}
   description={entry.data.resumo}
   noindex={entry.data.noindex}
   breadcrumbs={breadcrumbs}
-  jsonLd={buildBreadcrumbJsonLd(breadcrumbs)}
+  jsonLd={jsonLd}
 >
   <section class="s">
-    <div class="w article-wrap">
+    <div class="w article-wrap" style="margin: 0 auto;">
       <h1>{entry.data.titulo}</h1>
       <p class="lead" style="margin: 12px 0 24px;">{entry.data.resumo}</p>
       <div class="prose">

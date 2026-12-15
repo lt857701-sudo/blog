@@ -2,46 +2,55 @@
 import Pagina from '../../layouts/Pagina.astro';
 import CardArtigo from '../../components/CardArtigo.astro';
 import Paginacao from '../../components/Paginacao.astro';
-import Banner from '../../components/Banner.astro';
+import AdSlot from '../../components/AdSlot.astro';
 import categoriasBlog from '../../data/categorias-blog.json';
-import {
-  getActiveTools,
-  getPublishedAutores,
-  getPublishedBlog,
-  getPublishedParceiros,
-} from '../../lib/conteudo';
-import { buildBreadcrumbJsonLd } from '../../lib/seo';
+import { getPublishedAutores, getPublishedBlog } from '../../lib/conteudo';
+import { buildBreadcrumbJsonLd, buildCollectionPageJsonLd } from '../../lib/seo';
 
 const PAGE_SIZE = 6;
-const [articles, autores, parceiros, tools] = await Promise.all([
-  getPublishedBlog(),
-  getPublishedAutores(),
-  getPublishedParceiros(),
-  getActiveTools(),
-]);
+const [articles, autores] = await Promise.all([getPublishedBlog(), getPublishedAutores()]);
 
 const autorMap = new Map(autores.map((a) => [a.id, a.data.nome]));
 const pageArticles = articles.slice(0, PAGE_SIZE);
 const lastPage = Math.max(1, Math.ceil(articles.length / PAGE_SIZE));
-const featuredPartners = parceiros.filter((p) => p.data.destaqueSemana).slice(0, 3);
-const topTools = tools.slice(0, 4);
 
+const categoryCounts = new Map<string, number>();
+for (const art of articles) {
+  categoryCounts.set(art.data.categoria, (categoryCounts.get(art.data.categoria) ?? 0) + 1);
+}
+
+const title = 'Blog de SEO, Marketing Digital e Tecnologia — Treezy';
+const description =
+  'Artigos, tutoriais e guias práticos de SEO, marketing digital, inteligência artificial, produtividade e negócios digitais, com fontes oficiais.';
 const breadcrumbs = [{ label: 'Início', href: '/' }, { label: 'Blog' }];
+const adSlot = import.meta.env.PUBLIC_ADSENSE_SLOT_LISTAGEM || '';
+
+const jsonLd = [
+  buildBreadcrumbJsonLd(breadcrumbs),
+  buildCollectionPageJsonLd({
+    name: 'Blog do Treezy',
+    description,
+    url: '/blog/',
+    items: articles.map((art) => ({ name: art.data.titulo, url: `/blog/${art.id}/` })),
+  }),
+];
 ---
 
 <Pagina
-  title="Blog — Treezy"
-  description="Artigos, tutoriais, guias e análises sobre tecnologia, SEO, marketing, ferramentas e negócios digitais."
+  title={title}
+  description={description}
   activeNav="blog"
   breadcrumbs={breadcrumbs}
-  jsonLd={buildBreadcrumbJsonLd(breadcrumbs)}
+  jsonLd={jsonLd}
 >
   <section class="s s--hero s--tight">
     <div class="w">
-      <p class="hero-eyebrow">Editorial Treezy</p>
-      <h1>Blog</h1>
-      <p class="lead" style="margin: 10px 0 18px; max-width: 64ch;">
-        Artigos, tutoriais, guias e análises sobre tecnologia, marketing e negócios digitais.
+      <p class="hero-eyebrow">Conteúdo editorial</p>
+      <h1>Blog de SEO, marketing digital e tecnologia</h1>
+      <p class="lead" style="margin: 10px 0 18px; max-width: 66ch;">
+        Guias, tutoriais e análises independentes para aplicar SEO, marketing digital, inteligência
+        artificial e boas práticas de tecnologia no seu projeto — com fontes oficiais e datas de
+        atualização visíveis.
       </p>
       <div class="filter-bar">
         <a class="filter-chip filter-chip--active" href="/blog/" aria-current="page">
@@ -71,64 +80,52 @@ const breadcrumbs = [{ label: 'Início', href: '/' }, { label: 'Blog' }];
           <div class="card card--soft card--dashed">
             <h2 style="font-size: 1.125rem; margin-bottom: 8px;">Publicações em preparação</h2>
             <p>
-              Ainda não há artigos publicados nesta seção no ambiente de produção. Os guias estão
-              em fase de revisão editorial e serão disponibilizados gradualmente.
+              Os primeiros artigos do Treezy estão em produção editorial e serão publicados em
+              breve. Acompanhe pelo <a href="/feed/" style="color: var(--brand); text-decoration: underline;">Feed RSS</a>.
             </p>
           </div>
         )}
+
+        <AdSlot slot={adSlot} label="Publicidade" />
 
         <Paginacao currentPage={1} lastPage={lastPage} basePath="/blog" />
       </div>
 
       <aside class="split-aside">
         <form action="/busca/" method="get" role="search">
-          <label for="blog-search-aside" class="sr-only">Buscar artigos</label>
+          <label for="blog-search-aside" class="sr-only">Buscar artigos no blog</label>
           <input
             id="blog-search-aside"
             name="q"
             type="search"
-            placeholder="Buscar artigos"
+            placeholder="Buscar artigos..."
             autocomplete="off"
           />
         </form>
 
-        <Banner formato="banner-sidebar" labelDimensao="banner 300×250" />
-
-        {featuredPartners.length > 0 && (
-          <div class="card">
-            <h4 style="margin-bottom: 6px;">Empresas patrocinadas da semana</h4>
-            <span class="badge-sponsored">Patrocinado</span>
-            <div style="display: grid; gap: 10px; margin: 12px 0;">
-              {featuredPartners.map((par) => (
-                <a
-                  href={`/empresas-parceiras/${par.id}/`}
-                  style="display: flex; gap: 10px; align-items: center;"
-                >
-                  <img
-                    src={par.data.logo}
-                    alt={par.data.logoAlt}
-                    width="48"
-                    height="48"
-                    style="width: 48px; height: 48px; object-fit: contain; border-radius: 4px; background: var(--surface-soft);"
-                  />
-                  <span>{par.data.nome}</span>
-                </a>
-              ))}
-            </div>
-            <a class="kicker" href="/anuncie/">Quero aparecer aqui →</a>
-          </div>
-        )}
-
         <div class="card">
-          <h4>Ferramentas populares</h4>
-          <div style="display: grid; gap: 8px; font-size: 0.875rem;">
-            {topTools.map((tool) => (
-              <a href={`/ferramentas/${tool.id}/`}>{tool.data.titulo}</a>
-            ))}
-            <a class="kicker" href="/ferramentas/">Ver todas →</a>
+          <h4>Categorias do blog</h4>
+          <div class="cat-list">
+            {categoriasBlog.map((cat) => {
+              const count = categoryCounts.get(cat.slug) ?? 0;
+              return (
+                <a class="cat-list__row" href={`/blog/${cat.slug}/`}>
+                  <span>{cat.nome}</span>
+                  <span class="cat-list__num">{String(count).padStart(2, '0')}</span>
+                </a>
+              );
+            })}
           </div>
         </div>
 
+        <div class="card">
+          <h4>Sobre o Treezy</h4>
+          <p class="meta" style="margin-bottom: 12px;">
+            Blog editorial independente. Publicamos guias práticos com fontes oficiais, autoria
+            identificada e data de atualização visível.
+          </p>
+          <a class="kicker" href="/sobre/">Conheça o projeto →</a>
+        </div>
       </aside>
     </div>
   </section>

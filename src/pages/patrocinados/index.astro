@@ -1,0 +1,142 @@
+---
+import Pagina from '../../layouts/Pagina.astro';
+import site from '../../data/site.json';
+import { getPublishedPatrocinadores } from '../../lib/conteudo';
+import { buildBreadcrumbJsonLd, buildWebPageJsonLd } from '../../lib/seo';
+
+const patrocinadores = await getPublishedPatrocinadores();
+const whatsappHref = `https://wa.me/${site.contato.whatsappNumero}?text=${encodeURIComponent(
+  'Olá! Quero patrocinar o Treezy.'
+)}`;
+
+const title = 'Patrocinados — Conteúdo patrocinado no Treezy';
+const description =
+  'Entenda como funciona o espaço patrocinado do Treezy: páginas identificadas de patrocinadores, cards na home e canais oficiais de contato.';
+const breadcrumbs = [{ label: 'Início', href: '/' }, { label: 'Patrocinados' }];
+
+const jsonLd = [
+  buildBreadcrumbJsonLd(breadcrumbs),
+  buildWebPageJsonLd({
+    name: 'Patrocinados no Treezy: como funciona',
+    description,
+    url: '/patrocinados/',
+  }),
+];
+---
+
+<Pagina
+  title={title}
+  description={description}
+  activeNav="patrocinados"
+  breadcrumbs={breadcrumbs}
+  jsonLd={jsonLd}
+>
+  <section class="s s--hero s--tight">
+    <div class="w">
+      <p class="hero-eyebrow">Conteúdo patrocinado</p>
+      <h1>Patrocinados no Treezy: como funciona</h1>
+      <p class="lead" style="margin: 10px 0 18px; max-width: 68ch;">
+        Marcas e empresas parceiras ganham uma página própria no Treezy, com apresentação, links
+        oficiais de contato e um card no destaque da home. Todo conteúdo patrocinado é identificado
+        de forma visível, separado do conteúdo editorial.
+      </p>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <a class="btn btn--whatsapp" href={whatsappHref} target="_blank" rel="noopener noreferrer">
+          Quero patrocinar o Treezy
+        </a>
+        <a class="btn btn--outline" href="/contato/">Falar com a redação</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="s">
+    <div class="w article-wrap" style="margin: 0 auto;">
+      <div class="prose">
+        <h2>O que é o espaço patrocinado do Treezy?</h2>
+        <p>
+          É uma área identificada do site onde uma empresa apresenta o que faz, seus diferenciais e
+          os canais oficiais de atendimento. Cada patrocinador tem uma página própria em
+          <code>/patrocinados/nome-da-empresa/</code>, com um artigo sobre o negócio e botões que
+          levam direto ao WhatsApp, às redes sociais e ao site da marca.
+        </p>
+        <p>
+          Os cards da hero da home são reservados para esses patrocinadores. Quem clica no card vai
+          direto para a página da empresa. Quando não há patrocinador publicado, os dois espaços
+          mostram um convite para conhecer este programa.
+        </p>
+
+        <h2>Como o conteúdo patrocinado é identificado?</h2>
+        <ul>
+          <li><strong>Selo visível:</strong> a página exibe o aviso “Conteúdo patrocinado” e o nome do patrocinador.</li>
+          <li><strong>Links comerciais:</strong> os botões para WhatsApp, redes sociais e site usam <code>rel="sponsored"</code>.</li>
+          <li><strong>Separação editorial:</strong> os artigos do blog continuam independentes e não são alterados para favorecer anunciantes.</li>
+          <li><strong>Transparência:</strong> o patrocinador não decide pauta, avaliação ou opinião editorial do Treezy.</li>
+        </ul>
+
+        <h2>Como funciona para o patrocinador?</h2>
+        <ol>
+          <li><strong>Conversa inicial:</strong> alinhamos o que a empresa quer apresentar e quais canais oficiais devem aparecer na página.</li>
+          <li><strong>Materiais:</strong> recebemos textos, imagens e links oficiais (WhatsApp, Instagram, LinkedIn, site e outros canais que fizerem sentido).</li>
+          <li><strong>Publicação identificada:</strong> a página é publicada em <code>/patrocinados/</code> e o card entra na hero da home.</li>
+          <li><strong>Atualização:</strong> mudanças de contato, oferta ou links podem ser corrigidas depois, mantendo o aviso de patrocínio.</li>
+        </ol>
+
+        <h2>O que o espaço patrocinado não inclui</h2>
+        <ul>
+          <li>Promessa de resultado, ranking ou posição em buscas.</li>
+          <li>Compra de avaliação positiva ou de opinião editorial.</li>
+          <li>Textos enganosos, dados inventados ou ocultação de que o conteúdo é publicidade.</li>
+          <li>Uso de dados pessoais de leitores sem base legal e informação adequada.</li>
+        </ul>
+
+        <h2>Quem já patrocina o Treezy</h2>
+        {patrocinadores.length > 0 ? (
+          <p>
+            Conheça abaixo os patrocinadores ativos. Cada card leva à página própria da empresa, com
+            os canais oficiais de contato.
+          </p>
+        ) : (
+          <p>
+            Ainda não há patrocinadores publicados. Se a sua empresa quer ocupar este espaço, fale
+            com a redação pelo WhatsApp ou pelo e-mail editorial.
+          </p>
+        )}
+      </div>
+
+      {patrocinadores.length > 0 ? (
+        <div class="grid-cards" style="margin-top: 24px;">
+          {patrocinadores.map((patrocinador) => (
+            <a class="card" href={`/patrocinados/${patrocinador.id}/`}>
+              <div class="card-media">
+                <img
+                  src={patrocinador.data.imagem}
+                  alt={patrocinador.data.imagemAlt}
+                  loading="lazy"
+                />
+              </div>
+              <span class="badge-sponsored" style="margin-top: 14px;">Patrocinado</span>
+              <h3 style="margin-top: 8px;">{patrocinador.data.nome}</h3>
+              <p style="margin-top: 6px;">{patrocinador.data.resumo}</p>
+              <p class="kicker" style="margin-top: 12px;">Conhecer patrocinador →</p>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <div class="card card--soft" style="margin-top: 24px;">
+          <p class="section-label">Seja o primeiro</p>
+          <h2 style="font-size: 1.35rem; margin: 4px 0 8px;">Sua marca no espaço patrocinado</h2>
+          <p style="margin-bottom: 14px;">
+            Fale com a redação para entender os formatos disponíveis, os requisitos de identificação
+            e os próximos passos.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <a class="btn btn--whatsapp" href={whatsappHref} target="_blank" rel="noopener noreferrer">
+              Falar no WhatsApp
+            </a>
+            <a class="btn btn--outline" href="/contato/">Página de contato</a>
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+</Pagina>

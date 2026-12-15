@@ -1,0 +1,43 @@
+# Treezy
+
+> Blog editorial independente em português do Brasil com guias práticos de SEO, marketing digital, inteligência artificial, produtividade e negócios digitais. Conteúdo estático, com autoria identificada, fontes oficiais e data de atualização visível.
+
+## Páginas principais
+
+- [Início](https://treezy.com.br/): destaques, últimos artigos e categorias do blog.
+- [Blog](https://treezy.com.br/blog/): todos os artigos publicados em ordem de publicação.
+- [Autores](https://treezy.com.br/autores/): quem escreve e revisa o conteúdo.
+- [Sobre](https://treezy.com.br/sobre/): o que é o Treezy, temas cobertos e método de produção.
+- [Política editorial](https://treezy.com.br/politica-editorial/): critérios de apuração, fontes, uso de IA, correções e publicidade.
+- [Contato](https://treezy.com.br/contato/): canais editoriais e de privacidade (sem formulários).
+- [Feed RSS](https://treezy.com.br/rss.xml): artigos publicados em XML.
+
+## Categorias
+
+- [SEO e Marketing Digital](https://treezy.com.br/blog/seo-marketing-digital/): SEO técnico, conteúdo, analytics e conversão.
+- [Links e Redes Sociais](https://treezy.com.br/blog/links-redes-sociais/): parâmetros UTM, link na bio, QR Code e WhatsApp.
+- [Tecnologia e Desenvolvimento](https://treezy.com.br/blog/tecnologia-desenvolvimento/): web, DNS, segurança, Core Web Vitals e imagens WebP.
+- [Produtividade Digital](https://treezy.com.br/blog/produtividade-digital/): senhas seguras, acessos, organização e automação pessoal.
+- [Inteligência Artificial](https://treezy.com.br/blog/inteligencia-artificial/): automação com IA, supervisão humana, privacidade e análise crítica.
+- [Negócios Digitais](https://treezy.com.br/blog/negocios-digitais/): métricas, KPIs, operação e sistemas.
+
+## Artigos publicados
+
+- [Checklist de SEO técnico antes de publicar um site novo](https://treezy.com.br/blog/checklist-seo-tecnico-publicacao/): 12 verificações de rastreamento, indexação, canonical, sitemap, dados estruturados e Core Web Vitals.
+- [Parâmetros UTM: o que são e como padronizar seus links](https://treezy.com.br/blog/como-padronizar-parametros-utm/): utm_source, utm_medium, utm_campaign, regras de padronização e leitura no GA4.
+- [Imagens WebP e Core Web Vitals: o que impacta o carregamento](https://treezy.com.br/blog/imagens-webp-e-core-web-vitals/): LCP, INP, CLS, WebP, dimensões explícitas e carregamento preguiçoso.
+- [Senhas seguras: boas práticas para criar e guardar em equipes](https://treezy.com.br/blog/boas-praticas-para-senhas-e-acessos/): comprimento, gerenciador de senhas, 2FA e privilégio mínimo.
+- [Automação com IA em processos internos: onde manter supervisão humana](https://treezy.com.br/blog/automacao-e-ia-com-supervisao-humana/): onde automatizar, onde revisar e como tratar privacidade.
+- [Métricas e KPIs para negócios digitais: o que acompanhar](https://treezy.com.br/blog/metricas-essenciais-para-negocios-digitais/): aquisição, conversão, tempo de resposta e retenção.
+
+## Privacidade e cookies
+
+- [Política de privacidade](https://treezy.com.br/privacidade/)
+- [Política de cookies](https://treezy.com.br/politica-de-cookies/)
+- [Termos de uso](https://treezy.com.br/termos-de-uso/)
+
+## Observações
+
+- O site não tem login, cadastro, comentários nem formulários de contato.
+- Estatísticas de audiência e anúncios (quando configurados) dependem de consentimento do visitante.
+- Conteúdo educativo: não constitui garantia de resultados em campanhas, rankings ou segurança.

@@ -34,5 +34,35 @@
       ]
     }
   ],
-  "redirects": []
+  "redirects": [
+    {"source":"/en","destination":"/","statusCode":301},
+    {"source":"/en/","destination":"/","statusCode":301},
+    {"source":"/en/blog","destination":"/blog/","statusCode":301},
+    {"source":"/en/blog/","destination":"/blog/","statusCode":301},
+    {"source":"/en/blog/feed","destination":"/rss.xml","statusCode":301},
+    {"source":"/en/blog/feed/","destination":"/rss.xml","statusCode":301}
+  ],
+  "rewrites": [
+    {"source":"/en/directory","destination":"/api/gone"},
+    {"source":"/en/directory/","destination":"/api/gone"},
+    {"source":"/en/directory/:path*","destination":"/api/gone"},
+    {"source":"/en/affiliate","destination":"/api/gone"},
+    {"source":"/en/affiliate/","destination":"/api/gone"},
+    {"source":"/en/affiliate/:path*","destination":"/api/gone"},
+    {"source":"/en/login","destination":"/api/gone"},
+    {"source":"/en/login/","destination":"/api/gone"},
+    {"source":"/en/register","destination":"/api/gone"},
+    {"source":"/en/register/","destination":"/api/gone"},
+    {"source":"/en/lost-password","destination":"/api/gone"},
+    {"source":"/en/lost-password/","destination":"/api/gone"},
+    {"source":"/en/api-documentation","destination":"/api/gone"},
+    {"source":"/en/api-documentation/","destination":"/api/gone"},
+    {"source":"/en/pages","destination":"/api/gone"},
+    {"source":"/en/pages/","destination":"/api/gone"},
+    {"source":"/en/tools","destination":"/api/gone"},
+    {"source":"/en/tools/","destination":"/api/gone"},
+    {"source":"/en/tools/:path*","destination":"/api/gone"},
+    {"source":"/franziska2","destination":"/api/gone"},
+    {"source":"/franziska2/","destination":"/api/gone"}
+  ]
 }

@@ -1,0 +1,139 @@
+---
+import Pagina from '../layouts/Pagina.astro';
+import site from '../data/site.json';
+import { getPublishedBlog } from '../lib/conteudo';
+import { formatDatePtBr } from '../lib/slugs';
+import { buildBreadcrumbJsonLd, buildWebPageJsonLd } from '../lib/seo';
+
+const articles = (await getPublishedBlog()).slice(0, 10);
+const feedUrl = `${site.url.replace(/\/$/, '')}/rss.xml`;
+
+const title = 'Feed RSS do Treezy — assine os artigos';
+const description =
+  'Assine o feed RSS do Treezy e receba os novos guias de SEO, marketing digital, IA e negócios digitais no seu leitor de feeds.';
+const breadcrumbs = [{ label: 'Início', href: '/' }, { label: 'Feed RSS' }];
+
+const jsonLd = [
+  buildBreadcrumbJsonLd(breadcrumbs),
+  buildWebPageJsonLd({
+    name: 'Feed RSS do Treezy',
+    description,
+    url: '/feed/',
+  }),
+];
+---
+
+<Pagina
+  title={title}
+  description={description}
+  breadcrumbs={breadcrumbs}
+  jsonLd={jsonLd}
+>
+  <section class="s s--hero s--tight">
+    <div class="w">
+      <p class="hero-eyebrow">Assine o Treezy</p>
+      <h1>Feed RSS do Treezy</h1>
+      <p class="lead" style="margin: 10px 0 18px; max-width: 66ch;">
+        Acompanhe os novos artigos do Treezy no seu leitor de feeds, sem depender de redes sociais
+        ou de cadastro por e-mail. O endereço do feed é:
+      </p>
+      <div class="feed-url">
+        <code id="feed-url">{feedUrl}</code>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px;">
+        <button
+          type="button"
+          class="btn"
+          id="copy-feed"
+          data-feed-url={feedUrl}
+        >
+          Copiar URL do feed
+        </button>
+        <a class="btn btn--outline" href="/rss.xml" target="_blank" rel="noopener">
+          Abrir o arquivo XML
+        </a>
+      </div>
+      <p class="meta" id="copy-feed-status" role="status" aria-live="polite" style="margin-top: 10px;"></p>
+    </div>
+  </section>
+
+  <section class="s">
+    <div class="w article-wrap" style="margin: 0 auto;">
+      <div class="prose">
+        <h2>O que é o feed RSS?</h2>
+        <p>
+          O RSS é um formato aberto que permite assinar um site e receber os novos conteúdos em um
+          leitor de feeds. Em vez de visitar cada blog todos os dias, você centraliza as atualizações
+          em um só lugar — no navegador, no celular ou em um aplicativo como Feedly, Inoreader ou
+          Thunderbird.
+        </p>
+        <p>
+          Se você abrir o endereço <code>/rss.xml</code> direto no navegador, verá um arquivo XML. Isso
+          é normal: o arquivo é feito para ser lido por leitores de feed, não para ser exibido como
+          uma página comum. Use o botão <strong>Copiar URL do feed</strong> acima para levar o
+          endereço ao seu leitor.
+        </p>
+
+        <h2>Como assinar o feed do Treezy</h2>
+        <ol>
+          <li>Copie a URL do feed: <code>{feedUrl}</code>.</li>
+          <li>Abra o seu leitor de feeds favorito (Feedly, Inoreader, NewsBlur, Thunderbird ou outro).</li>
+          <li>Escolha a opção de adicionar uma assinatura ou fonte RSS e cole a URL.</li>
+          <li>Confirme. Os novos artigos do Treezy passam a aparecer no seu leitor.</li>
+        </ol>
+
+        <h2>O que você recebe no feed</h2>
+        <ul>
+          <li>Todos os artigos publicados no blog do Treezy, com título, resumo, data e categorias.</li>
+          <li>Links diretos para as páginas completas, com fontes oficiais e data de atualização.</li>
+          <li>Atualizações sem algoritmo: você escolhe o que ler e quando.</li>
+        </ul>
+      </div>
+
+      <div class="card card--soft" style="margin-top: 26px;">
+        <p class="section-label">Últimos artigos</p>
+        <h2 style="font-size: 1.25rem; margin: 2px 0 10px;">Veja o que está no feed agora</h2>
+        {articles.length > 0 ? (
+          <ul style="display: grid; gap: 10px; padding-left: 18px;">
+            {articles.map((art) => (
+              <li>
+                <a href={`/blog/${art.id}/`} style="color: var(--brand-dark); text-decoration: underline;">
+                  {art.data.titulo}
+                </a>
+                <span class="meta"> · {formatDatePtBr(art.data.dataPublicacao)}</span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p>Ainda não há artigos publicados no feed.</p>
+        )}
+        <p style="margin-top: 14px;">
+          <a class="btn btn--sm btn--outline" href="/blog/">Ver todos os artigos</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</Pagina>
+
+<script>
+  const btn = document.getElementById('copy-feed');
+  const status = document.getElementById('copy-feed-status');
+  btn?.addEventListener('click', async () => {
+    const url = btn.getAttribute('data-feed-url') || '';
+    if (!status) return;
+    try {
+      await navigator.clipboard.writeText(url);
+      status.textContent = 'URL copiada. Agora é só colar no seu leitor de feeds.';
+    } catch {
+      const el = document.getElementById('feed-url');
+      const range = document.createRange();
+      if (el) {
+        range.selectNodeContents(el);
+        const sel = window.getSelection();
+        sel?.removeAllRanges();
+        sel?.addRange(range);
+      }
+      status.textContent = 'Selecione a URL acima e copie manualmente.';
+    }
+  });
+</script>

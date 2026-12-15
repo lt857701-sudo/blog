@@ -9,14 +9,68 @@ export function buildCanonicalUrl(pathname: string, siteUrl = site.url): string 
   return `${base}${clean.endsWith('/') ? clean : `${clean}/`}`;
 }
 
-export function buildOrganizationJsonLd() {
+function absUrl(pathname: string): string {
+  if (pathname.startsWith('http')) return pathname;
+  return `${site.url.replace(/\/+$/, '')}${pathname.startsWith('/') ? pathname : `/${pathname}`}`;
+}
+
+export function buildOrganizationJsonLd(params?: { services?: Array<{ name: string; url: string }> }) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: site.nome,
     url: buildCanonicalUrl('/'),
-    logo: `${site.url.replace(/\/+$/, '')}${site.ogImagemPadrao}`,
+    logo: {
+      '@type': 'ImageObject',
+      url: absUrl(site.ogImagemPadrao),
+      width: 1200,
+      height: 630,
+    },
     description: site.descricao,
+    publishingPrinciples: buildCanonicalUrl('/politica-editorial/'),
+    ...(params?.services && params.services.length > 0
+      ? {
+          hasOfferCatalog: {
+            '@type': 'OfferCatalog',
+            name: `Serviços ${site.nome}`,
+            itemListElement: params.services.map((service) => ({
+              '@type': 'Offer',
+              itemOffered: {
+                '@type': 'Service',
+                name: service.name,
+                url: buildCanonicalUrl(service.url),
+              },
+            })),
+          },
+        }
+      : {}),
+  };
+}
+
+export function buildServiceJsonLd(params: {
+  name: string;
+  description: string;
+  url: string;
+  serviceType?: string;
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: params.name,
+    serviceType: params.serviceType ?? params.name,
+    description: params.description,
+    url: buildCanonicalUrl(params.url),
+    provider: {
+      '@type': 'Organization',
+      name: site.nome,
+      url: buildCanonicalUrl('/'),
+      logo: {
+        '@type': 'ImageObject',
+        url: absUrl(site.ogImagemPadrao),
+        width: 1200,
+        height: 630,
+      },
+    },
   };
 }
 
@@ -27,6 +81,8 @@ export function buildWebSiteJsonLd() {
     name: site.nome,
     url: buildCanonicalUrl('/'),
     inLanguage: site.idioma,
+    description: site.descricao,
+    publisher: { '@type': 'Organization', name: site.nome, url: buildCanonicalUrl('/') },
     potentialAction: {
       '@type': 'SearchAction',
       target: `${site.url.replace(/\/+$/, '')}/busca/?q={search_term_string}`,
@@ -63,21 +119,23 @@ export function buildArticleJsonLd(params: {
   authorName: string;
   authorUrl?: string;
   type?: 'Article' | 'BlogPosting' | 'NewsArticle';
+  section?: string;
+  tags?: string[];
+  wordCount?: number;
 }) {
-  const absImg = params.image.startsWith('http')
-    ? params.image
-    : `${site.url.replace(/\/+$/, '')}${params.image}`;
-
   return {
     '@context': 'https://schema.org',
     '@type': params.type ?? 'BlogPosting',
     headline: params.title,
     description: params.description,
-    image: absImg,
+    image: absUrl(params.image),
     mainEntityOfPage: buildCanonicalUrl(params.url),
     datePublished: params.datePublished.toISOString(),
     dateModified: (params.dateModified ?? params.datePublished).toISOString(),
     inLanguage: site.idioma,
+    ...(params.section ? { articleSection: params.section } : {}),
+    ...(params.tags && params.tags.length > 0 ? { keywords: params.tags.join(', ') } : {}),
+    ...(params.wordCount ? { wordCount: params.wordCount } : {}),
     author: {
       '@type': 'Person',
       name: params.authorName,
@@ -88,49 +146,88 @@ export function buildArticleJsonLd(params: {
       name: site.nome,
       logo: {
         '@type': 'ImageObject',
-        url: `${site.url.replace(/\/+$/, '')}${site.ogImagemPadrao}`,
+        url: absUrl(site.ogImagemPadrao),
+        width: 1200,
+        height: 630,
       },
     },
+    isPartOf: {
+      '@type': 'Blog',
+      name: `Blog ${site.nome}`,
+      url: buildCanonicalUrl('/blog/'),
+    },
   };
 }
 
-export function buildToolJsonLd(params: {
+export function buildCollectionPageJsonLd(params: {
   name: string;
   description: string;
   url: string;
+  items?: Array<{ name: string; url: string }>;
 }) {
   return {
     '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
+    '@type': 'CollectionPage',
     name: params.name,
     description: params.description,
     url: buildCanonicalUrl(params.url),
-    applicationCategory: 'UtilitiesApplication',
-    operatingSystem: 'All',
     inLanguage: site.idioma,
-    offers: {
-      '@type': 'Offer',
-      price: '0',
-      priceCurrency: 'BRL',
+    isPartOf: { '@type': 'WebSite', name: site.nome, url: buildCanonicalUrl('/') },
+    ...(params.items && params.items.length > 0
+      ? {
+          mainEntity: {
+            '@type': 'ItemList',
+            itemListElement: params.items.map((item, idx) => ({
+              '@type': 'ListItem',
+              position: idx + 1,
+              url: buildCanonicalUrl(item.url),
+              name: item.name,
+            })),
+          },
+        }
+      : {}),
+  };
+}
+
+export function buildProfilePageJsonLd(params: {
+  name: string;
+  jobTitle: string;
+  description: string;
+  url: string;
+  image?: string;
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    url: buildCanonicalUrl(params.url),
+    inLanguage: site.idioma,
+    mainEntity: {
+      '@type': 'Person',
+      name: params.name,
+      jobTitle: params.jobTitle,
+      description: params.description,
+      url: buildCanonicalUrl(params.url),
+      ...(params.image ? { image: absUrl(params.image) } : {}),
+      worksFor: { '@type': 'Organization', name: site.nome, url: buildCanonicalUrl('/') },
     },
   };
 }
 
-export function buildServiceJsonLd(params: {
+export function buildWebPageJsonLd(params: {
+  type?: 'WebPage' | 'AboutPage' | 'ContactPage';
   name: string;
   description: string;
   url: string;
+  dateModified?: Date;
 }) {
   return {
     '@context': 'https://schema.org',
-    '@type': 'Service',
+    '@type': params.type ?? 'WebPage',
     name: params.name,
     description: params.description,
     url: buildCanonicalUrl(params.url),
-    provider: {
-      '@type': 'Organization',
-      name: site.nome,
-      url: buildCanonicalUrl('/'),
-    },
+    inLanguage: site.idioma,
+    isPartOf: { '@type': 'WebSite', name: site.nome, url: buildCanonicalUrl('/') },
+    ...(params.dateModified ? { dateModified: params.dateModified.toISOString() } : {}),
   };
 }

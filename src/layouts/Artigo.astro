@@ -3,31 +3,35 @@ import type { CollectionEntry } from 'astro:content';
 import Base from './Base.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Sumario, { type HeadingItem } from '../components/Sumario.astro';
-import Banner from '../components/Banner.astro';
-import CtaSolucao from '../components/CtaSolucao.astro';
 import CardArtigo from '../components/CardArtigo.astro';
+import AdSlot from '../components/AdSlot.astro';
+import PatrocinadorBox from '../components/PatrocinadorBox.astro';
 import {
   buildArticleJsonLd,
   buildBreadcrumbJsonLd,
   type BreadcrumbItem,
 } from '../lib/seo';
-import { getBlogCategoryBySlug } from '../lib/conteudo';
+import { getBlogCategoryBySlug, getPublishedServicos } from '../lib/conteudo';
 import { estimateReadingTime, formatDatePtBr } from '../lib/slugs';
 
 export interface Props {
   entry: CollectionEntry<'blog'>;
   autor?: CollectionEntry<'autores'>;
-  ferramenta?: CollectionEntry<'ferramentas'>;
-  solucao?: CollectionEntry<'solucoes'>;
   relacionados: CollectionEntry<'blog'>[];
   headings: HeadingItem[];
 }
 
-const { entry, autor, ferramenta, solucao, relacionados, headings } = Astro.props;
+const { entry, autor, relacionados, headings } = Astro.props;
 const cat = getBlogCategoryBySlug(entry.data.categoria);
 const leituraMin = estimateReadingTime(entry.body);
+const wordCount = entry.body.trim().split(/\s+/).filter(Boolean).length;
 const autorNome = autor?.data.nome ?? entry.data.autor;
 const autorHref = autor ? `/autores/${autor.id}/` : undefined;
+const seoTitle = entry.data.seoTitle ?? `${entry.data.titulo} — Treezy`;
+const adSlot = import.meta.env.PUBLIC_ADSENSE_SLOT_ARTIGO || '';
+const servicoRelacionado = entry.data.servicoRelacionado
+  ? (await getPublishedServicos()).find((servico) => servico.id === entry.data.servicoRelacionado)
+  : undefined;
 
 const breadcrumbs: BreadcrumbItem[] = [
   { label: 'Início', href: '/' },
@@ -48,12 +52,15 @@ const jsonLd = [
     authorName: autorNome,
     authorUrl: autorHref,
     type: 'BlogPosting',
+    section: cat?.nome,
+    tags: entry.data.tags,
+    wordCount,
   }),
 ];
 ---
 
 <Base
-  title={`${entry.data.titulo} — Treezy`}
+  title={seoTitle}
   description={entry.data.resumo}
   canonical={entry.data.canonical}
   image={entry.data.imagem}
@@ -61,14 +68,16 @@ const jsonLd = [
   type="article"
   publishedTime={entry.data.dataPublicacao.toISOString()}
   modifiedTime={(entry.data.dataAtualizacao ?? entry.data.dataPublicacao).toISOString()}
+  section={cat?.nome}
+  tags={entry.data.tags}
   activeNav="blog"
   jsonLd={jsonLd}
 >
   <Breadcrumbs items={breadcrumbs} />
 
   <section class="s">
-    <div class="w split-layout" style="gap: 40px;">
-      <article class="split-main article-wrap">
+    <div class="w">
+      <article class="article-wrap" style="margin: 0 auto;">
         {cat && (
           <a class="cat-tag" href={`/blog/${cat.slug}/`}>
             {cat.nome}
@@ -103,26 +112,20 @@ const jsonLd = [
 
         <p class="lead" style="margin-bottom: 16px;">{entry.data.resumo}</p>
 
+        {entry.data.patrocinado &&
+          entry.data.patrocinadorLinks &&
+          entry.data.patrocinadorLinks.length > 0 && (
+            <PatrocinadorBox
+              nome={entry.data.patrocinador ?? 'Patrocinador'}
+              links={entry.data.patrocinadorLinks}
+            />
+          )}
+
         <Sumario headings={headings} />
 
         <div class="prose">
           <slot />
         </div>
-
-        {ferramenta && ferramenta.data.status === 'ativa' && (
-          <div
-            class="card"
-            style="margin: 24px 0; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between;"
-          >
-            <div>
-              <p class="kicker">Ferramenta Treezy relacionada</p>
-              <h3 style="margin: 4px 0 0;">{ferramenta.data.titulo}</h3>
-            </div>
-            <a class="btn btn--sm" href={`/ferramentas/${ferramenta.id}/`}>
-              Abrir ferramenta
-            </a>
-          </div>
-        )}
 
         {entry.data.fontes && entry.data.fontes.length > 0 && (
           <section style="margin-top: 28px;">
@@ -168,26 +171,27 @@ const jsonLd = [
           </div>
         )}
 
-        {solucao && (
-          <CtaSolucao
-            titulo={`Precisa de apoio em ${solucao.data.titulo.toLowerCase()}?`}
-            descricao={solucao.data.resumo}
-            href={`/solucoes/${solucao.id}/`}
-            label={`Ver ${solucao.data.titulo}`}
-          />
+        {servicoRelacionado && (
+          <div class="card card--soft" style="margin: 0 0 24px;">
+            <p class="section-label">Serviço relacionado</p>
+            <h3 style="margin: 2px 0 6px;">{servicoRelacionado.data.titulo}</h3>
+            <p style="margin-bottom: 12px;">{servicoRelacionado.data.resumo}</p>
+            <a class="btn btn--sm btn--outline" href={`/servicos/${servicoRelacionado.id}/`}>
+              Conhecer o serviço →
+            </a>
+          </div>
         )}
-      </article>
 
-      <aside class="split-aside">
-        <Banner formato="banner-sidebar" categoriaAlvo={entry.data.categoria} labelDimensao="banner 300×250" />
-      </aside>
+        <AdSlot slot={adSlot} label="Publicidade" />
+      </article>
     </div>
   </section>
 
   {relacionados.length > 0 && (
-    <section class="s">
+    <section class="s s--alt">
       <div class="w">
-        <p class="section-label">Artigos relacionados</p>
+        <p class="section-label">Relacionados</p>
+        <h2 class="section-title" style="margin-bottom: 16px;">Continue lendo</h2>
         <div class="grid-cards">
           {relacionados.map((rel) => (
             <CardArtigo entry={rel} />

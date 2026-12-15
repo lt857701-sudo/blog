@@ -1,22 +1,32 @@
 ---
 import { getEntry, render } from 'astro:content';
 import Pagina from '../layouts/Pagina.astro';
-import { buildBreadcrumbJsonLd } from '../lib/seo';
+import { buildBreadcrumbJsonLd, buildWebPageJsonLd } from '../lib/seo';
 
 const entry = await getEntry('paginas', 'politica-de-cookies');
 if (!entry) throw new Error('Página politica-de-cookies.md não encontrada.');
 const { Content } = await render(entry);
 const breadcrumbs = [{ label: 'Início', href: '/' }, { label: entry.data.titulo }];
+const title = entry.data.seoTitle ?? `${entry.data.titulo} — Treezy`;
+const jsonLd = [
+  buildBreadcrumbJsonLd(breadcrumbs),
+  buildWebPageJsonLd({
+    name: entry.data.titulo,
+    description: entry.data.resumo,
+    url: '/politica-de-cookies/',
+    dateModified: entry.data.dataAtualizacao,
+  }),
+];
 ---
 
 <Pagina
-  title={`${entry.data.titulo} — Treezy`}
+  title={title}
   description={entry.data.resumo}
   breadcrumbs={breadcrumbs}
-  jsonLd={buildBreadcrumbJsonLd(breadcrumbs)}
+  jsonLd={jsonLd}
 >
   <section class="s">
-    <div class="w article-wrap">
+    <div class="w article-wrap" style="margin: 0 auto;">
       <h1>{entry.data.titulo}</h1>
       <p class="lead" style="margin: 12px 0 24px;">{entry.data.resumo}</p>
       <div class="prose">
@@ -29,7 +39,7 @@ const breadcrumbs = [{ label: 'Início', href: '/' }, { label: entry.data.titulo
           <span id="cookie-status-label" class="cat-tag">Status: verificando...</span>
         </div>
         <p class="meta" style="margin-bottom: 18px;">
-          As alterações são salvas imediatamente neste navegador sem envio de dados a servidores.
+          As alterações são salvas imediatamente neste navegador, sem envio de dados a servidores.
         </p>
 
         <div style="display: grid; gap: 12px; margin-bottom: 18px;">
@@ -37,7 +47,7 @@ const breadcrumbs = [{ label: 'Início', href: '/' }, { label: entry.data.titulo
             <input type="checkbox" checked disabled style="width: 18px; height: 18px; margin-top: 2px;" />
             <div>
               <strong style="display: block; font-size: 0.9375rem;">Cookies estritamente necessários</strong>
-              <span class="meta">Sempre ativos para registrar sua escolha de consentimento e operar as ferramentas locais.</span>
+              <span class="meta">Sempre ativos para registrar sua escolha de consentimento neste navegador.</span>
             </div>
           </label>
 
@@ -45,15 +55,15 @@ const breadcrumbs = [{ label: 'Início', href: '/' }, { label: entry.data.titulo
             <input id="pref-analytics" type="checkbox" style="width: 18px; height: 18px; margin-top: 2px; accent-color: var(--brand);" />
             <div>
               <strong style="display: block; font-size: 0.9375rem;">Análise e desempenho (opcional)</strong>
-              <span class="meta">Autoriza medição agregada de leitura caso um serviço analítico esteja ativo no portal.</span>
+              <span class="meta">Autoriza o Google Analytics 4 a medir audiência de forma agregada, se configurado.</span>
             </div>
           </label>
 
           <label class="card" style="display: flex; gap: 12px; align-items: flex-start; margin: 0; padding: 14px; cursor: pointer;">
             <input id="pref-ads" type="checkbox" style="width: 18px; height: 18px; margin-top: 2px; accent-color: var(--brand);" />
             <div>
-              <strong style="display: block; font-size: 0.9375rem;">Publicidade e patrocínio (opcional)</strong>
-              <span class="meta">Autoriza scripts de exibição publicitária caso uma rede de anúncios esteja configurada.</span>
+              <strong style="display: block; font-size: 0.9375rem;">Publicidade (opcional)</strong>
+              <span class="meta">Autoriza anúncios do Google AdSense, inclusive personalizados, quando configurados.</span>
             </div>
           </label>
         </div>
@@ -93,7 +103,7 @@ const breadcrumbs = [{ label: 'Início', href: '/' }, { label: entry.data.titulo
           if (chkAnalytics) chkAnalytics.checked = Boolean(parsed.analytics);
           if (chkAds) chkAds.checked = Boolean(parsed.ads);
           if (statusLabel) {
-            if (parsed.analytics && parsed.ads) statusLabel.textContent = 'Todos os cookies aceitos';
+            if (parsed.analytics && parsed.ads) statusLabel.textContent = 'Análise e publicidade autorizadas';
             else if (!parsed.analytics && !parsed.ads) statusLabel.textContent = 'Apenas essenciais ativos';
             else statusLabel.textContent = 'Preferência personalizada ativa';
           }
@@ -141,7 +151,7 @@ const breadcrumbs = [{ label: 'Início', href: '/' }, { label: entry.data.titulo
 
     if (btnAll) {
       btnAll.addEventListener('click', function () {
-        savePrefs(true, true, 'Todos os cookies opcionais foram autorizados.');
+        savePrefs(true, true, 'Análise e publicidade foram autorizadas.');
       });
     }
 

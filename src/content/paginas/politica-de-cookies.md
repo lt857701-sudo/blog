@@ -1,28 +1,42 @@
 ---
 titulo: "Política de cookies"
-resumo: "Saiba quais cookies e armazenamentos locais são utilizados em blogs modernos como o Treezy e controle suas preferências em tempo real."
-dataAtualizacao: 2026-12-14
+seoTitle: "Política de cookies — Treezy"
+resumo: "Entenda quais cookies e armazenamento local o Treezy usa, para que servem (consentimento, análise e publicidade) e como gerenciar suas preferências."
+dataAtualizacao: 2026-12-15
 noindex: false
 ---
 
-## O que são cookies e armazenamento local
+## O que são cookies e armazenamento local?
 
-Cookies e registros de armazenamento local (`localStorage`) são pequenos dados gravados pelo navegador para manter preferências básicas de funcionamento e, quando autorizados pelo visitante, viabilizar estatísticas de audiência e anúncios.
+Cookies são pequenos arquivos gravados pelo navegador quando você visita um site. O armazenamento local (`localStorage`) funciona de forma parecida, mas fica guardado apenas no seu navegador. No Treezy, esses recursos servem para lembrar a sua escolha de consentimento e, somente se você autorizar, apoiar medição de audiência e publicidade.
 
-## Categorias mais comuns em blogs e uso no Treezy
+## Quais categorias o Treezy usa?
 
-1. **Estritamente necessários (sempre ativos)**: indispensáveis para registrar a sua escolha sobre cookies e garantir o funcionamento correto da barra de consentimento e dos utilitários locais no navegador. Não rastreiam sua navegação em outros sites.
-2. **Análise e desempenho (opcionais)**: usados em blogs para medir páginas mais lidas, tempo médio de leitura e origem de acesso (por exemplo, Google Analytics 4), sempre de forma agregada. No Treezy, permanecem bloqueados até você autorizar.
-3. **Publicidade e patrocínio (opcionais)**: utilizados por redes de anúncios (como Google AdSense) quando habilitadas, permitindo exibir formatos compatíveis ou limitar repetições. No Treezy, também dependem de autorização prévia.
+| Categoria | Para que serve | Status no Treezy |
+| --- | --- | --- |
+| **Estritamente necessários** | Registrar a sua escolha de consentimento e manter a barra de cookies funcionando. Não rastreiam sua navegação em outros sites. | Sempre ativos |
+| **Análise e desempenho** | Medir páginas mais lidas, origem de acesso e tempo de leitura de forma agregada (Google Analytics 4). | Opcionais — dependem da sua autorização |
+| **Publicidade** | Exibir anúncios e limitar repetições (Google AdSense), inclusive anúncios personalizados quando autorizado. | Opcionais — dependem da sua autorização |
 
-## Detalhamento de chaves e cookies
+## Como funciona o consentimento
+
+- O site usa o **Google Consent Mode v2**: por padrão, armazenamento para análise e publicidade fica **negado**.
+- O **Google Analytics 4** só é carregado quando você autoriza a categoria "Análise e desempenho".
+- O **Google AdSense**, quando configurado, carrega o script de forma controlada, mas os espaços publicitários só são solicitados depois que você autoriza a categoria "Publicidade".
+- Sua escolha fica salva apenas neste navegador, na chave `treezy_privacy_consent_v3`, e pode ser alterada a qualquer momento na central abaixo.
+
+## Chaves e cookies de terceiros
 
 | Nome | Categoria | Finalidade | Duração |
 | --- | --- | --- | --- |
-| `treezy_cookie_consent_v2` | Necessário | Armazena no navegador a escolha de consentimento do visitante (`essenciais`, `analytics`, `ads`). | Persistente local até limpeza |
-| `_ga` / `_ga_*` *(se ativo e autorizado)* | Análise | Distingue acessos agregados no Google Analytics 4 quando configurado e consentido. | Até 2 anos (Google) |
-| `__gads` / `_gcl_au` *(se ativo e autorizado)* | Publicidade | Suporte à exibição de anúncios Google AdSense quando configurado e consentido. | Conforme política do fornecedor |
+| `treezy_privacy_consent_v3` | Necessário | Armazena no navegador a escolha de consentimento (`analytics` e `ads`). | Persistente até você limpar o navegador |
+| `_ga` / `_ga_*` *(se ativo e autorizado)* | Análise | Distingue acessos agregados no Google Analytics 4. | Até 2 anos (Google) |
+| `_gcl_au`, `__gads`, `__gpi` *(se ativo e autorizado)* | Publicidade | Medição e entrega de anúncios pelo Google AdSense. | Conforme a política do Google |
 
 ## Como bloquear cookies pelo próprio navegador
 
 Além do painel interativo abaixo, você pode bloquear ou apagar cookies diretamente nas configurações de privacidade do **Google Chrome**, **Mozilla Firefox**, **Apple Safari** ou **Microsoft Edge**.
+
+## Alterações nesta política
+
+Esta política pode ser atualizada para refletir mudanças nos serviços utilizados. A data da última atualização é exibida no site.

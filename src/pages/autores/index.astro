@@ -1,23 +1,37 @@
 ---
 import Pagina from '../../layouts/Pagina.astro';
 import { getPublishedAutores } from '../../lib/conteudo';
-import { buildBreadcrumbJsonLd } from '../../lib/seo';
+import { buildBreadcrumbJsonLd, buildCollectionPageJsonLd } from '../../lib/seo';
 
 const autores = await getPublishedAutores();
+const title = 'Autores do Treezy — quem escreve e revisa o conteúdo';
+const description =
+  'Conheça a Redação Treezy, equipe responsável por pesquisar, escrever e revisar os guias do blog com fontes oficiais e atualização periódica.';
 const breadcrumbs = [{ label: 'Início', href: '/' }, { label: 'Autores' }];
+const jsonLd = [
+  buildBreadcrumbJsonLd(breadcrumbs),
+  buildCollectionPageJsonLd({
+    name: 'Autores do Treezy',
+    description,
+    url: '/autores/',
+    items: autores.map((autor) => ({ name: autor.data.nome, url: `/autores/${autor.id}/` })),
+  }),
+];
 ---
 
 <Pagina
-  title="Autores e equipe editorial — Treezy"
-  description="Conheça os autores e responsáveis editoriais pelo conteúdo do portal Treezy."
+  title={title}
+  description={description}
   breadcrumbs={breadcrumbs}
-  jsonLd={buildBreadcrumbJsonLd(breadcrumbs)}
+  jsonLd={jsonLd}
 >
   <section class="s s--tight">
     <div class="w">
-      <h1>Autores</h1>
+      <p class="hero-eyebrow">Equipe editorial</p>
+      <h1>Autores e equipe editorial</h1>
       <p class="lead" style="margin-top: 10px; max-width: 680px;">
-        Responsáveis pela produção, revisão técnica e atualização do conteúdo editorial do Treezy.
+        Quem pesquisa, escreve e revisa o conteúdo do Treezy. Cada guia é apurado em fontes
+        oficiais, assinado e revisado antes da publicação.
       </p>
     </div>
   </section>

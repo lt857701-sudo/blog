@@ -2,29 +2,12 @@
   "nome": "Treezy",
   "url": "https://treezy.com.br",
   "idioma": "pt-BR",
-  "descricao": "Portal de tecnologia, marketing, negócios e soluções digitais com conteúdo editorial, ferramentas gratuitas e serviços sob medida.",
+  "descricao": "Guias práticos de SEO, marketing digital, IA e negócios digitais, e serviços de criação de sites, CRM e automação com IA para empresas.",
   "ogImagemPadrao": "/og-default.png",
   "contato": {
-    "emailEditorial": "[PLACEHOLDER: email editorial, ex: redacao@treezy.com.br]",
-    "emailComercial": "[PLACEHOLDER: email comercial, ex: comercial@treezy.com.br]",
-    "emailPrivacidade": "[PLACEHOLDER: email DPO/privacidade, ex: privacidade@treezy.com.br]",
-    "whatsappNumero": "[PLACEHOLDER: numero WhatsApp com DDI, ex: 5511999999999]",
-    "whatsappExibicao": "[PLACEHOLDER: WhatsApp comercial]"
-  },
-  "empresa": {
-    "razaoSocial": "[PLACEHOLDER: Razão social da operação]",
-    "cnpj": "[PLACEHOLDER: CNPJ]",
-    "endereco": "[PLACEHOLDER: Endereço comercial confirmado, quando existir]",
-    "dpo": "[PLACEHOLDER: Nome do encarregado de dados (LGPD)]"
-  },
-  "redesOficiais": [
-    {
-      "nome": "[PLACEHOLDER: Rede social oficial 1]",
-      "url": "#"
-    },
-    {
-      "nome": "[PLACEHOLDER: Rede social oficial 2]",
-      "url": "#"
-    }
-  ]
+    "emailEditorial": "theezyblog@proton.me",
+    "emailPrivacidade": "theezyblog@proton.me",
+    "whatsappNumero": "5521997751173",
+    "whatsappExibicao": "(21) 99775-1173"
+  }
 }

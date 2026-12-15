@@ -1,48 +1,55 @@
 ---
 titulo: "Política de privacidade"
-resumo: "Como o portal Treezy trata dados de navegação, cookies opcionais, ferramentas locais e direitos dos visitantes em conformidade com a LGPD."
-dataAtualizacao: 2026-12-14
+seoTitle: "Política de privacidade — Treezy"
+resumo: "Como o blog Treezy trata dados de navegação e cookies opcionais (LGPD), com consentimento para análise e publicidade e canal para exercer seus direitos."
+dataAtualizacao: 2026-12-15
 noindex: false
 ---
 
 ## 1. Controlador e canal de privacidade
 
-Esta Política de Privacidade descreve como o portal **Treezy** (`https://treezy.com.br`) lida com informações durante a sua navegação, em conformidade com a **Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018 — LGPD)**.
+Esta Política de Privacidade explica como o blog **Treezy** (`https://treezy.com.br`) lida com informações durante a sua navegação, em conformidade com a **Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018 — LGPD)**.
 
-- **Controlador responsável**: [PLACEHOLDER: Razão social da operação] — [PLACEHOLDER: CNPJ]
-- **Encarregado pelo tratamento (DPO)**: [PLACEHOLDER: Nome do encarregado de dados (LGPD)]
-- **Canal de privacidade**: [PLACEHOLDER: email DPO/privacidade, ex: privacidade@treezy.com.br]
+- **Controlador responsável**: Treezy Mídia Digital Ltda. (fictício, para fins de exemplo) — CNPJ 00.000.000/0001-00 (fictício, para fins de exemplo)
+- **Encarregado pelo tratamento (DPO)**: Encarregado de Dados Treezy — theezyblog@proton.me
+- **Canal de privacidade**: theezyblog@proton.me
 
-## 2. Arquitetura sem banco de dados e sem captação de cadastros
+## 2. O que o Treezy não coleta
 
-O Treezy é um portal editorial estático publicado a partir de repositório versionado. Atualmente:
+O Treezy é um blog editorial estático, publicado a partir de repositório versionado. Atualmente:
 
-- **Não existe criação de contas ou login** de visitantes;
+- **Não existe criação de contas, login ou área de membros**;
 - **Não existe área de comentários** nos artigos;
-- **Não há captação de e-mails, newsletter nem formulários de contato** recebendo dados pessoais neste site.
+- **Não há formulários de contato, newsletter ou captação de e-mails** de visitantes;
+- **Não há upload nem processamento de arquivos** enviados pelo visitante;
+- **Não há banco de dados de usuários** mantido pelo blog.
 
-Caso canais de atendimento direto venham a ser disponibilizados futuramente em páginas institucionais, o envio será sempre voluntário e informado de forma explícita.
+Se canais de atendimento por e-mail forem utilizados, o envio é sempre voluntário e contém apenas os dados que você decidir compartilhar.
 
-## 3. Dados tratados nas ferramentas online gratuitas
+## 3. Registros técnicos de hospedagem e segurança
 
-- **Utilitários executados localmente no navegador** (Gerador de QR Code, Gerador de Senhas, Gerador de Link WhatsApp, Gerador de UTM, Formatador JSON, Compressor de Imagem e Conversor PNG para WebP): todos os textos, links, parâmetros e arquivos inseridos são processados exclusivamente na memória do seu dispositivo, sem envio para servidores nem gravação em banco de dados.
-- **Ferramenta Meu IP (`/api/meu-ip`)**: executa apenas a leitura pontual do endereço IP presente nos cabeçalhos HTTP da sua requisição para exibi-lo na tela para você, sem armazenamento em banco de dados e sem criação de histórico de consultas.
+Como em qualquer site, a infraestrutura de hospedagem e entrega de conteúdo (CDN) processa temporariamente metadados técnicos necessários para entregar as páginas e proteger o serviço contra ataques, como endereço IP, data e hora da requisição, navegador utilizado e página solicitada. Esses registros seguem as políticas de segurança do provedor de hospedagem.
 
-## 4. Registros técnicos de hospedagem e segurança
+## 4. Cookies, consentimento, medição e publicidade
 
-Ao acessar qualquer página na internet, a infraestrutura de hospedagem e entrega de conteúdo (CDN) processa temporariamente metadados técnicos estritamente necessários à entrega da página e à proteção contra ataques, como endereço IP, data/hora da requisição, navegador utilizado e página solicitada, sob políticas padrão de segurança de rede.
+O Treezy usa armazenamento local no navegador para registrar a sua escolha de consentimento. O site adota o **Google Consent Mode v2**: por padrão, armazenamento para análise e publicidade fica negado até você decidir.
 
-## 5. Cookies, medição e publicidade
+- **Google Analytics 4** (medição de audiência): o script só é carregado se você autorizar a categoria "Análise e desempenho".
+- **Google AdSense** (publicidade): quando configurado, os anúncios só são solicitados depois que você autoriza a categoria "Publicidade". O Google pode tratar dados conforme as políticas próprias do fornecedor.
 
-O Treezy utiliza armazenamento local no navegador apenas para registrar a sua escolha de consentimento. Scripts opcionais de estatística de acesso (como Google Analytics 4) ou exibição de anúncios (como Google AdSense), quando configurados no portal, **só são carregados mediante a sua autorização expressa** nas [preferências de cookies](/politica-de-cookies/#preferencias).
+Você pode revisar ou alterar suas preferências a qualquer momento na [Política de cookies](/politica-de-cookies/#preferencias).
 
-## 6. Links externos e conteúdo patrocinado
+## 5. Links externos e conteúdo patrocinado
 
-Nossos artigos podem apontar para sites de terceiros, documentações oficiais, parceiros ou materiais patrocinados. Links comerciais pagos recebem identificação visível e o atributo `rel="sponsored"`. Ao sair do domínio `treezy.com.br`, passam a valer as políticas de privacidade dos respectivos sites visitados.
+Os artigos podem apontar para sites de terceiros, documentações oficiais ou materiais de referência. Ao sair do domínio `treezy.com.br`, passam a valer as políticas de privacidade dos respectivos destinos. Conteúdo patrocinado ou link comercial, quando existir, recebe identificação visível e o atributo `rel="sponsored"`.
 
-## 7. Direitos dos titulares (Art. 18 da LGPD)
+## 6. Direitos dos titulares (Art. 18 da LGPD)
 
-Nos termos da LGPD, você tem direito a confirmar a existência de tratamento, acessar dados, solicitar correção ou eliminação e revogar consentimentos previamente concedidos:
+Nos termos da LGPD, você tem direito a confirmar a existência de tratamento, acessar dados, solicitar correção ou eliminação e revogar consentimentos concedidos:
 
 - Para gerenciar cookies e scripts opcionais agora mesmo, acesse a [Central de Preferências de Cookies](/politica-de-cookies/#preferencias).
-- Para solicitações formais referentes à LGPD, utilize o canal `[PLACEHOLDER: email DPO/privacidade, ex: privacidade@treezy.com.br]`.
+- Para solicitações formais referentes à LGPD, utilize o canal `theezyblog@proton.me`.
+
+## 7. Alterações desta política
+
+Esta política pode ser atualizada para refletir mudanças no site, em serviços de terceiros ou na legislação. A data da última atualização aparece no frontmatter desta página e é exibida no site.

@@ -2,7 +2,6 @@
 import Pagina from '../../../layouts/Pagina.astro';
 import CardArtigo from '../../../components/CardArtigo.astro';
 import Paginacao from '../../../components/Paginacao.astro';
-import Banner from '../../../components/Banner.astro';
 import { getPublishedAutores, getPublishedBlog } from '../../../lib/conteudo';
 import { buildBreadcrumbJsonLd } from '../../../lib/seo';
 
@@ -38,28 +37,24 @@ const breadcrumbs = [
 
 <Pagina
   title={`Blog — Página ${page} — Treezy`}
-  description={`Página ${page} de artigos, tutoriais e guias do Treezy.`}
+  description={`Página ${page} do blog Treezy: artigos, tutoriais e guias sobre SEO, marketing digital, inteligência artificial e negócios digitais.`}
   activeNav="blog"
   breadcrumbs={breadcrumbs}
   jsonLd={buildBreadcrumbJsonLd(breadcrumbs)}
 >
   <section class="s">
     <div class="w">
+      <p class="hero-eyebrow">Arquivo do blog</p>
       <h1 style="margin-bottom: 20px;">Blog — Página {page}</h1>
-      <div class="split-layout">
-        <div class="split-main" style="display: grid; gap: 20px;">
-          {items.map((art) => (
-            <CardArtigo
-              entry={art}
-              autorNome={autorMap.get(art.data.autor)}
-              horizontal={true}
-            />
-          ))}
-          <Paginacao currentPage={page} lastPage={lastPage} basePath="/blog" />
-        </div>
-        <aside class="split-aside">
-          <Banner formato="banner-sidebar" labelDimensao="banner 300×250" />
-        </aside>
+      <div style="display: grid; gap: 20px; max-width: 900px;">
+        {items.map((art) => (
+          <CardArtigo
+            entry={art}
+            autorNome={autorMap.get(art.data.autor)}
+            horizontal={true}
+          />
+        ))}
+        <Paginacao currentPage={page} lastPage={lastPage} basePath="/blog" />
       </div>
     </div>
   </section>

@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { buildLegacyRoutes, loadLegacyData, patternMatches } from './lib/legado.mjs';
 
 const ROOT = process.cwd();
 const CONTENT_DIR = path.join(ROOT, 'src', 'content');
@@ -50,7 +51,9 @@ function parseFrontmatter(raw, fileLabel) {
     if (/^\s+-\s+/.test(line) && currentKey) {
       if (!Array.isArray(data[currentKey])) data[currentKey] = [];
       const itemText = line.replace(/^\s+-\s+/, '').trim();
-      if (itemText.includes(':') && !itemText.startsWith('http')) {
+      if (/^["']/.test(itemText) || itemText.startsWith('http')) {
+        data[currentKey].push(parseScalar(itemText));
+      } else if (itemText.includes(':')) {
         const idx = itemText.indexOf(':');
         const obj = {};
         obj[itemText.slice(0, idx).trim()] = parseScalar(itemText.slice(idx + 1));
@@ -92,6 +95,7 @@ function listMarkdownFiles(collection) {
   return fs
     .readdirSync(dir)
     .filter((f) => f.endsWith('.md') && !f.startsWith('_'))
+    .sort()
     .map((file) => {
       const slug = file.replace(/\.md$/, '');
       const fullPath = path.join(dir, file);
@@ -114,20 +118,10 @@ function assertImageExists(imgPath, contextLabel) {
 }
 
 const blogCategories = new Set(readJson('categorias-blog.json').map((c) => c.slug));
-const toolGroups = new Set(readJson('categorias-ferramentas.json').map((g) => g.slug));
 const allowedTags = new Set(readJson('tags.json'));
 const redirects = readJson('redirects.json');
 
-const collections = [
-  'blog',
-  'novidades',
-  'ferramentas',
-  'solucoes',
-  'parceiros',
-  'campanhas',
-  'autores',
-  'paginas',
-];
+const collections = ['blog', 'autores', 'paginas', 'servicos', 'patrocinadores'];
 
 const byCollection = {};
 for (const col of collections) {
@@ -135,9 +129,8 @@ for (const col of collections) {
 }
 
 const autorSlugs = new Set(byCollection.autores.map((a) => a.slug));
-const parceiroSlugs = new Set(byCollection.parceiros.map((p) => p.slug));
-const ferramentaSlugs = new Set(byCollection.ferramentas.map((f) => f.slug));
-const solucaoSlugs = new Set(byCollection.solucoes.map((s) => s.slug));
+const servicoSlugs = new Set(byCollection.servicos.map((s) => s.slug));
+const blogSlugs = new Set(byCollection.blog.map((b) => b.slug));
 
 // 1. Verificar nomes de arquivo em kebab-case e slugs unicos por colecao
 for (const col of collections) {
@@ -175,20 +168,11 @@ for (const item of byCollection.blog) {
       }
     }
   }
-  if (item.data.ferramentaRelacionada && !ferramentaSlugs.has(item.data.ferramentaRelacionada)) {
-    errors.push(`${ctx}: ferramentaRelacionada "${item.data.ferramentaRelacionada}" não existe.`);
-  }
-  if (item.data.solucaoRelacionada && !solucaoSlugs.has(item.data.solucaoRelacionada)) {
-    errors.push(`${ctx}: solucaoRelacionada "${item.data.solucaoRelacionada}" não existe.`);
-  }
   if (item.data.patrocinado === true && !item.data.patrocinador) {
     errors.push(`${ctx}: conteúdo marcado como patrocinado exige o campo "patrocinador".`);
   }
-  if (item.data.patrocinador && parceiroSlugs.has(item.data.patrocinador) === false) {
-    // patrocinador pode ser nome comercial ou slug; se parecer slug kebab e nao existir, avisa
-    if (KEBAB_RE.test(String(item.data.patrocinador))) {
-      warnings.push(`${ctx}: patrocinador "${item.data.patrocinador}" não corresponde a nenhum slug em parceiros.`);
-    }
+  if (item.data.servicoRelacionado && !servicoSlugs.has(item.data.servicoRelacionado)) {
+    errors.push(`${ctx}: servicoRelacionado "${item.data.servicoRelacionado}" não existe em src/content/servicos/.`);
   }
   if (!item.data.imagemAlt) {
     errors.push(`${ctx}: imagemAlt é obrigatório.`);
@@ -196,67 +180,7 @@ for (const item of byCollection.blog) {
   assertImageExists(item.data.imagem, ctx);
 }
 
-// 3. Validar novidades
-for (const item of byCollection.novidades) {
-  const ctx = `src/content/novidades/${item.file}`;
-  if (!blogCategories.has(item.data.categoria)) {
-    errors.push(`${ctx}: categoria inválida "${item.data.categoria}".`);
-  }
-  if (!autorSlugs.has(item.data.autor)) {
-    errors.push(`${ctx}: autor "${item.data.autor}" não existe em src/content/autores/.`);
-  }
-  if (!item.data.fonteNome || !item.data.fonteUrl) {
-    errors.push(`${ctx}: novidade exige "fonteNome" e "fonteUrl".`);
-  }
-  if (item.data.patrocinado === true && !item.data.patrocinador) {
-    errors.push(`${ctx}: novidade patrocinada exige o campo "patrocinador".`);
-  }
-  if (!item.data.imagemAlt) {
-    errors.push(`${ctx}: imagemAlt é obrigatório.`);
-  }
-  assertImageExists(item.data.imagem, ctx);
-}
-
-// 4. Validar ferramentas
-for (const item of byCollection.ferramentas) {
-  const ctx = `src/content/ferramentas/${item.file}`;
-  if (!toolGroups.has(item.data.grupo)) {
-    errors.push(`${ctx}: grupo inválido "${item.data.grupo}".`);
-  }
-  if (Array.isArray(item.data.relacionadas)) {
-    for (const rel of item.data.relacionadas) {
-      if (!ferramentaSlugs.has(rel)) {
-        errors.push(`${ctx}: ferramenta relacionada "${rel}" não existe em src/content/ferramentas/.`);
-      }
-    }
-  }
-}
-
-// 5. Validar parceiros
-for (const item of byCollection.parceiros) {
-  const ctx = `src/content/parceiros/${item.file}`;
-  if (item.data.rascunho !== true && item.data.autorizado !== true) {
-    errors.push(`${ctx}: parceiro público exige "autorizado: true".`);
-  }
-  if (!item.data.logoAlt) {
-    errors.push(`${ctx}: logoAlt é obrigatório.`);
-  }
-  assertImageExists(item.data.logo, ctx);
-}
-
-// 6. Validar campanhas
-for (const item of byCollection.campanhas) {
-  const ctx = `src/content/campanhas/${item.file}`;
-  if (!item.data.anunciante) {
-    errors.push(`${ctx}: campanha exige "anunciante".`);
-  }
-  if (!item.data.imagemAlt) {
-    errors.push(`${ctx}: imagemAlt é obrigatório.`);
-  }
-  assertImageExists(item.data.imagem, ctx);
-}
-
-// 7. Validar autores
+// 3. Validar autores
 for (const item of byCollection.autores) {
   const ctx = `src/content/autores/${item.file}`;
   if (item.data.avatar) {
@@ -267,50 +191,177 @@ for (const item of byCollection.autores) {
   }
 }
 
-// 8. Validar redirects.json (sem loops ou destino vazio)
-if (Array.isArray(redirects)) {
-  const origins = new Set();
-  for (const r of redirects) {
-    if (!r.source || !r.destination) {
-      errors.push('src/data/redirects.json: cada regra exige "source" e "destination".');
-    } else if (r.source === r.destination) {
-      errors.push(`src/data/redirects.json: loop detectado em "${r.source}".`);
+// 3.2. Validar servicos
+for (const item of byCollection.servicos) {
+  const ctx = `src/content/servicos/${item.file}`;
+  if (!item.data.ordem) {
+    errors.push(`${ctx}: campo "ordem" é obrigatório.`);
+  }
+  if (!Array.isArray(item.data.escopo) || item.data.escopo.length === 0) {
+    errors.push(`${ctx}: "escopo" deve ser uma lista com pelo menos um item.`);
+  }
+  if (!Array.isArray(item.data.etapas) || item.data.etapas.length === 0) {
+    errors.push(`${ctx}: "etapas" deve ser uma lista com pelo menos uma etapa.`);
+  }
+  if (Array.isArray(item.data.artigosRelacionados)) {
+    for (const slug of item.data.artigosRelacionados) {
+      if (!blogSlugs.has(slug)) {
+        errors.push(`${ctx}: artigo relacionado "${slug}" não existe em src/content/blog/.`);
+      }
     }
-    if (origins.has(r.source)) {
-      errors.push(`src/data/redirects.json: origem duplicada "${r.source}".`);
-    }
-    origins.add(r.source);
   }
 }
 
-// 9. Avisos sobre links internos quebrados em Markdown
+// 3.3. Validar patrocinadores
+for (const item of byCollection.patrocinadores) {
+  const ctx = `src/content/patrocinadores/${item.file}`;
+  if (!item.data.nome) {
+    errors.push(`${ctx}: campo "nome" é obrigatório.`);
+  }
+  if (!item.data.imagemAlt) {
+    errors.push(`${ctx}: imagemAlt é obrigatório.`);
+  }
+  assertImageExists(item.data.imagem, ctx);
+  if (!Array.isArray(item.data.links) || item.data.links.length === 0) {
+    errors.push(`${ctx}: "links" deve trazer ao menos um canal oficial (WhatsApp, redes sociais ou site).`);
+  } else {
+    for (const link of item.data.links) {
+      if (!link || typeof link !== 'object' || !link.label || !link.url) {
+        errors.push(`${ctx}: cada item de "links" exige "label" e "url".`);
+        continue;
+      }
+      if (!/^https?:\/\//.test(String(link.url))) {
+        errors.push(`${ctx}: link "${link.label}" deve usar URL absoluta (https://).`);
+      }
+    }
+  }
+}
+
+// 3.5. Avisos de tamanho de title/description (SEO on-page)
+for (const col of ['blog', 'paginas', 'servicos', 'patrocinadores']) {
+  for (const item of byCollection[col]) {
+    const ctx = `src/content/${col}/${item.file}`;
+    if (item.data.seoTitle && String(item.data.seoTitle).length > 65) {
+      warnings.push(`${ctx}: seoTitle com ${String(item.data.seoTitle).length} caracteres (recomendado até 65).`);
+    }
+    if (typeof item.data.resumo === 'string' && item.data.resumo.length > 160) {
+      warnings.push(`${ctx}: resumo com ${item.data.resumo.length} caracteres (recomendado até 160).`);
+    }
+  }
+}
+for (const cat of readJson('categorias-blog.json')) {
+  if (cat.seoTitle && cat.seoTitle.length > 65) {
+    warnings.push(`src/data/categorias-blog.json (${cat.slug}): seoTitle com ${cat.seoTitle.length} caracteres (recomendado até 65).`);
+  }
+  if (cat.descricao && cat.descricao.length > 160) {
+    warnings.push(`src/data/categorias-blog.json (${cat.slug}): descricao com ${cat.descricao.length} caracteres (recomendado até 160).`);
+  }
+}
+
+// 4. Rotas conhecidas do blog (usadas para validar redirects e links internos)
 const knownRoutes = new Set([
   '/',
   '/blog/',
-  '/ferramentas/',
-  '/solucoes/',
-  '/novidades/',
-  '/empresas-parceiras/',
-  '/anuncie/',
+  '/servicos/',
   '/sobre/',
   '/contato/',
   '/autores/',
+  '/patrocinados/',
+  '/feed/',
   '/politica-editorial/',
   '/privacidade/',
   '/termos-de-uso/',
   '/politica-de-cookies/',
   '/busca/',
+  '/rss.xml',
 ]);
-
 for (const c of blogCategories) knownRoutes.add(`/blog/${c}/`);
-for (const g of toolGroups) knownRoutes.add(`/ferramentas/${g}/`);
 for (const item of byCollection.blog) knownRoutes.add(`/blog/${item.slug}/`);
-for (const item of byCollection.novidades) knownRoutes.add(`/novidades/${item.slug}/`);
-for (const item of byCollection.ferramentas) knownRoutes.add(`/ferramentas/${item.slug}/`);
-for (const item of byCollection.solucoes) knownRoutes.add(`/solucoes/${item.slug}/`);
-for (const item of byCollection.parceiros) knownRoutes.add(`/empresas-parceiras/${item.slug}/`);
 for (const item of byCollection.autores) knownRoutes.add(`/autores/${item.slug}/`);
+for (const item of byCollection.servicos) knownRoutes.add(`/servicos/${item.slug}/`);
+for (const item of byCollection.patrocinadores) knownRoutes.add(`/patrocinados/${item.slug}/`);
 
+// 5. Validar redirects, rotas removidas e sincronizacao do vercel.json
+const redirectOrigins = new Set();
+
+if (!Array.isArray(redirects)) {
+  errors.push('src/data/redirects.json: o arquivo deve conter um array de regras.');
+} else {
+  for (const r of redirects) {
+    if (!r.source || !r.destination) {
+      errors.push('src/data/redirects.json: cada regra exige "source" e "destination".');
+      continue;
+    }
+    if (!r.source.startsWith('/') || !r.destination.startsWith('/')) {
+      errors.push(`src/data/redirects.json: source e destination devem começar com "/" ("${r.source}").`);
+    }
+    if (r.source === r.destination) {
+      errors.push(`src/data/redirects.json: loop detectado em "${r.source}".`);
+    }
+    if (r.statusCode !== undefined && ![301, 302, 307, 308].includes(r.statusCode)) {
+      errors.push(`src/data/redirects.json: statusCode inválido em "${r.source}" (use 301, 302, 307 ou 308).`);
+    }
+    if (!knownRoutes.has(r.destination)) {
+      errors.push(`src/data/redirects.json: "${r.source}" aponta para destino desconhecido "${r.destination}" (nunca 301 para 404).`);
+    }
+    if (redirectOrigins.has(r.source)) {
+      errors.push(`src/data/redirects.json: origem duplicada "${r.source}".`);
+    }
+    redirectOrigins.add(r.source);
+  }
+  for (const r of redirects) {
+    if (!r.source || !r.destination) continue;
+    if (redirectOrigins.has(r.destination)) {
+      errors.push(
+        `src/data/redirects.json: "${r.source}" aponta para outra origem de redirect ("${r.destination}") — cadeia não permitida.`
+      );
+    }
+  }
+}
+
+const removidos = readJson('removidos.json');
+if (!Array.isArray(removidos)) {
+  errors.push('src/data/removidos.json: o arquivo deve conter um array de padrões.');
+} else {
+  const vistos = new Set();
+  for (const pattern of removidos) {
+    if (typeof pattern !== 'string' || !pattern.startsWith('/')) {
+      errors.push(`src/data/removidos.json: padrão inválido ${JSON.stringify(pattern)}.`);
+      continue;
+    }
+    if (vistos.has(pattern)) {
+      errors.push(`src/data/removidos.json: padrão duplicado "${pattern}".`);
+    }
+    vistos.add(pattern);
+    for (const origin of redirectOrigins) {
+      if (patternMatches(pattern, origin)) {
+        errors.push(
+          `Conflito: "${origin}" está em redirects.json e também casa com o padrão removido "${pattern}".`
+        );
+      }
+    }
+    for (const route of knownRoutes) {
+      if (route !== '/' && patternMatches(pattern, route)) {
+        errors.push(`Conflito: rota ativa "${route}" casa com o padrão removido "${pattern}".`);
+      }
+    }
+  }
+}
+
+try {
+  const esperado = buildLegacyRoutes(loadLegacyData());
+  const vercel = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
+  if (JSON.stringify(vercel.redirects || []) !== JSON.stringify(esperado.redirects)) {
+    errors.push('vercel.json: "redirects" fora de sincronia com o legado. Rode "npm run sync:redirects".');
+  }
+  if (JSON.stringify(vercel.rewrites || []) !== JSON.stringify(esperado.rewrites)) {
+    errors.push('vercel.json: "rewrites" fora de sincronia com o legado. Rode "npm run sync:redirects".');
+  }
+} catch (err) {
+  errors.push(`Falha ao montar regras do legado: ${err.message}`);
+}
+
+// 6. Avisos sobre links internos quebrados em Markdown
 const internalLinkRe = /\]\((\/[^)\s#?]+)\)/g;
 for (const col of collections) {
   for (const item of byCollection[col]) {

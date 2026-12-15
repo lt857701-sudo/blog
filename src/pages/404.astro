@@ -6,25 +6,23 @@ const breadcrumbs = [{ label: 'Início', href: '/' }, { label: 'Página não enc
 
 <Pagina
   title="Página não encontrada (404) — Treezy"
-  description="O endereço acessado não foi encontrado no portal Treezy."
+  description="A página que você procura não existe ou foi movida. Volte ao início, leia o blog ou use a busca do Treezy para encontrar o conteúdo."
   noindex={true}
   breadcrumbs={breadcrumbs}
 >
   <section class="s">
-    <div class="w article-wrap">
+    <div class="w article-wrap" style="margin: 0 auto;">
       <p class="section-label">Erro 404</p>
       <h1>Página não encontrada</h1>
       <p class="lead" style="margin: 12px 0 24px;">
-        O endereço acessado não existe ou não está mais disponível. Você pode continuar navegando
-        pelos pilares principais do portal ou fazer uma busca.
+        O endereço acessado não existe, foi alterado ou não está mais disponível. Confira se a URL
+        foi digitada corretamente ou continue pelo blog e pela busca.
       </p>
 
       <div style="display: flex; flex-wrap: wrap; gap: 12px;">
         <a class="btn" href="/">Ir para o início</a>
-        <a class="btn btn--outline" href="/ferramentas/">Explorar ferramentas</a>
-        <a class="btn btn--outline" href="/blog/">Acessar o blog</a>
-        <a class="btn btn--outline" href="/solucoes/">Conhecer soluções</a>
-        <a class="btn btn--outline" href="/busca/">Buscar no site</a>
+        <a class="btn btn--outline" href="/blog/">Ler o blog</a>
+        <a class="btn btn--outline" href="/busca/">Buscar artigos</a>
       </div>
     </div>
   </section>

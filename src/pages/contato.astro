@@ -2,20 +2,36 @@
 import { getEntry, render } from 'astro:content';
 import Pagina from '../layouts/Pagina.astro';
 import site from '../data/site.json';
-import { buildBreadcrumbJsonLd } from '../lib/seo';
+import { buildBreadcrumbJsonLd, buildWebPageJsonLd } from '../lib/seo';
 
 const entry = await getEntry('paginas', 'contato');
 if (!entry) throw new Error('Página contato.md não encontrada em src/content/paginas/');
 const { Content } = await render(entry);
 const breadcrumbs = [{ label: 'Início', href: '/' }, { label: entry.data.titulo }];
+const title = entry.data.seoTitle ?? `${entry.data.titulo} — Treezy`;
+const jsonLd = [
+  buildBreadcrumbJsonLd(breadcrumbs),
+  buildWebPageJsonLd({
+    type: 'ContactPage',
+    name: entry.data.titulo,
+    description: entry.data.resumo,
+    url: '/contato/',
+    dateModified: entry.data.dataAtualizacao,
+  }),
+];
+
+const whatsappNumero = (site.contato.whatsappNumero || '').replace(/\D/g, '');
+const whatsappExibicao = site.contato.whatsappExibicao || '';
+const whatsappMensagem = encodeURIComponent('Olá! Vim pelo site da Treezy e gostaria de falar sobre um projeto.');
+const whatsappHref = whatsappNumero ? `https://wa.me/${whatsappNumero}?text=${whatsappMensagem}` : '';
 ---
 
 <Pagina
-  title={`${entry.data.titulo} — Treezy`}
+  title={title}
   description={entry.data.resumo}
   noindex={entry.data.noindex}
   breadcrumbs={breadcrumbs}
-  jsonLd={buildBreadcrumbJsonLd(breadcrumbs)}
+  jsonLd={jsonLd}
 >
   <section class="s">
     <div class="w split-layout">
@@ -28,26 +44,34 @@ const breadcrumbs = [{ label: 'Início', href: '/' }, { label: entry.data.titulo
         </div>
 
         <div class="card card--soft" style="max-width: 720px; padding: 24px;">
-          <h2 style="font-size: 1.25rem; margin-bottom: 10px;">Sem coleta de formulários neste portal</h2>
+          <h2 style="font-size: 1.25rem; margin-bottom: 10px;">Sem formulários neste site</h2>
           <p style="margin-bottom: 12px;">
-            O Treezy funciona de forma estática e não coleta nomes, e-mails ou mensagens de
-            visitantes por meio de formulários nem mantém banco de dados de usuários.
+            O Treezy é um blog estático: não há formulário de contato, cadastro, newsletter ou banco
+            de dados de visitantes. Para falar com a redação ou solicitar uma proposta de serviço,
+            use um dos canais oficiais ao lado.
           </p>
           <p>
-            Os canais diretos atualizados para trabalhos, parcerias comerciais e divulgações no blog
-            serão publicados nesta seção assim que estiverem abertos para atendimento externo.
+            Ao enviar uma mensagem, informe a URL da página (no caso de correção editorial) ou um
+            resumo do projeto. Pedidos de correção são revisados e, quando procedentes, geram
+            atualização com registro de data.
           </p>
         </div>
       </div>
 
       <aside class="split-aside">
         <div class="card">
-          <h4>Canais diretos</h4>
+          <h4>Canais oficiais</h4>
           <div style="display: grid; gap: 10px; font-size: 0.875rem;">
-            <p><strong>Editorial e correções:</strong><br />{site.contato.emailEditorial}</p>
-            <p><strong>Comercial e divulgações:</strong><br />{site.contato.emailComercial}</p>
-            <p><strong>Privacidade (LGPD):</strong><br />{site.contato.emailPrivacidade}</p>
-            <p><strong>WhatsApp comercial:</strong><br />{site.contato.whatsappExibicao}</p>
+            {whatsappHref && (
+              <p>
+                <strong>Propostas de sites, CRM e automação:</strong><br />
+                <a href={whatsappHref} target="_blank" rel="noopener noreferrer" style="color: var(--brand); text-decoration: underline;">
+                  WhatsApp {whatsappExibicao}
+                </a>
+              </p>
+            )}
+            <p><strong>Editorial, pautas e correções:</strong><br />{site.contato.emailEditorial}</p>
+            <p><strong>Privacidade e LGPD (DPO):</strong><br />{site.contato.emailPrivacidade}</p>
           </div>
         </div>
       </aside>

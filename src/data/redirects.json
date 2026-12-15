@@ -1,1 +1,8 @@
-[]
+[
+  { "source": "/en", "destination": "/", "statusCode": 301 },
+  { "source": "/en/", "destination": "/", "statusCode": 301 },
+  { "source": "/en/blog", "destination": "/blog/", "statusCode": 301 },
+  { "source": "/en/blog/", "destination": "/blog/", "statusCode": 301 },
+  { "source": "/en/blog/feed", "destination": "/rss.xml", "statusCode": 301 },
+  { "source": "/en/blog/feed/", "destination": "/rss.xml", "statusCode": 301 }
+]

@@ -1,5 +1,8 @@
+# Blog Treezy — rastreadores de busca (Googlebot, Bingbot, OAI-SearchBot,
+# Claude-SearchBot, PerplexityBot e demais) podem rastrear o conteúdo público.
 User-agent: *
 Allow: /
 Disallow: /busca/
+Disallow: /api/
 
 Sitemap: https://treezy.com.br/sitemap-index.xml

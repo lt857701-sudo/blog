@@ -24,7 +24,8 @@ const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT || '';
 
   <p class="cookie-banner__text">
     O Treezy não coleta cadastros nem e-mails de visitantes. Usamos apenas armazenamento essencial
-    para lembrar sua escolha e, se você autorizar, medição e publicidade opcionais. Leia nossa{' '}
+    para lembrar sua escolha e, se você autorizar, medição (Google Analytics) e publicidade (Google
+    AdSense) opcionais. Leia nossa{' '}
     <a href="/privacidade/">Política de privacidade</a> e a{' '}
     <a href="/politica-de-cookies/">Política de cookies</a>.
   </p>
@@ -65,30 +66,42 @@ const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT || '';
       return null;
     }
 
+    function updateConsent(prefs) {
+      var gtag = window.gtag || function () {
+        (window.dataLayer = window.dataLayer || []).push(arguments);
+      };
+      window.gtag = gtag;
+      gtag('consent', 'update', {
+        analytics_storage: prefs.analytics ? 'granted' : 'denied',
+        ad_storage: prefs.ads ? 'granted' : 'denied',
+        ad_user_data: prefs.ads ? 'granted' : 'denied',
+        ad_personalization: prefs.ads ? 'granted' : 'denied',
+      });
+    }
+
     function applyScripts(prefs) {
+      updateConsent(prefs);
+
+      var adsAllowed = Boolean(prefs.ads && /^ca-pub-\d{16}$/.test(adsenseClient));
+      document.documentElement.classList.toggle('ads-enabled', adsAllowed);
+
       if (prefs.analytics && gaId && !document.getElementById('treezy-ga-script')) {
         var s = document.createElement('script');
         s.id = 'treezy-ga-script';
         s.async = true;
         s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(gaId);
         document.head.appendChild(s);
-        var inline = document.createElement('script');
-        inline.textContent =
-          "window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '" +
-          gaId +
-          "');";
-        document.head.appendChild(inline);
+        var gtag = window.gtag;
+        if (gtag) {
+          gtag('js', new Date());
+          gtag('config', gaId);
+        }
       }
 
-      if (prefs.ads && adsenseClient && !document.getElementById('treezy-adsense-script')) {
-        var ad = document.createElement('script');
-        ad.id = 'treezy-adsense-script';
-        ad.async = true;
-        ad.crossOrigin = 'anonymous';
-        ad.src =
-          'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' +
-          encodeURIComponent(adsenseClient);
-        document.head.appendChild(ad);
+      if (adsAllowed && typeof window.treezyPushAds === 'function') {
+        try {
+          window.treezyPushAds();
+        } catch (e) {}
       }
     }
 

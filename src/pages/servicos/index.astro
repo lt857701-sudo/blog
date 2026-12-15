@@ -1,0 +1,137 @@
+---
+import Pagina from '../../layouts/Pagina.astro';
+import CardServico from '../../components/CardServico.astro';
+import CardArtigo from '../../components/CardArtigo.astro';
+import ContatoServicos from '../../components/ContatoServicos.astro';
+import { getPublishedBlog, getPublishedServicos } from '../../lib/conteudo';
+import { buildBreadcrumbJsonLd, buildCollectionPageJsonLd } from '../../lib/seo';
+
+const [servicos, blog] = await Promise.all([getPublishedServicos(), getPublishedBlog()]);
+const slugsRelacionados = [
+  'como-aparecer-no-chatgpt',
+  'agente-de-ia-no-whatsapp',
+  'crm-para-pequenas-empresas',
+];
+const artigos = slugsRelacionados
+  .map((slug) => blog.find((a) => a.id === slug))
+  .filter((a): a is (typeof blog)[number] => Boolean(a));
+
+const title = 'Serviços Treezy — Sites, CRM e Automação com IA';
+const description =
+  'Serviços Treezy para empresas: criação de sites profissionais, CRM e sistemas sob medida e automação com IA. Escopo e proposta objetiva, sem promessas.';
+const breadcrumbs = [{ label: 'Início', href: '/' }, { label: 'Serviços' }];
+
+const etapas = [
+  {
+    nome: 'Contato e diagnóstico',
+    desc: 'Conversa objetiva sobre o problema, o processo atual e o resultado esperado.',
+  },
+  {
+    nome: 'Proposta e escopo',
+    desc: 'Entregáveis, responsabilidades, prazo e investimento definidos por escrito.',
+  },
+  {
+    nome: 'Execução',
+    desc: 'Entregas verificáveis e comunicação direta, sem caixa-preta.',
+  },
+  {
+    nome: 'Entrega e acompanhamento',
+    desc: 'Publicação, orientação de uso e suporte inicial conforme o escopo acordado.',
+  },
+];
+
+const jsonLd = [
+  buildBreadcrumbJsonLd(breadcrumbs),
+  buildCollectionPageJsonLd({
+    name: 'Serviços Treezy',
+    description:
+      'Criação de sites, CRM e sistemas sob medida e automação com IA para empresas.',
+    url: '/servicos/',
+    items: servicos.map((servico) => ({
+      name: servico.data.titulo,
+      url: `/servicos/${servico.id}/`,
+    })),
+  }),
+];
+---
+
+<Pagina
+  title={title}
+  description={description}
+  activeNav="servicos"
+  breadcrumbs={breadcrumbs}
+  jsonLd={jsonLd}
+>
+  <section class="s s--hero s--tight">
+    <div class="w">
+      <p class="hero-eyebrow">Serviços Treezy</p>
+      <h1>Serviços Treezy: sites, CRM e automação com IA</h1>
+      <p class="lead" style="margin: 10px 0 20px; max-width: 66ch;">
+        A Treezy ajuda empresas a ter presença digital, organização comercial e processos mais
+        eficientes: criação de sites profissionais, CRM e sistemas sob medida e automação com IA.
+        Cada projeto começa por escopo claro e proposta objetiva.
+      </p>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <a class="btn" href="#contato">Solicitar proposta</a>
+        <a class="btn btn--outline" href="#frentes">Ver frentes de serviço</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="s s--alt" id="frentes">
+    <div class="w">
+      <div class="section-head section-head--rule">
+        <div>
+          <p class="section-label">Frentes de serviço</p>
+          <h2 class="section-title">Sites, CRM e automação com IA</h2>
+        </div>
+      </div>
+      <div class="grid-cards grid-cards--3">
+        {servicos.map((servico, idx) => (
+          <CardServico entry={servico} index={idx} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="s">
+    <div class="w">
+      <div class="section-head section-head--rule">
+        <div>
+          <p class="section-label">Como funciona</p>
+          <h2 class="section-title">Do diagnóstico à entrega</h2>
+        </div>
+      </div>
+      <div class="grid-cards">
+        {etapas.map((etapa, idx) => (
+          <div class="card">
+            <p class="kicker">Etapa {idx + 1}</p>
+            <h3 style="margin-top: 4px;">{etapa.nome}</h3>
+            <p>{etapa.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {artigos.length > 0 && (
+    <section class="s s--alt">
+      <div class="w">
+        <div class="section-head section-head--rule">
+          <div>
+            <p class="section-label">Conteúdo para decidir com calma</p>
+            <h2 class="section-title">Leia antes de contratar</h2>
+          </div>
+          <a class="kicker" href="/blog/">Ver todos os artigos →</a>
+        </div>
+        <div class="grid-cards grid-cards--3">
+          {artigos.map((art) => (
+            <CardArtigo entry={art} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <ContatoServicos />
+</Pagina>

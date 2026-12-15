@@ -2,31 +2,43 @@
   {
     "slug": "seo-marketing-digital",
     "nome": "SEO e Marketing Digital",
-    "descricao": "SEO técnico, conteúdo, tráfego orgânico, anúncios, analytics e conversão."
+    "seoTitle": "SEO e Marketing Digital: guias práticos — Treezy",
+    "descricao": "Guias de SEO técnico, conteúdo, tráfego orgânico, analytics e conversão para posicionar seu site no Google e atrair demanda qualificada.",
+    "intro": "SEO e marketing digital reúnem as estratégias para aparecer no Google e transformar visitas em clientes. Aqui você encontra guias práticos de SEO técnico, conteúdo, analytics e conversão, com checklists e fontes oficiais."
   },
   {
     "slug": "links-redes-sociais",
     "nome": "Links e Redes Sociais",
-    "descricao": "Link na bio, QR Code, WhatsApp, campanhas e rastreamento de links."
+    "seoTitle": "Links e Redes Sociais: link na bio, WhatsApp e QR Code — Treezy",
+    "descricao": "Como criar, organizar e medir links em redes sociais: link na bio do Instagram, link do WhatsApp (wa.me), parâmetros UTM, QR Code e relatórios no GA4.",
+    "intro": "Links e redes sociais são a porta de entrada do tráfego de perfis e campanhas. Esta categoria explica como montar link na bio, link do WhatsApp, parâmetros UTM e QR Code para levar o visitante ao próximo passo e medir cada clique."
   },
   {
     "slug": "tecnologia-desenvolvimento",
     "nome": "Tecnologia e Desenvolvimento",
-    "descricao": "Desenvolvimento web, hospedagem, DNS, segurança, programação, APIs e infraestrutura."
+    "seoTitle": "Tecnologia e Desenvolvimento: web, DNS e performance — Treezy",
+    "descricao": "Conteúdos práticos de desenvolvimento web, hospedagem, DNS, segurança, Core Web Vitals, imagens WebP, APIs e infraestrutura para sites rápidos.",
+    "intro": "Tecnologia e desenvolvimento web sustentam qualquer projeto digital. Publicamos guias sobre hospedagem, DNS, segurança, Core Web Vitals, imagens WebP, APIs e infraestrutura em linguagem acessível."
   },
   {
     "slug": "produtividade-digital",
     "nome": "Produtividade Digital",
-    "descricao": "Organização, automação pessoal, utilitários, gestão de tarefas e fluxos digitais."
+    "seoTitle": "Produtividade Digital: senhas, organização e foco — Treezy",
+    "descricao": "Guias de produtividade digital: senhas seguras, gestão de acessos, organização de tarefas, automação pessoal e rotinas com menos trabalho repetitivo.",
+    "intro": "Produtividade digital é usar tecnologia e processos para trabalhar com menos atrito. Os guias desta categoria cobrem senhas seguras, gestão de acessos, organização de tarefas e automações do dia a dia."
   },
   {
     "slug": "inteligencia-artificial",
     "nome": "Inteligência Artificial",
-    "descricao": "Ferramentas de IA, aplicações práticas, agentes, automações e análise crítica."
+    "seoTitle": "Inteligência Artificial: agentes de IA e automação — Treezy",
+    "descricao": "Aplicações práticas de inteligência artificial: agentes de IA no WhatsApp, automação com IA em empresas, atendimento, supervisão humana, privacidade e LGPD.",
+    "intro": "Inteligência artificial deixou de ser tendência e virou parte da operação. Aqui você encontra guias sobre agentes de IA no WhatsApp, automação com IA, atendimento ao cliente, supervisão humana e privacidade."
   },
   {
     "slug": "negocios-digitais",
     "nome": "Negócios Digitais",
-    "descricao": "Presença digital, empreendedorismo, vendas, operação, sistemas e CRM."
+    "seoTitle": "Negócios Digitais: CRM, vendas e gestão — Treezy",
+    "descricao": "Guia de CRM para pequenas empresas, vendas, presença digital, operação, sistemas sob medida e métricas para pequenas e médias empresas decidirem com dados.",
+    "intro": "Negócios digitais crescem quando a operação e as decisões caminham juntas. Esta categoria aborda CRM para pequenas empresas, processos de vendas, presença digital, sistemas sob medida e métricas para pequenas e médias empresas."
   }
 ]
