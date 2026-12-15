@@ -1,0 +1,104 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { getBlogCategoryBySlug, getPublishedAutores, getPublishedNovidades } from '../../lib/conteudo';
+import { buildArticleJsonLd, buildBreadcrumbJsonLd } from '../../lib/seo';
+import { formatDatePtBr } from '../../lib/slugs';
+
+export async function getStaticPaths() {
+  const items = await getPublishedNovidades();
+  return items.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+export interface Props {
+  entry: CollectionEntry<'novidades'>;
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const autores = await getPublishedAutores();
+const autor = autores.find((a) => a.id === entry.data.autor);
+const cat = getBlogCategoryBySlug(entry.data.categoria);
+
+const breadcrumbs = [
+  { label: 'Início', href: '/' },
+  { label: 'Novidades', href: '/novidades/' },
+  { label: entry.data.titulo },
+];
+---
+
+<Base
+  title={`${entry.data.titulo} — Novidades Treezy`}
+  description={entry.data.resumo}
+  image={entry.data.imagem}
+  imageAlt={entry.data.imagemAlt}
+  type="article"
+  publishedTime={entry.data.dataPublicacao.toISOString()}
+  activeNav="novidades"
+  jsonLd={[
+    buildBreadcrumbJsonLd(breadcrumbs),
+    buildArticleJsonLd({
+      title: entry.data.titulo,
+      description: entry.data.resumo,
+      url: Astro.url.pathname,
+      image: entry.data.imagem,
+      datePublished: entry.data.dataPublicacao,
+      dateModified: entry.data.dataAtualizacao,
+      authorName: autor?.data.nome ?? entry.data.autor,
+      type: 'NewsArticle',
+    }),
+  ]}
+>
+  <Breadcrumbs items={breadcrumbs} />
+
+  <section class="s">
+    <div class="w article-wrap">
+      <p class="kicker">
+        {cat?.nome ?? entry.data.categoria} · {entry.data.tipo.toUpperCase()}
+      </p>
+      <h1 style="margin: 8px 0 12px;">{entry.data.titulo}</h1>
+      <p class="meta">
+        Por {autor?.data.nome ?? entry.data.autor} · Publicado em{' '}
+        {formatDatePtBr(entry.data.dataPublicacao)}
+        {entry.data.hora ? ` às ${entry.data.hora}` : ''}
+      </p>
+
+      {entry.data.patrocinado && (
+        <div style="margin-top: 12px;">
+          <span class="badge-sponsored">
+            Conteúdo patrocinado{entry.data.patrocinador ? ` · ${entry.data.patrocinador}` : ''}
+          </span>
+        </div>
+      )}
+
+      <div class="card-media" style="margin: 20px 0;">
+        <img src={entry.data.imagem} alt={entry.data.imagemAlt} loading="eager" />
+      </div>
+
+      <p class="lead" style="margin-bottom: 20px;">{entry.data.resumo}</p>
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      <div class="card card--soft" style="margin-top: 28px;">
+        <h4>Fonte original</h4>
+        <p>
+          {entry.data.fonteNome}:{' '}
+          <a
+            href={entry.data.fonteUrl}
+            target="_blank"
+            rel={entry.data.patrocinado ? 'sponsored noopener noreferrer' : 'noopener noreferrer'}
+            style="color: var(--brand-dark); text-decoration: underline;"
+          >
+            {entry.data.fonteUrl}
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

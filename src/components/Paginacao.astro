@@ -1,0 +1,41 @@
+---
+export interface Props {
+  currentPage: number;
+  lastPage: number;
+  basePath?: string;
+}
+
+const { currentPage, lastPage, basePath = '/blog' } = Astro.props;
+
+function pageHref(page: number): string {
+  return page <= 1 ? `${basePath}/` : `${basePath}/pagina/${page}/`;
+}
+
+const pages = Array.from({ length: lastPage }, (_, i) => i + 1);
+---
+
+{lastPage > 1 && (
+  <nav aria-label="Paginação" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px;">
+    {currentPage > 1 && (
+      <a class="btn btn--outline btn--sm" href={pageHref(currentPage - 1)}>
+        ← Anterior
+      </a>
+    )}
+
+    {pages.map((p) => (
+      <a
+        class={p === currentPage ? 'btn btn--sm' : 'btn btn--outline btn--sm'}
+        href={pageHref(p)}
+        aria-current={p === currentPage ? 'page' : undefined}
+      >
+        {p}
+      </a>
+    ))}
+
+    {currentPage < lastPage && (
+      <a class="btn btn--outline btn--sm" href={pageHref(currentPage + 1)}>
+        Próxima →
+      </a>
+    )}
+  </nav>
+)}

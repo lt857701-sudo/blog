@@ -1,0 +1,68 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getBlogCategoryBySlug } from '../lib/conteudo';
+import { estimateReadingTime, formatDatePtBr } from '../lib/slugs';
+
+export interface Props {
+  entry: CollectionEntry<'blog'>;
+  autorNome?: string;
+  horizontal?: boolean;
+  compact?: boolean;
+  featured?: boolean;
+}
+
+const {
+  entry,
+  autorNome,
+  horizontal = false,
+  compact = false,
+  featured = false,
+} = Astro.props;
+const cat = getBlogCategoryBySlug(entry.data.categoria);
+const href = `/blog/${entry.id}/`;
+const dataFmt = formatDatePtBr(entry.data.dataPublicacao);
+const readingMin = estimateReadingTime(entry.body);
+---
+
+<a
+  href={href}
+  class="card"
+  style={
+    horizontal
+      ? compact
+        ? 'display: flex; gap: 14px; align-items: center; padding: 14px;'
+        : 'display: flex; flex-wrap: wrap; gap: 20px; align-items: center; padding: 16px;'
+      : undefined
+  }
+>
+  <div
+    class="card-media"
+    class:list={[{ 'card-media--thumb': compact, 'card-media--feed': horizontal && !compact }]}
+  >
+    <img src={entry.data.imagem} alt={entry.data.imagemAlt} loading={featured ? 'eager' : 'lazy'} />
+  </div>
+
+  <div style={horizontal ? 'flex: 1 1 240px; min-width: 0;' : 'margin-top: 14px;'}>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+      <span class="cat-tag">{cat?.nome ?? entry.data.categoria}</span>
+      {entry.data.patrocinado && <span class="badge-sponsored">Patrocinado</span>}
+    </div>
+    <h3
+      style={
+        featured
+          ? 'margin-top: 10px; font-size: clamp(1.28rem, 2vw, 1.55rem); line-height: 1.24;'
+          : compact
+            ? 'margin-top: 6px; font-size: 0.9375rem; line-height: 1.35;'
+            : 'margin-top: 8px; font-size: 1.125rem; line-height: 1.32;'
+      }
+    >
+      {entry.data.titulo}
+    </h3>
+    {!compact && <p style="margin-top: 6px;">{entry.data.resumo}</p>}
+    <p class="meta" style={compact ? 'margin-top: 6px;' : 'margin-top: 10px;'}>
+      {dataFmt}
+      {!compact && autorNome ? ` · ${autorNome}` : ''}
+      {!compact ? ` · ${readingMin} min` : ''}
+    </p>
+  </div>
+</a>

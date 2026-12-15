@@ -1,0 +1,31 @@
+---
+import Pagina from '../layouts/Pagina.astro';
+
+const breadcrumbs = [{ label: 'Início', href: '/' }, { label: 'Página não encontrada' }];
+---
+
+<Pagina
+  title="Página não encontrada (404) — Treezy"
+  description="O endereço acessado não foi encontrado no portal Treezy."
+  noindex={true}
+  breadcrumbs={breadcrumbs}
+>
+  <section class="s">
+    <div class="w article-wrap">
+      <p class="section-label">Erro 404</p>
+      <h1>Página não encontrada</h1>
+      <p class="lead" style="margin: 12px 0 24px;">
+        O endereço acessado não existe ou não está mais disponível. Você pode continuar navegando
+        pelos pilares principais do portal ou fazer uma busca.
+      </p>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+        <a class="btn" href="/">Ir para o início</a>
+        <a class="btn btn--outline" href="/ferramentas/">Explorar ferramentas</a>
+        <a class="btn btn--outline" href="/blog/">Acessar o blog</a>
+        <a class="btn btn--outline" href="/solucoes/">Conhecer soluções</a>
+        <a class="btn btn--outline" href="/busca/">Buscar no site</a>
+      </div>
+    </div>
+  </section>
+</Pagina>

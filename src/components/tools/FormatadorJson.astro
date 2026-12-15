@@ -1,0 +1,96 @@
+<div class="tool-workspace" id="tool-json">
+  <div class="tool-col-input">
+    <label for="json-input">Cole o JSON de entrada</label>
+    <textarea
+      id="json-input"
+      rows="10"
+      spellcheck="false"
+      placeholder='{"portal":"Treezy","ativo":true,"pilares":["editorial","ferramentas"]}'
+      style="font-family: var(--font-mono); font-size: 0.8125rem;"
+    ></textarea>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px;">
+      <button type="button" class="btn" id="json-format-2">Formatar (2 espaços)</button>
+      <button type="button" class="btn btn--outline" id="json-format-4">Formatar (4 espaços)</button>
+      <button type="button" class="btn btn--outline" id="json-minify">Minificar</button>
+    </div>
+    <div id="json-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="tool-col-output">
+    <label>Resultado validado</label>
+    <div class="tool-result-box" style="align-items: stretch; justify-content: flex-start;">
+      <pre class="tool-result-mono" id="json-output" style="margin: 0;">O JSON validado aparecerá aqui.</pre>
+    </div>
+    <div class="tool-actions">
+      <button type="button" class="btn btn--outline btn--sm" id="json-copy" disabled>
+        Copiar JSON
+      </button>
+      <button type="button" class="btn btn--outline btn--sm" id="json-download" disabled>
+        Baixar .json
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const input = document.getElementById('json-input') as HTMLTextAreaElement | null;
+  const output = document.getElementById('json-output') as HTMLElement | null;
+  const feedback = document.getElementById('json-feedback') as HTMLElement | null;
+  const btnCopy = document.getElementById('json-copy') as HTMLButtonElement | null;
+  const btnDown = document.getElementById('json-download') as HTMLButtonElement | null;
+
+  let lastResult = '';
+
+  function setStatus(msg: string, isErr = false) {
+    if (!feedback) return;
+    feedback.textContent = msg;
+    feedback.className = `form-feedback is-visible ${isErr ? 'form-feedback--err' : 'form-feedback--ok'}`;
+  }
+
+  function processJson(indent: number) {
+    if (!input || !output) return;
+    const raw = input.value.trim();
+    if (!raw) {
+      setStatus('Cole algum conteúdo JSON para validar.', true);
+      input.focus();
+      return;
+    }
+    try {
+      const parsed = JSON.parse(raw);
+      lastResult = indent === 0 ? JSON.stringify(parsed) : JSON.stringify(parsed, null, indent);
+      output.textContent = lastResult;
+      if (btnCopy) btnCopy.disabled = false;
+      if (btnDown) btnDown.disabled = false;
+      setStatus('JSON válido.');
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Erro de sintaxe';
+      setStatus(`JSON inválido: ${message}`, true);
+    }
+  }
+
+  document.getElementById('json-format-2')?.addEventListener('click', () => processJson(2));
+  document.getElementById('json-format-4')?.addEventListener('click', () => processJson(4));
+  document.getElementById('json-minify')?.addEventListener('click', () => processJson(0));
+
+  btnCopy?.addEventListener('click', async () => {
+    if (!lastResult) return;
+    try {
+      await navigator.clipboard.writeText(lastResult);
+      setStatus('JSON copiado para a área de transferência.');
+    } catch {
+      setStatus('Não foi possível copiar automaticamente.', true);
+    }
+  });
+
+  btnDown?.addEventListener('click', () => {
+    if (!lastResult) return;
+    const blob = new Blob([lastResult], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'dados-treezy.json';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+</script>

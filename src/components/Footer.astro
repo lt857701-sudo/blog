@@ -1,0 +1,76 @@
+---
+import navegacao from '../data/navegacao.json';
+import site from '../data/site.json';
+import { getSectionCounts } from '../lib/conteudo';
+
+const counts = await getSectionCounts();
+const currentYear = new Date().getFullYear();
+
+const explorarItems = navegacao.rodape.explorar.filter((item) => {
+  if (!item.ocultarSeVazio) return true;
+  if (item.ocultarSeVazio === 'novidades') return counts.novidades > 0;
+  if (item.ocultarSeVazio === 'parceiros') return counts.parceiros > 0;
+  return true;
+});
+---
+
+<footer class="site-footer">
+  <div class="w footer-grid">
+    <div>
+      <strong style="font-size: 1.25rem; letter-spacing: 0.04em; color: var(--ink);">TREEZY</strong>
+      <p style="color: var(--footer-copy); margin-top: 8px; font-size: 0.875rem;">
+        Portal de tecnologia, marketing, negócios e soluções digitais.
+      </p>
+    </div>
+
+    <div>
+      <h4>Explorar</h4>
+      <div class="footer-links">
+        {explorarItems.map((item) => (
+          <a href={item.href}>{item.label}</a>
+        ))}
+      </div>
+    </div>
+
+    <div>
+      <h4>Institucional</h4>
+      <div class="footer-links">
+        {navegacao.rodape.institucional.map((item) => (
+          <a href={item.href}>{item.label}</a>
+        ))}
+      </div>
+    </div>
+
+    <div>
+      <h4>Legal e redes</h4>
+      <div class="footer-links">
+        {navegacao.rodape.legal.map((item) => (
+          <a href={item.href}>{item.label}</a>
+        ))}
+        <button
+          type="button"
+          onclick="window.openTreezyPrivacyPopup && window.openTreezyPrivacyPopup()"
+          style="background: none; border: 0; padding: 0; font: inherit; color: inherit; text-align: left; cursor: pointer;"
+        >
+          Configurar privacidade e cookies
+        </button>
+        <a href="/rss.xml">Feed RSS</a>
+        {site.redesOficiais.map((rede) => (
+          rede.url && rede.url !== '#' ? (
+            <a href={rede.url} rel="noopener noreferrer">{rede.nome}</a>
+          ) : (
+            <span style="color: var(--footer-muted);">{rede.nome}</span>
+          )
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div class="w footer-bottom">
+    <span>© {currentYear} {site.nome}</span>
+    <span aria-hidden="true"> · </span>
+    <span>{site.empresa.razaoSocial}</span>
+    <span aria-hidden="true"> · </span>
+    <span>{site.empresa.cnpj}</span>
+  </div>
+</footer>

@@ -1,0 +1,175 @@
+<div class="tool-workspace" id="tool-compressor">
+  <div class="tool-col-input">
+    <label for="cmp-file">Selecione uma imagem (JPEG, PNG ou WebP, até 10 MB)</label>
+    <input id="cmp-file" type="file" accept="image/jpeg,image/png,image/webp" />
+
+    <div class="grid-cards--2" style="display: grid; gap: 12px; margin-top: 14px;">
+      <div>
+        <label for="cmp-quality">Qualidade (<span id="cmp-q-val">80</span>%)</label>
+        <input id="cmp-quality" type="range" min="20" max="95" value="80" />
+      </div>
+      <div>
+        <label for="cmp-maxw">Largura máxima (px)</label>
+        <select id="cmp-maxw">
+          <option value="0" selected>Manter original</option>
+          <option value="1920">1920 px</option>
+          <option value="1280">1280 px</option>
+          <option value="800">800 px</option>
+        </select>
+      </div>
+    </div>
+
+    <label for="cmp-format" style="margin-top: 12px;">Formato de saída</label>
+    <select id="cmp-format">
+      <option value="image/webp" selected>WebP (menor peso)</option>
+      <option value="image/jpeg">JPEG</option>
+    </select>
+
+    <button type="button" class="btn" id="cmp-run" style="margin-top: 16px;">
+      Comprimir imagem
+    </button>
+    <div id="cmp-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="tool-col-output">
+    <label>Resultado</label>
+    <div class="tool-result-box" id="cmp-preview">
+      <span class="meta">Envie uma imagem para visualizar a compressão local.</span>
+    </div>
+    <p class="meta" id="cmp-stats" style="margin-top: 8px;"></p>
+    <div class="tool-actions">
+      <button type="button" class="btn btn--outline btn--sm" id="cmp-download" disabled>
+        Baixar imagem comprimida
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const fileEl = document.getElementById('cmp-file') as HTMLInputElement | null;
+  const qualityEl = document.getElementById('cmp-quality') as HTMLInputElement | null;
+  const qValEl = document.getElementById('cmp-q-val') as HTMLElement | null;
+  const maxWEl = document.getElementById('cmp-maxw') as HTMLSelectElement | null;
+  const formatEl = document.getElementById('cmp-format') as HTMLSelectElement | null;
+  const btnRun = document.getElementById('cmp-run') as HTMLButtonElement | null;
+  const btnDown = document.getElementById('cmp-download') as HTMLButtonElement | null;
+  const preview = document.getElementById('cmp-preview') as HTMLElement | null;
+  const statsEl = document.getElementById('cmp-stats') as HTMLElement | null;
+  const feedback = document.getElementById('cmp-feedback') as HTMLElement | null;
+
+  let outputBlobUrl = '';
+  let outputExt = 'webp';
+  let outputBaseName = 'imagem-treezy';
+
+  qualityEl?.addEventListener('input', () => {
+    if (qValEl) qValEl.textContent = qualityEl.value;
+  });
+
+  function setStatus(msg: string, isErr = false) {
+    if (!feedback) return;
+    feedback.textContent = msg;
+    feedback.className = `form-feedback is-visible ${isErr ? 'form-feedback--err' : 'form-feedback--ok'}`;
+  }
+
+  async function detectRealImageType(file: File): Promise<'jpeg' | 'png' | 'webp' | null> {
+    const header = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+    if (header[0] === 0xff && header[1] === 0xd8 && header[2] === 0xff) return 'jpeg';
+    if (header[0] === 0x89 && header[1] === 0x50 && header[2] === 0x4e && header[3] === 0x47) return 'png';
+    if (
+      header[0] === 0x52 &&
+      header[1] === 0x49 &&
+      header[2] === 0x46 &&
+      header[3] === 0x46 &&
+      header[8] === 0x57 &&
+      header[9] === 0x45 &&
+      header[10] === 0x42 &&
+      header[11] === 0x50
+    ) {
+      return 'webp';
+    }
+    return null;
+  }
+
+  btnRun?.addEventListener('click', async () => {
+    const file = fileEl?.files?.[0];
+    if (!file || !preview || !statsEl) {
+      setStatus('Selecione um arquivo de imagem primeiro.', true);
+      return;
+    }
+    if (file.size > 10 * 1024 * 1024) {
+      setStatus('O arquivo excede o limite de 10 MB.', true);
+      return;
+    }
+
+    const realType = await detectRealImageType(file);
+    if (!realType) {
+      setStatus('Arquivo inválido: o cabeçalho binário não corresponde a JPEG, PNG ou WebP.', true);
+      return;
+    }
+
+    const imgUrl = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(imgUrl);
+      const maxW = Number(maxWEl?.value || 0);
+      let w = img.naturalWidth;
+      let h = img.naturalHeight;
+      if (maxW > 0 && w > maxW) {
+        h = Math.round((h * maxW) / w);
+        w = maxW;
+      }
+
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) {
+        setStatus('Navegador sem suporte a Canvas 2D.', true);
+        return;
+      }
+      const mime = formatEl?.value || 'image/webp';
+      if (mime === 'image/jpeg') {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+      }
+      ctx.drawImage(img, 0, 0, w, h);
+
+      const q = (Number(qualityEl?.value || 80) || 80) / 100;
+      canvas.toBlob(
+        (blob) => {
+          if (!blob) {
+            setStatus('Falha ao comprimir a imagem.', true);
+            return;
+          }
+          if (outputBlobUrl) URL.revokeObjectURL(outputBlobUrl);
+          outputBlobUrl = URL.createObjectURL(blob);
+          outputExt = mime === 'image/jpeg' ? 'jpg' : 'webp';
+          outputBaseName = file.name.replace(/\.[^.]+$/, '') || 'imagem';
+
+          preview.innerHTML = `<img src="${outputBlobUrl}" alt="Pré-visualização comprimida" style="max-height: 220px; border-radius: 4px;" />`;
+          const kbOrig = (file.size / 1024).toFixed(1);
+          const kbNew = (blob.size / 1024).toFixed(1);
+          const diff = (((file.size - blob.size) / file.size) * 100).toFixed(1);
+          statsEl.textContent = `Original: ${kbOrig} KB → Comprimida: ${kbNew} KB (${diff}% de economia) · ${w}×${h} px`;
+          if (btnDown) btnDown.disabled = false;
+          setStatus('Imagem processada integralmente no navegador.');
+        },
+        mime,
+        q
+      );
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(imgUrl);
+      setStatus('Não foi possível decodificar esta imagem.', true);
+    };
+    img.src = imgUrl;
+  });
+
+  btnDown?.addEventListener('click', () => {
+    if (!outputBlobUrl) return;
+    const a = document.createElement('a');
+    a.href = outputBlobUrl;
+    a.download = `${outputBaseName}-otimizada.${outputExt}`;
+    a.click();
+  });
+</script>

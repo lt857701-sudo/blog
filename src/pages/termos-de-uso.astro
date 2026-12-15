@@ -1,0 +1,27 @@
+---
+import { getEntry, render } from 'astro:content';
+import Pagina from '../layouts/Pagina.astro';
+import { buildBreadcrumbJsonLd } from '../lib/seo';
+
+const entry = await getEntry('paginas', 'termos-de-uso');
+if (!entry) throw new Error('Página termos-de-uso.md não encontrada.');
+const { Content } = await render(entry);
+const breadcrumbs = [{ label: 'Início', href: '/' }, { label: entry.data.titulo }];
+---
+
+<Pagina
+  title={`${entry.data.titulo} — Treezy`}
+  description={entry.data.resumo}
+  breadcrumbs={breadcrumbs}
+  jsonLd={buildBreadcrumbJsonLd(breadcrumbs)}
+>
+  <section class="s">
+    <div class="w article-wrap">
+      <h1>{entry.data.titulo}</h1>
+      <p class="lead" style="margin: 12px 0 24px;">{entry.data.resumo}</p>
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+  </section>
+</Pagina>

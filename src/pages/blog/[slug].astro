@@ -1,0 +1,166 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Pagina from '../../layouts/Pagina.astro';
+import Artigo from '../../layouts/Artigo.astro';
+import CardArtigo from '../../components/CardArtigo.astro';
+import Banner from '../../components/Banner.astro';
+import categoriasBlog from '../../data/categorias-blog.json';
+import {
+  getActiveTools,
+  getPublishedAutores,
+  getPublishedBlog,
+  getPublishedSolucoes,
+} from '../../lib/conteudo';
+import { buildBreadcrumbJsonLd } from '../../lib/seo';
+
+export async function getStaticPaths() {
+  const articles = await getPublishedBlog();
+
+  const categoryPaths = categoriasBlog.map((cat) => ({
+    params: { slug: cat.slug },
+    props: {
+      kind: 'category' as const,
+      category: cat,
+      categoryArticles: articles.filter((a) => a.data.categoria === cat.slug),
+    },
+  }));
+
+  const articlePaths = articles.map((entry) => ({
+    params: { slug: entry.id },
+    props: {
+      kind: 'article' as const,
+      entry,
+    },
+  }));
+
+  return [...categoryPaths, ...articlePaths];
+}
+
+type Props =
+  | {
+      kind: 'category';
+      category: (typeof categoriasBlog)[number];
+      categoryArticles: CollectionEntry<'blog'>[];
+    }
+  | {
+      kind: 'article';
+      entry: CollectionEntry<'blog'>;
+    };
+
+const props = Astro.props;
+
+const [allArticles, autores, tools, solucoes] = await Promise.all([
+  getPublishedBlog(),
+  getPublishedAutores(),
+  getActiveTools(),
+  getPublishedSolucoes(),
+]);
+const autorMap = new Map(autores.map((a) => [a.id, a]));
+
+let articleRendered: Awaited<ReturnType<typeof render>> | null = null;
+let relacionados: CollectionEntry<'blog'>[] = [];
+let autorObj: CollectionEntry<'autores'> | undefined;
+let ferramentaObj: CollectionEntry<'ferramentas'> | undefined;
+let solucaoObj: CollectionEntry<'solucoes'> | undefined;
+
+if (props.kind === 'article') {
+  articleRendered = await render(props.entry);
+  autorObj = autorMap.get(props.entry.data.autor);
+  ferramentaObj = props.entry.data.ferramentaRelacionada
+    ? tools.find((t) => t.id === props.entry.data.ferramentaRelacionada)
+    : undefined;
+  solucaoObj = props.entry.data.solucaoRelacionada
+    ? solucoes.find((s) => s.id === props.entry.data.solucaoRelacionada)
+    : undefined;
+  relacionados = allArticles
+    .filter((a) => a.id !== props.entry.id && a.data.categoria === props.entry.data.categoria)
+    .slice(0, 3);
+}
+---
+
+{props.kind === 'category' ? (
+  <Pagina
+    title={`${props.category.nome} — Blog Treezy`}
+    description={props.category.descricao}
+    activeNav="blog"
+    noindex={props.categoryArticles.length === 0}
+    breadcrumbs={[
+      { label: 'Início', href: '/' },
+      { label: 'Blog', href: '/blog/' },
+      { label: props.category.nome },
+    ]}
+    jsonLd={buildBreadcrumbJsonLd([
+      { label: 'Início', href: '/' },
+      { label: 'Blog', href: '/blog/' },
+      { label: props.category.nome },
+    ])}
+  >
+    <section class="s s--hero s--tight">
+      <div class="w">
+        <p class="hero-eyebrow">Categoria editorial</p>
+        <h1>{props.category.nome}</h1>
+        <p class="lead" style="margin: 10px 0 18px; max-width: 64ch;">{props.category.descricao}</p>
+        <div class="filter-bar">
+          <a class="filter-chip" href="/blog/">Todos</a>
+          {categoriasBlog.map((cat) => (
+            <a
+              class="filter-chip"
+              class:list={[{ 'filter-chip--active': cat.slug === props.category.slug }]}
+              href={`/blog/${cat.slug}/`}
+              aria-current={cat.slug === props.category.slug ? 'page' : undefined}
+            >
+              {cat.nome}
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="s s--alt">
+      <div class="w split-layout">
+        <div class="split-main" style="display: grid; gap: 20px;">
+          {props.categoryArticles.length > 0 ? (
+            props.categoryArticles.map((art) => (
+              <CardArtigo
+                entry={art}
+                autorNome={autorMap.get(art.data.autor)?.data.nome}
+                horizontal={true}
+              />
+            ))
+          ) : (
+            <div class="card card--soft card--dashed">
+              <h2 style="font-size: 1.125rem; margin-bottom: 8px;">
+                Nenhum artigo publicado nesta categoria ainda
+              </h2>
+              <p>
+                Esta página permanece marcada como noindex enquanto não houver conteúdo editorial
+                publicado para esta categoria.
+              </p>
+            </div>
+          )}
+        </div>
+
+        <aside class="split-aside">
+          <Banner
+            formato="banner-categoria"
+            categoriaAlvo={props.category.slug}
+            labelDimensao="banner 300×250"
+          />
+        </aside>
+      </div>
+    </section>
+  </Pagina>
+) : (
+  articleRendered && (
+    <Artigo
+      entry={props.entry}
+      autor={autorObj}
+      ferramenta={ferramentaObj}
+      solucao={solucaoObj}
+      relacionados={relacionados}
+      headings={articleRendered.headings}
+    >
+      <articleRendered.Content />
+    </Artigo>
+  )
+)}

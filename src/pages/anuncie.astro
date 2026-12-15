@@ -1,0 +1,123 @@
+---
+import Pagina from '../layouts/Pagina.astro';
+import site from '../data/site.json';
+import { buildBreadcrumbJsonLd } from '../lib/seo';
+
+const breadcrumbs = [{ label: 'Início', href: '/' }, { label: 'Anuncie no Treezy' }];
+
+const formatos = [
+  { nome: 'Banner na página inicial', detalhe: 'Topo ou rodapé · 970×90 px · Impressões e cliques' },
+  { nome: 'Banner em categorias', detalhe: 'Listagem e barra lateral · 300×250 px · Impressões e cliques' },
+  { nome: 'Espaço na central de ferramentas', detalhe: 'Central e utilitários · 970×90 px · Impressões e cliques' },
+  { nome: 'Empresa em destaque', detalhe: 'Empresas parceiras e barra lateral · Logo + descrição · Cliques' },
+  { nome: 'Patrocínio de categoria', detalhe: 'Associação por tema editorial · Período fechado · Impressões' },
+  { nome: 'Artigo patrocinado', detalhe: 'Blog · Selo de patrocínio e link rel="sponsored" · Visualizações' },
+  { nome: 'Conteúdo de marca', detalhe: 'Material informativo identificado · Visualizações e cliques' },
+];
+
+const pacotes = [
+  { periodo: '7 dias', preco: '[PREÇO]' },
+  { periodo: '15 dias', preco: '[PREÇO]' },
+  { periodo: '30 dias', preco: '[PREÇO]' },
+];
+---
+
+<Pagina
+  title="Anuncie no Treezy"
+  description="Espaços comerciais identificados no Treezy, com formatos, períodos de 7, 15 e 30 dias e regras claras de transparência."
+  activeNav="anuncie"
+  breadcrumbs={breadcrumbs}
+  jsonLd={buildBreadcrumbJsonLd(breadcrumbs)}
+>
+  <section class="s s--hero">
+    <div class="w">
+      <p class="hero-eyebrow">Comercial e Mídia</p>
+      <h1>Anuncie no Treezy</h1>
+      <p class="lead" style="margin: 12px 0 22px; max-width: 640px;">
+        Espaços comerciais identificados, com formatos, períodos e métricas informados antes da
+        contratação.
+      </p>
+      <a class="btn btn--pill" href="#proposta">Ver canais comerciais</a>
+    </div>
+  </section>
+
+  <section class="s">
+    <div class="w">
+      <p class="section-label">Formatos comerciais</p>
+      <div class="grid-cards">
+        {formatos.map((fmt) => (
+          <div class="card">
+            <div class="card-media card-media--logo" style="margin-bottom: 10px;">
+              <span class="badge-sponsored">Publicidade</span>
+            </div>
+            <h3>{fmt.nome}</h3>
+            <p class="meta">{fmt.detalhe}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="s s--alt">
+    <div class="w">
+      <p class="section-label">Pacotes por período (preços a definir)</p>
+      <div class="grid-cards">
+        {pacotes.map((pk) => (
+          <div class="card">
+            <h3 style="margin-top: 0;">{pk.periodo}</h3>
+            <p style="font-size: 1.5rem; font-weight: 800; margin: 10px 0; color: var(--brand);">
+              {pk.preco}
+            </p>
+            <p>
+              Entregáveis, métricas disponíveis (impressões, cliques e CTR), regras de aprovação e
+              política de cancelamento informados na proposta.
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="s">
+    <div class="w grid-cards--2" style="display: grid; gap: 24px;">
+      <div>
+        <p class="section-label">Transparência</p>
+        <div class="card">
+          <ul style="margin: 0; padding-left: 18px; display: grid; gap: 8px;">
+            <li>Publicidade e patrocínio sempre identificados visualmente.</li>
+            <li>Links pagos utilizam obrigatoriamente <code>rel="sponsored"</code>.</li>
+            <li>Sem promessa de posicionamento no Google ou tráfego garantido.</li>
+            <li>Anúncios sempre separados de recomendações editoriais independentes.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        <p class="section-label">Mídia kit</p>
+        <div class="card card--dashed">
+          <p>
+            Dados reais de audiência (impressões, cliques, CTR e visualizações) serão publicados
+            somente após a operação estar no ar e com coleta consolidada de métricas.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s s--alt" id="proposta">
+    <div class="w">
+      <p class="section-label">Divulgações e parcerias</p>
+      <div class="card card--soft" style="max-width: 720px; padding: 26px;">
+        <h2>Atendimento comercial sem formulários</h2>
+        <p style="margin-bottom: 12px;">
+          Não captamos contatos de visitantes por formulário neste site. Os canais oficiais de
+          atendimento para divulgações no blog e espaços patrocinados serão disponibilizados nesta
+          página.
+        </p>
+        <p>
+          Canal comercial reservado: <strong>{site.contato.emailComercial}</strong>.
+        </p>
+      </div>
+    </div>
+  </section>
+</Pagina>

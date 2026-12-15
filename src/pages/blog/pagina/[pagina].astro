@@ -1,0 +1,66 @@
+---
+import Pagina from '../../../layouts/Pagina.astro';
+import CardArtigo from '../../../components/CardArtigo.astro';
+import Paginacao from '../../../components/Paginacao.astro';
+import Banner from '../../../components/Banner.astro';
+import { getPublishedAutores, getPublishedBlog } from '../../../lib/conteudo';
+import { buildBreadcrumbJsonLd } from '../../../lib/seo';
+
+export async function getStaticPaths() {
+  const PAGE_SIZE = 6;
+  const articles = await getPublishedBlog();
+  const totalPages = Math.max(1, Math.ceil(articles.length / PAGE_SIZE));
+  const paths = [];
+  for (let p = 2; p <= totalPages; p++) {
+    const start = (p - 1) * PAGE_SIZE;
+    paths.push({
+      params: { pagina: String(p) },
+      props: {
+        page: p,
+        lastPage: totalPages,
+        items: articles.slice(start, start + PAGE_SIZE),
+      },
+    });
+  }
+  return paths;
+}
+
+const { page, lastPage, items } = Astro.props;
+const autores = await getPublishedAutores();
+const autorMap = new Map(autores.map((a) => [a.id, a.data.nome]));
+
+const breadcrumbs = [
+  { label: 'Início', href: '/' },
+  { label: 'Blog', href: '/blog/' },
+  { label: `Página ${page}` },
+];
+---
+
+<Pagina
+  title={`Blog — Página ${page} — Treezy`}
+  description={`Página ${page} de artigos, tutoriais e guias do Treezy.`}
+  activeNav="blog"
+  breadcrumbs={breadcrumbs}
+  jsonLd={buildBreadcrumbJsonLd(breadcrumbs)}
+>
+  <section class="s">
+    <div class="w">
+      <h1 style="margin-bottom: 20px;">Blog — Página {page}</h1>
+      <div class="split-layout">
+        <div class="split-main" style="display: grid; gap: 20px;">
+          {items.map((art) => (
+            <CardArtigo
+              entry={art}
+              autorNome={autorMap.get(art.data.autor)}
+              horizontal={true}
+            />
+          ))}
+          <Paginacao currentPage={page} lastPage={lastPage} basePath="/blog" />
+        </div>
+        <aside class="split-aside">
+          <Banner formato="banner-sidebar" labelDimensao="banner 300×250" />
+        </aside>
+      </div>
+    </div>
+  </section>
+</Pagina>

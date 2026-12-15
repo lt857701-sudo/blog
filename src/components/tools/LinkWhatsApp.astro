@@ -1,0 +1,89 @@
+<div class="tool-workspace" id="tool-whatsapp">
+  <div class="tool-col-input">
+    <div class="grid-cards--2" style="display: grid; gap: 12px;">
+      <div>
+        <label for="wa-ddi">Código do país (DDI)</label>
+        <input id="wa-ddi" type="text" value="55" maxlength="4" inputmode="numeric" />
+      </div>
+      <div>
+        <label for="wa-phone">DDD + número</label>
+        <input id="wa-phone" type="tel" placeholder="11999999999" maxlength="20" />
+      </div>
+    </div>
+
+    <label for="wa-msg" style="margin-top: 14px;">Mensagem inicial (opcional)</label>
+    <textarea id="wa-msg" rows="3" maxlength="1000" placeholder="Olá! Gostaria de mais informações."></textarea>
+
+    <button type="button" class="btn" id="wa-generate" style="margin-top: 16px;">
+      Gerar link de WhatsApp
+    </button>
+    <div id="wa-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="tool-col-output">
+    <label>Link gerado</label>
+    <div class="tool-result-box">
+      <div class="tool-result-mono" id="wa-output">Preencha o número e gere o link.</div>
+    </div>
+    <div class="tool-actions">
+      <button type="button" class="btn btn--outline btn--sm" id="wa-copy" disabled>
+        Copiar link
+      </button>
+      <a class="btn btn--outline btn--sm" id="wa-open" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true">
+        Testar link
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const ddiEl = document.getElementById('wa-ddi') as HTMLInputElement | null;
+  const phoneEl = document.getElementById('wa-phone') as HTMLInputElement | null;
+  const msgEl = document.getElementById('wa-msg') as HTMLTextAreaElement | null;
+  const btnGen = document.getElementById('wa-generate') as HTMLButtonElement | null;
+  const btnCopy = document.getElementById('wa-copy') as HTMLButtonElement | null;
+  const btnOpen = document.getElementById('wa-open') as HTMLAnchorElement | null;
+  const outEl = document.getElementById('wa-output') as HTMLElement | null;
+  const feedback = document.getElementById('wa-feedback') as HTMLElement | null;
+
+  let lastUrl = '';
+
+  function setStatus(msg: string, isErr = false) {
+    if (!feedback) return;
+    feedback.textContent = msg;
+    feedback.className = `form-feedback is-visible ${isErr ? 'form-feedback--err' : 'form-feedback--ok'}`;
+  }
+
+  btnGen?.addEventListener('click', () => {
+    if (!ddiEl || !phoneEl || !msgEl || !outEl) return;
+    const ddi = ddiEl.value.replace(/\D/g, '');
+    const phone = phoneEl.value.replace(/\D/g, '');
+    if (!ddi || phone.length < 8) {
+      setStatus('Informe um DDI e um número válido com DDD.', true);
+      phoneEl.focus();
+      return;
+    }
+
+    const msg = msgEl.value.trim();
+    const base = `https://wa.me/${ddi}${phone}`;
+    lastUrl = msg ? `${base}?text=${encodeURIComponent(msg)}` : base;
+
+    outEl.textContent = lastUrl;
+    if (btnCopy) btnCopy.disabled = false;
+    if (btnOpen) {
+      btnOpen.href = lastUrl;
+      btnOpen.removeAttribute('aria-disabled');
+    }
+    setStatus('Link gerado com sucesso.');
+  });
+
+  btnCopy?.addEventListener('click', async () => {
+    if (!lastUrl) return;
+    try {
+      await navigator.clipboard.writeText(lastUrl);
+      setStatus('Link copiado para a área de transferência.');
+    } catch {
+      setStatus('Não foi possível copiar automaticamente.', true);
+    }
+  });
+</script>

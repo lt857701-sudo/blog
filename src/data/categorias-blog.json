@@ -1,0 +1,32 @@
+[
+  {
+    "slug": "seo-marketing-digital",
+    "nome": "SEO e Marketing Digital",
+    "descricao": "SEO técnico, conteúdo, tráfego orgânico, anúncios, analytics e conversão."
+  },
+  {
+    "slug": "links-redes-sociais",
+    "nome": "Links e Redes Sociais",
+    "descricao": "Link na bio, QR Code, WhatsApp, campanhas e rastreamento de links."
+  },
+  {
+    "slug": "tecnologia-desenvolvimento",
+    "nome": "Tecnologia e Desenvolvimento",
+    "descricao": "Desenvolvimento web, hospedagem, DNS, segurança, programação, APIs e infraestrutura."
+  },
+  {
+    "slug": "produtividade-digital",
+    "nome": "Produtividade Digital",
+    "descricao": "Organização, automação pessoal, utilitários, gestão de tarefas e fluxos digitais."
+  },
+  {
+    "slug": "inteligencia-artificial",
+    "nome": "Inteligência Artificial",
+    "descricao": "Ferramentas de IA, aplicações práticas, agentes, automações e análise crítica."
+  },
+  {
+    "slug": "negocios-digitais",
+    "nome": "Negócios Digitais",
+    "descricao": "Presença digital, empreendedorismo, vendas, operação, sistemas e CRM."
+  }
+]

@@ -1,0 +1,78 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Pagina from '../../layouts/Pagina.astro';
+import CardArtigo from '../../components/CardArtigo.astro';
+import { getPublishedAutores, getPublishedBlog } from '../../lib/conteudo';
+import { buildBreadcrumbJsonLd } from '../../lib/seo';
+
+export async function getStaticPaths() {
+  const autores = await getPublishedAutores();
+  return autores.map((autor) => ({
+    params: { slug: autor.id },
+    props: { autor },
+  }));
+}
+
+export interface Props {
+  autor: CollectionEntry<'autores'>;
+}
+
+const { autor } = Astro.props;
+const { Content } = await render(autor);
+const articles = (await getPublishedBlog()).filter((a) => a.data.autor === autor.id);
+
+const breadcrumbs = [
+  { label: 'Início', href: '/' },
+  { label: 'Autores', href: '/autores/' },
+  { label: autor.data.nome },
+];
+---
+
+<Pagina
+  title={`${autor.data.nome} — Autores Treezy`}
+  description={autor.data.bio}
+  breadcrumbs={breadcrumbs}
+  jsonLd={buildBreadcrumbJsonLd(breadcrumbs)}
+>
+  <section class="s">
+    <div class="w article-wrap">
+      <div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: center;">
+        {autor.data.avatar && (
+          <img
+            src={autor.data.avatar}
+            alt={autor.data.avatarAlt ?? autor.data.nome}
+            width="80"
+            height="80"
+            style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover;"
+          />
+        )}
+        <div>
+          <h1>{autor.data.nome}</h1>
+          <p class="kicker" style="margin-top: 4px;">{autor.data.cargo}</p>
+        </div>
+      </div>
+
+      <p class="lead" style="margin-top: 16px;">{autor.data.bio}</p>
+      <div class="prose" style="margin-top: 14px;">
+        <Content />
+      </div>
+    </div>
+  </section>
+
+  <section class="s">
+    <div class="w">
+      <h2>Artigos de {autor.data.nome}</h2>
+      {articles.length > 0 ? (
+        <div class="grid-cards">
+          {articles.map((art) => (
+            <CardArtigo entry={art} autorNome={autor.data.nome} />
+          ))}
+        </div>
+      ) : (
+        <div class="card card--soft card--dashed">
+          <p>Nenhum artigo publicado por este autor no ambiente de produção até o momento.</p>
+        </div>
+      )}
+    </div>
+  </section>
+</Pagina>

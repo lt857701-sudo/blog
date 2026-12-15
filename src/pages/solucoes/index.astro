@@ -1,0 +1,86 @@
+---
+import Pagina from '../../layouts/Pagina.astro';
+import site from '../../data/site.json';
+import { getPublishedSolucoes } from '../../lib/conteudo';
+import { buildBreadcrumbJsonLd } from '../../lib/seo';
+
+const solucoes = await getPublishedSolucoes();
+const breadcrumbs = [{ label: 'Início', href: '/' }, { label: 'Soluções' }];
+
+const etapas = [
+  { i: 1, nome: 'Contato e diagnóstico', desc: 'Entendimento objetivo do problema, fluxo atual e requisitos.' },
+  { i: 2, nome: 'Proposta e escopo', desc: 'Definição clara de entregáveis, responsabilidades e prazos.' },
+  { i: 3, nome: 'Execução', desc: 'Desenvolvimento em entregas verificáveis com acompanhamento.' },
+  { i: 4, nome: 'Entrega e suporte', desc: 'Publicação, orientação de uso e política de suporte acordada.' },
+];
+---
+
+<Pagina
+  title="Soluções digitais para empresas — Treezy"
+  description="Criação de sites, CRM e sistemas, automação de processos, inteligência artificial e produtos digitais com escopo claro."
+  activeNav="solucoes"
+  breadcrumbs={breadcrumbs}
+  jsonLd={buildBreadcrumbJsonLd(breadcrumbs)}
+>
+  <section class="s s--hero">
+    <div class="w">
+      <p class="hero-eyebrow">Treezy para Empresas</p>
+      <h1>Soluções digitais para empresas</h1>
+      <p class="lead" style="margin: 12px 0 22px; max-width: 640px;">
+        Sites, sistemas, automações e inteligência artificial, com escopo claro e acompanhamento.
+      </p>
+      <a class="btn btn--pill" href="#contato">Ver informações de atendimento</a>
+    </div>
+  </section>
+
+  <section class="s">
+    <div class="w">
+      <p class="section-label">Frentes comerciais</p>
+      <div class="grid-cards">
+        {solucoes.map((sol, idx) => (
+          <a class="card" href={`/solucoes/${sol.id}/`}>
+            <p class="cat-index">{String(idx + 1).padStart(2, '0')}</p>
+            <h3 style="margin-top: 0;">{sol.data.titulo}</h3>
+            <p>{sol.data.resumo}</p>
+            <p class="kicker" style="margin-top: 12px;">Ver detalhes →</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="s s--alt">
+    <div class="w">
+      <p class="section-label">Como funciona</p>
+      <div class="grid-cards">
+        {etapas.map((et) => (
+          <div class="card">
+            <p class="kicker">Etapa {et.i}</p>
+            <h3 style="margin-top: 4px;">{et.nome}</h3>
+            <p>{et.desc}</p>
+          </div>
+        ))}
+      </div>
+      <div class="card card--dashed" style="margin-top: 22px;">
+        <p>Exemplos e demonstrações: exibir somente quando existirem trabalhos reais publicados.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="contato">
+    <div class="w">
+      <p class="section-label">Atendimento comercial</p>
+      <div class="card card--soft" style="max-width: 720px; padding: 26px;">
+        <h2>Canais para solicitação de projetos</h2>
+        <p style="margin-bottom: 12px;">
+          Esta página não armazena dados nem recebe envios de formulário ou e-mails pelo site.
+        </p>
+        <p style="margin-bottom: 14px;">
+          Os contatos diretos para orçamentos e projetos serão publicados aqui em breve. Canal
+          reservado para atendimento: <strong>{site.contato.emailComercial}</strong>.
+        </p>
+        <a class="btn btn--outline btn--sm btn--pill" href="/contato/">Ir para página de contato →</a>
+      </div>
+    </div>
+  </section>
+</Pagina>

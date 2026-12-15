@@ -1,0 +1,45 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getActiveCampanhas } from '../lib/conteudo';
+
+export interface Props {
+  formato: CollectionEntry<'campanhas'>['data']['formato'];
+  categoriaAlvo?: string;
+  labelDimensao?: string;
+}
+
+const { formato, categoriaAlvo, labelDimensao = 'banner 970×90' } = Astro.props;
+const campanhas = await getActiveCampanhas(formato, categoriaAlvo);
+const campanha = campanhas[0];
+const isSidebar = formato === 'banner-sidebar';
+---
+
+<div class="ad-wrap">
+  {campanha ? (
+    <div class="ad-slot" class:list={[{ 'ad-slot--sidebar': isSidebar, 'ad-slot--leaderboard': !isSidebar }]}>
+      <span class="badge-sponsored">Publicidade · {campanha.data.anunciante}</span>
+      <a
+        href={campanha.data.urlDestino}
+        target="_blank"
+        rel="sponsored noopener noreferrer"
+        style="display: block; max-width: 100%;"
+      >
+        <img
+          src={campanha.data.imagem}
+          alt={campanha.data.imagemAlt}
+          loading="lazy"
+          style="border-radius: 4px; max-height: 220px; object-fit: cover;"
+        />
+      </a>
+    </div>
+  ) : (
+    <div
+      class="ad-slot"
+      class:list={[{ 'ad-slot--sidebar': isSidebar, 'ad-slot--leaderboard': !isSidebar }]}
+    >
+      <span class="badge-sponsored">Publicidade</span>
+      <span>Espaço patrocinado · {labelDimensao}</span>
+      <a href="/anuncie/" class="kicker">Anuncie no Treezy →</a>
+    </div>
+  )}
+</div>

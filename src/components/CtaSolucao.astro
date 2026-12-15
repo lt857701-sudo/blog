@@ -1,0 +1,23 @@
+---
+export interface Props {
+  titulo?: string;
+  descricao?: string;
+  href?: string;
+  label?: string;
+}
+
+const {
+  titulo = 'Precisa de ajuda com este tema na sua empresa?',
+  descricao = 'Conheça as soluções da Treezy para sites, sistemas, automação e inteligência artificial aplicada.',
+  href = '/solucoes/',
+  label = 'Conheça as soluções',
+} = Astro.props;
+---
+
+<div class="card card--cta" style="margin-top: 28px;">
+  <h3 style="margin-top: 0;">{titulo}</h3>
+  <p style="margin-bottom: 12px;">{descricao}</p>
+  <a class="btn btn--outline btn--sm" href={href}>
+    {label}
+  </a>
+</div>

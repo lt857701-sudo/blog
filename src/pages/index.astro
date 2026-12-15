@@ -1,0 +1,340 @@
+---
+import Base from '../layouts/Base.astro';
+import CardArtigo from '../components/CardArtigo.astro';
+import CardFerramenta from '../components/CardFerramenta.astro';
+import Banner from '../components/Banner.astro';
+import categoriasBlog from '../data/categorias-blog.json';
+import categoriasFerramentas from '../data/categorias-ferramentas.json';
+import site from '../data/site.json';
+import {
+  getActiveTools,
+  getBlogCategoryBySlug,
+  getPublishedAutores,
+  getPublishedBlog,
+  getPublishedNovidades,
+  getPublishedParceiros,
+  getPublishedSolucoes,
+} from '../lib/conteudo';
+import { buildOrganizationJsonLd, buildWebSiteJsonLd } from '../lib/seo';
+import { formatDatePtBr } from '../lib/slugs';
+
+const [articles, tools, solucoes, novidades, parceiros, autores] = await Promise.all([
+  getPublishedBlog(),
+  getActiveTools(),
+  getPublishedSolucoes(),
+  getPublishedNovidades(),
+  getPublishedParceiros(),
+  getPublishedAutores(),
+]);
+
+const autorMap = new Map(autores.map((a) => [a.id, a.data.nome]));
+
+const flagged = articles
+  .filter((a) => a.data.destaque)
+  .sort((a, b) => (a.data.ordemDestaque ?? 99) - (b.data.ordemDestaque ?? 99));
+
+const featuredList = flagged.length > 0 ? flagged.slice(0, 4) : articles.slice(0, 4);
+const mainFeatured = featuredList[0];
+const secondaryFeatured = featuredList.slice(1, 4);
+const heroDockItems = featuredList.slice(0, 2);
+const recentArticles = articles.slice(0, 6);
+const topTools = tools.slice(0, 8);
+const latestNews = novidades.slice(0, 3);
+const topPartners = parceiros.slice(0, 4);
+
+const categoryCounts = new Map<string, number>();
+for (const art of articles) {
+  categoryCounts.set(art.data.categoria, (categoryCounts.get(art.data.categoria) ?? 0) + 1);
+}
+---
+
+<Base
+  title={`${site.nome} — Tecnologia, Marketing, Negócios e Soluções Digitais`}
+  description={site.descricao}
+  activeNav="inicio"
+  jsonLd={[buildOrganizationJsonLd(), buildWebSiteJsonLd()]}
+>
+  <section class="s--hero-mag">
+    <div class="w">
+      <div class="hero-showcase">
+        <img
+          class="hero-showcase__bg"
+          src="/img/hero-portal.webp"
+          alt="Estação minimalista em alumínio escovado, prisma de vidro óptico e manual editorial sobre pedra travertino iluminada"
+          width="1280"
+          height="714"
+          loading="eager"
+        />
+        <div class="hero-showcase__scrim" aria-hidden="true"></div>
+
+        <div class="hero-showcase__inner">
+          <div class="hero-showcase__copy">
+            <span class="cat-tag cat-tag--on-photo">Portal Editorial · Ferramentas &amp; Soluções</span>
+            <h1>Tecnologia, marketing e negócios digitais em um só portal</h1>
+            <p>
+              Guias práticos, utilitários gratuitos no navegador e projetos sob medida reunidos com
+              clareza e rigor editorial.
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <a class="btn btn--pill" href="/ferramentas/">Explorar ferramentas</a>
+              <a class="btn btn--pill btn--ghost-white" href="/blog/">Ler o blog</a>
+            </div>
+          </div>
+
+          {heroDockItems.length > 0 && (
+            <div class="hero-dock" aria-label="Destaques em leitura">
+              {heroDockItems.map((item) => {
+                const cat = getBlogCategoryBySlug(item.data.categoria);
+                return (
+                  <a class="hero-dock__item" href={`/blog/${item.id}/`}>
+                    <img src={item.data.imagem} alt={item.data.imagemAlt} loading="eager" />
+                    <div>
+                      <div class="hero-dock__meta">{cat?.nome ?? item.data.categoria}</div>
+                      <div class="hero-dock__title">{item.data.titulo}</div>
+                    </div>
+                  </a>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {mainFeatured && (
+    <section class="s s--alt">
+      <div class="w">
+        <div class="section-head section-head--rule">
+          <div>
+            <p class="section-label">Em alta</p>
+            <h2 class="section-title">Conteúdo em destaque</h2>
+          </div>
+          <nav class="inline-tabs" aria-label="Atalhos por categoria do blog">
+            <a class="is-active" href="/blog/">Todos</a>
+            {categoriasBlog.slice(0, 4).map((cat) => (
+              <a href={`/blog/${cat.slug}/`}>{cat.nome}</a>
+            ))}
+          </nav>
+        </div>
+
+        <div class="featured-grid">
+          <CardArtigo
+            entry={mainFeatured}
+            autorNome={autorMap.get(mainFeatured.data.autor)}
+            featured={true}
+          />
+          {secondaryFeatured.length > 0 && (
+            <div class="featured-secondary">
+              {secondaryFeatured.map((item) => (
+                <CardArtigo
+                  entry={item}
+                  autorNome={autorMap.get(item.data.autor)}
+                  horizontal={true}
+                  compact={true}
+                />
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="s">
+    <div class="w">
+      <div class="section-head section-head--rule">
+        <div>
+          <p class="section-label">Publicações recentes</p>
+          <h2 class="section-title">Últimos artigos do blog</h2>
+        </div>
+        <a class="kicker" href="/blog/">Explorar arquivo completo →</a>
+      </div>
+
+      <div class="split-layout">
+        <div class="split-main">
+          {recentArticles.length > 0 ? (
+            <div style="display: grid; gap: 16px;">
+              {recentArticles.map((art) => (
+                <CardArtigo
+                  entry={art}
+                  autorNome={autorMap.get(art.data.autor)}
+                  horizontal={true}
+                />
+              ))}
+              <div style="display: flex; justify-content: center; margin-top: 8px;">
+                <a class="btn btn--outline btn--pill" href="/blog/">Ver todos os artigos</a>
+              </div>
+            </div>
+          ) : (
+            <div class="card card--soft card--dashed">
+              <p>
+                Novos artigos originais sobre tecnologia, SEO, produtividade e negócios digitais
+                estão em preparação editorial. Explore as categorias ao lado ou utilize a central de
+                ferramentas.
+              </p>
+            </div>
+          )}
+        </div>
+
+        <aside class="split-aside">
+          <div class="card sidebar-about">
+            <div class="sidebar-about__avatar" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 6h14M12 6v13" />
+                <circle cx="17.5" cy="16.5" r="2.2" fill="currentColor" stroke="none" />
+              </svg>
+            </div>
+            <h3 style="margin-top: 0;">Redação Treezy</h3>
+            <p class="meta" style="margin: 6px 0 14px;">
+              Conteúdo técnico independente sobre SEO, produtividade, IA e software sem ruído.
+            </p>
+            <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 8px;">
+              <a class="btn btn--sm btn--outline btn--pill" href="/sobre/">Sobre nós</a>
+              <a class="btn btn--sm btn--outline btn--pill" href="/rss.xml">Feed RSS</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h4>Categorias editoriais</h4>
+            <div class="cat-list">
+              {categoriasBlog.map((cat) => {
+                const count = categoryCounts.get(cat.slug) ?? 0;
+                return (
+                  <a class="cat-list__row" href={`/blog/${cat.slug}/`}>
+                    <span>{cat.nome}</span>
+                    <span class="cat-list__num">{String(count).padStart(2, '0')}</span>
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+
+          <div class="card">
+            <h4>Ferramentas populares</h4>
+            <div class="cat-list">
+              {topTools.slice(0, 4).map((tool) => (
+                <a class="cat-list__row" href={`/ferramentas/${tool.id}/`}>
+                  <span>{tool.data.titulo}</span>
+                  <span class="cat-list__num">→</span>
+                </a>
+              ))}
+            </div>
+            <a class="kicker" href="/ferramentas/" style="display: inline-block; margin-top: 12px;">
+              Abrir central completa →
+            </a>
+          </div>
+
+          <Banner formato="banner-sidebar" labelDimensao="banner 300×250" />
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="s s--alt">
+    <div class="w">
+      <div class="section-head section-head--rule">
+        <div>
+          <p class="section-label">Ferramentas populares</p>
+          <h2 class="section-title">Utilitários gratuitos prontos para uso</h2>
+        </div>
+        <nav class="inline-tabs" aria-label="Grupos de ferramentas">
+          <a class="is-active" href="/ferramentas/">Todas</a>
+          {categoriasFerramentas.slice(0, 4).map((grp) => (
+            <a href={`/ferramentas/${grp.slug}/`}>{grp.nome}</a>
+          ))}
+        </nav>
+      </div>
+      <div class="grid-cards grid-cards--4">
+        {topTools.map((tool) => (
+          <CardFerramenta entry={tool} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="s">
+    <div class="w">
+      <div class="section-head section-head--rule">
+        <div>
+          <p class="section-label">Soluções Treezy</p>
+          <h2 class="section-title">Projetos digitais sob medida para empresas</h2>
+        </div>
+        <a class="btn btn--sm btn--pill" href="/solucoes/#contato">Solicitar contato</a>
+      </div>
+      <div class="grid-cards">
+        {solucoes.map((sol, idx) => (
+          <a class="card" href={`/solucoes/${sol.id}/`}>
+            <p class="cat-index">{String(idx + 1).padStart(2, '0')}</p>
+            <h3 style="margin-top: 2px;">{sol.data.titulo}</h3>
+            <p>{sol.data.resumo}</p>
+            <p class="kicker" style="margin-top: 12px;">Ver detalhes →</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {latestNews.length > 0 && (
+    <section class="s s--alt">
+      <div class="w">
+        <div class="section-head section-head--rule">
+          <div>
+            <p class="section-label">Novidades</p>
+            <h2 class="section-title">Atualizações de tecnologia e mercado</h2>
+          </div>
+          <a class="kicker" href="/novidades/">Todas as novidades →</a>
+        </div>
+        <div style="display: grid; gap: 16px;">
+          {latestNews.map((item) => (
+            <a
+              class="card"
+              href={`/novidades/${item.id}/`}
+              style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center;"
+            >
+              <div class="card-media card-media--news">
+                <img src={item.data.imagem} alt={item.data.imagemAlt} loading="lazy" />
+              </div>
+              <div style="flex: 1 1 260px;">
+                <p class="kicker">
+                  {item.data.tipo.toUpperCase()} · Fonte: {item.data.fonteNome}
+                </p>
+                <h3 style="margin: 4px 0;">{item.data.titulo}</h3>
+                <p class="meta">{formatDatePtBr(item.data.dataPublicacao)}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {topPartners.length > 0 && (
+    <section class="s">
+      <div class="w">
+        <p class="section-label">Empresas parceiras</p>
+        <div class="grid-cards">
+          {topPartners.map((par) => (
+            <a class="card" href={`/empresas-parceiras/${par.id}/`}>
+              <div class="card-media card-media--logo">
+                <img src={par.data.logo} alt={par.data.logoAlt} loading="lazy" />
+              </div>
+              <h3>{par.data.nome}</h3>
+              <p class="meta" style="margin-bottom: 8px;">{par.data.segmento}</p>
+              <span class="badge-sponsored" style="text-transform: capitalize;">
+                {par.data.tipoRelacao}
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="s s--alt">
+    <div class="w">
+      <p class="section-label">Espaço patrocinado</p>
+      <Banner formato="banner-home" labelDimensao="banner 970×90" />
+    </div>
+  </section>
+</Base>

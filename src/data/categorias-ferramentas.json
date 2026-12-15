@@ -1,0 +1,42 @@
+[
+  {
+    "slug": "verificadores",
+    "nome": "Verificadores",
+    "descricao": "Consultas de IP, rede, cabeçalhos e diagnósticos técnicos."
+  },
+  {
+    "slug": "texto",
+    "nome": "Texto",
+    "descricao": "Manipulação, limpeza, contagem e formatação de texto."
+  },
+  {
+    "slug": "conversores",
+    "nome": "Conversores",
+    "descricao": "Conversões de codificação, formatos e unidades."
+  },
+  {
+    "slug": "geradores",
+    "nome": "Geradores",
+    "descricao": "QR Codes, senhas seguras, links de WhatsApp e parâmetros UTM."
+  },
+  {
+    "slug": "desenvolvimento",
+    "nome": "Desenvolvimento",
+    "descricao": "Validadores, formatadores e utilitários para código e dados."
+  },
+  {
+    "slug": "imagens",
+    "nome": "Imagens",
+    "descricao": "Compressão e conversão de formatos de imagem diretamente no navegador."
+  },
+  {
+    "slug": "data-hora",
+    "nome": "Data e hora",
+    "descricao": "Conversores de timestamps e fusos."
+  },
+  {
+    "slug": "outros",
+    "nome": "Outros",
+    "descricao": "Utilitários complementares para tarefas digitais do dia a dia."
+  }
+]

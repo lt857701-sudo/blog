@@ -1,0 +1,45 @@
+---
+import Pagina from '../../layouts/Pagina.astro';
+import { getPublishedAutores } from '../../lib/conteudo';
+import { buildBreadcrumbJsonLd } from '../../lib/seo';
+
+const autores = await getPublishedAutores();
+const breadcrumbs = [{ label: 'Início', href: '/' }, { label: 'Autores' }];
+---
+
+<Pagina
+  title="Autores e equipe editorial — Treezy"
+  description="Conheça os autores e responsáveis editoriais pelo conteúdo do portal Treezy."
+  breadcrumbs={breadcrumbs}
+  jsonLd={buildBreadcrumbJsonLd(breadcrumbs)}
+>
+  <section class="s s--tight">
+    <div class="w">
+      <h1>Autores</h1>
+      <p class="lead" style="margin-top: 10px; max-width: 680px;">
+        Responsáveis pela produção, revisão técnica e atualização do conteúdo editorial do Treezy.
+      </p>
+    </div>
+  </section>
+
+  <section class="s">
+    <div class="w grid-cards">
+      {autores.map((autor) => (
+        <a class="card" href={`/autores/${autor.id}/`}>
+          {autor.data.avatar && (
+            <img
+              src={autor.data.avatar}
+              alt={autor.data.avatarAlt ?? autor.data.nome}
+              width="64"
+              height="64"
+              style="width: 64px; height: 64px; border-radius: 50%; object-fit: cover; margin-bottom: 10px;"
+            />
+          )}
+          <h2 style="font-size: 1.125rem; margin-bottom: 4px;">{autor.data.nome}</h2>
+          <p class="kicker" style="margin-bottom: 8px;">{autor.data.cargo}</p>
+          <p>{autor.data.bio}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</Pagina>

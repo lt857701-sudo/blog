@@ -1,0 +1,242 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Pagina from '../../layouts/Pagina.astro';
+import CardFerramenta from '../../components/CardFerramenta.astro';
+import Banner from '../../components/Banner.astro';
+import QrCode from '../../components/tools/QrCode.astro';
+import GeradorSenha from '../../components/tools/GeradorSenha.astro';
+import LinkWhatsApp from '../../components/tools/LinkWhatsApp.astro';
+import GeradorUtm from '../../components/tools/GeradorUtm.astro';
+import FormatadorJson from '../../components/tools/FormatadorJson.astro';
+import CompressorImagem from '../../components/tools/CompressorImagem.astro';
+import PngParaWebp from '../../components/tools/PngParaWebp.astro';
+import MeuIp from '../../components/tools/MeuIp.astro';
+import categoriasFerramentas from '../../data/categorias-ferramentas.json';
+import { getActiveTools, getToolGroupBySlug } from '../../lib/conteudo';
+import { buildBreadcrumbJsonLd, buildToolJsonLd } from '../../lib/seo';
+
+export async function getStaticPaths() {
+  const activeTools = await getActiveTools();
+
+  const groupPaths = categoriasFerramentas.map((grp) => ({
+    params: { slug: grp.slug },
+    props: {
+      kind: 'group' as const,
+      group: grp,
+      groupTools: activeTools.filter((t) => t.data.grupo === grp.slug),
+    },
+  }));
+
+  const toolPaths = activeTools.map((tool) => ({
+    params: { slug: tool.id },
+    props: {
+      kind: 'tool' as const,
+      tool,
+    },
+  }));
+
+  return [...groupPaths, ...toolPaths];
+}
+
+type Props =
+  | {
+      kind: 'group';
+      group: (typeof categoriasFerramentas)[number];
+      groupTools: CollectionEntry<'ferramentas'>[];
+    }
+  | {
+      kind: 'tool';
+      tool: CollectionEntry<'ferramentas'>;
+    };
+
+const props = Astro.props;
+const allTools = await getActiveTools();
+
+let rendered: Awaited<ReturnType<typeof render>> | null = null;
+let relatedTools: CollectionEntry<'ferramentas'>[] = [];
+let groupMeta: (typeof categoriasFerramentas)[number] | undefined;
+
+if (props.kind === 'tool') {
+  rendered = await render(props.tool);
+  groupMeta = getToolGroupBySlug(props.tool.data.grupo);
+  relatedTools = allTools.filter((t) => props.tool.data.relacionadas.includes(t.id));
+  if (relatedTools.length === 0) {
+    relatedTools = allTools.filter((t) => t.id !== props.tool.id).slice(0, 3);
+  }
+}
+---
+
+{props.kind === 'group' ? (
+  <Pagina
+    title={`${props.group.nome} — Ferramentas Treezy`}
+    description={props.group.descricao}
+    activeNav="ferramentas"
+    noindex={props.groupTools.length === 0}
+    breadcrumbs={[
+      { label: 'Início', href: '/' },
+      { label: 'Ferramentas', href: '/ferramentas/' },
+      { label: props.group.nome },
+    ]}
+    jsonLd={buildBreadcrumbJsonLd([
+      { label: 'Início', href: '/' },
+      { label: 'Ferramentas', href: '/ferramentas/' },
+      { label: props.group.nome },
+    ])}
+  >
+    <section class="s s--tight">
+      <div class="w">
+        <h1>{props.group.nome}</h1>
+        <p class="lead" style="margin: 10px 0 18px;">{props.group.descricao}</p>
+        <div class="filter-bar">
+          <a class="filter-chip" href="/ferramentas/">Todas</a>
+          {categoriasFerramentas.map((grp) => (
+            <a
+              class="filter-chip"
+              class:list={[{ 'filter-chip--active': grp.slug === props.group.slug }]}
+              href={`/ferramentas/${grp.slug}/`}
+              aria-current={grp.slug === props.group.slug ? 'page' : undefined}
+            >
+              {grp.nome}
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="s">
+      <div class="w">
+        {props.groupTools.length > 0 ? (
+          <div class="grid-cards grid-cards--tools">
+            {props.groupTools.map((t) => (
+              <CardFerramenta entry={t} />
+            ))}
+          </div>
+        ) : (
+          <div class="card card--soft card--dashed">
+            <h2 style="font-size: 1.125rem; margin-bottom: 8px;">
+              Nenhuma ferramenta ativa neste grupo ainda
+            </h2>
+            <p>
+              Novos utilitários deste grupo serão publicados somente após validação técnica e de
+              segurança.
+            </p>
+          </div>
+        )}
+      </div>
+    </section>
+  </Pagina>
+) : (
+  <Pagina
+    title={`${props.tool.data.titulo} — Ferramentas Treezy`}
+    description={props.tool.data.resumo}
+    activeNav="ferramentas"
+    breadcrumbs={[
+      { label: 'Início', href: '/' },
+      { label: 'Ferramentas', href: '/ferramentas/' },
+      ...(groupMeta ? [{ label: groupMeta.nome, href: `/ferramentas/${groupMeta.slug}/` }] : []),
+      { label: props.tool.data.titulo },
+    ]}
+    jsonLd={[
+      buildBreadcrumbJsonLd([
+        { label: 'Início', href: '/' },
+        { label: 'Ferramentas', href: '/ferramentas/' },
+        ...(groupMeta ? [{ label: groupMeta.nome, href: `/ferramentas/${groupMeta.slug}/` }] : []),
+        { label: props.tool.data.titulo },
+      ]),
+      buildToolJsonLd({
+        name: props.tool.data.titulo,
+        description: props.tool.data.resumo,
+        url: Astro.url.pathname,
+      }),
+    ]}
+  >
+    <section class="s">
+      <div class="w">
+        <div class="card" style="padding: 24px;">
+          {groupMeta && (
+            <a class="kicker" href={`/ferramentas/${groupMeta.slug}/`}>
+              {groupMeta.nome}
+            </a>
+          )}
+          <h1 style="margin-top: 6px; font-size: clamp(1.75rem, 3vw, 2.25rem);">
+            {props.tool.data.titulo}
+          </h1>
+          <p class="lead" style="margin-top: 8px;">{props.tool.data.resumo}</p>
+
+          {props.tool.data.componente === 'QrCode' && <QrCode />}
+          {props.tool.data.componente === 'GeradorSenha' && <GeradorSenha />}
+          {props.tool.data.componente === 'LinkWhatsApp' && <LinkWhatsApp />}
+          {props.tool.data.componente === 'GeradorUtm' && <GeradorUtm />}
+          {props.tool.data.componente === 'FormatadorJson' && <FormatadorJson />}
+          {props.tool.data.componente === 'CompressorImagem' && <CompressorImagem />}
+          {props.tool.data.componente === 'PngParaWebp' && <PngParaWebp />}
+          {props.tool.data.componente === 'MeuIp' && <MeuIp />}
+
+          <div class="grid-cards" style="margin-top: 28px; padding-top: 20px; border-top: 1px dashed var(--border);">
+            <div>
+              <h4>Processamento</h4>
+              <p>
+                {props.tool.data.processamento === 'navegador'
+                  ? 'Executado integralmente no seu navegador, sem envio dos dados inseridos para nossos servidores.'
+                  : 'Consulta mínima dos cabeçalhos HTTP na requisição atual do servidor, sem gravação em logs.'}
+              </p>
+            </div>
+            <div>
+              <h4>Limites e formatos</h4>
+              <p>{props.tool.data.limites}</p>
+            </div>
+            <div>
+              <h4>Privacidade e retenção</h4>
+              <p>{props.tool.data.privacidade}</p>
+            </div>
+          </div>
+
+          {relatedTools.length > 0 && (
+            <p class="meta" style="margin-top: 20px;">
+              Ferramentas relacionadas:{' '}
+              {relatedTools.map((rel, i) => (
+                <>
+                  {i > 0 && ' · '}
+                  <a class="kicker" href={`/ferramentas/${rel.id}/`}>
+                    {rel.data.titulo}
+                  </a>
+                </>
+              ))}
+            </p>
+          )}
+        </div>
+      </div>
+    </section>
+
+    {rendered && (
+      <section class="s">
+        <div class="w article-wrap prose">
+          <rendered.Content />
+        </div>
+      </section>
+    )}
+
+    {props.tool.data.faq.length > 0 && (
+      <section class="s">
+        <div class="w article-wrap">
+          <h2>Perguntas frequentes</h2>
+          <div class="faq-list">
+            {props.tool.data.faq.map((item) => (
+              <details class="faq-item">
+                <summary>{item.pergunta}</summary>
+                <p>{item.resposta}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <section class="s">
+      <div class="w">
+        <p class="section-label">Espaço patrocinado na central</p>
+        <Banner formato="banner-ferramentas" labelDimensao="banner 970×90" />
+      </div>
+    </section>
+  </Pagina>
+)}

@@ -1,0 +1,134 @@
+---
+import Pagina from '../layouts/Pagina.astro';
+import { buildBreadcrumbJsonLd } from '../lib/seo';
+
+const breadcrumbs = [{ label: 'Início', href: '/' }, { label: 'Busca' }];
+---
+
+<Pagina
+  title="Busca — Treezy"
+  description="Pesquise artigos, ferramentas digitais, soluções e páginas no portal Treezy."
+  noindex={true}
+  breadcrumbs={breadcrumbs}
+  jsonLd={buildBreadcrumbJsonLd(breadcrumbs)}
+>
+  <section class="s">
+    <div class="w article-wrap">
+      <h1>Buscar no Treezy</h1>
+      <p class="lead" style="margin: 10px 0 20px;">
+        Pesquise artigos, ferramentas digitais, soluções e páginas institucionais.
+      </p>
+
+      <form id="page-search-form" style="display: flex; gap: 10px; flex-wrap: wrap;" role="search">
+        <label for="page-search-input" class="sr-only">Termo de busca</label>
+        <input
+          id="page-search-input"
+          name="q"
+          type="search"
+          placeholder="Digite um tema, ferramenta ou solução..."
+          style="flex: 1 1 280px;"
+        />
+        <button type="submit" class="btn">Buscar</button>
+      </form>
+
+      <p id="search-status" class="meta" style="margin-top: 14px;"></p>
+      <div id="search-results" style="display: grid; gap: 14px; margin-top: 18px;"></div>
+    </div>
+  </section>
+</Pagina>
+
+<script>
+  const form = document.getElementById('page-search-form') as HTMLFormElement | null;
+  const input = document.getElementById('page-search-input') as HTMLInputElement | null;
+  const statusEl = document.getElementById('search-status') as HTMLElement | null;
+  const resultsEl = document.getElementById('search-results') as HTMLElement | null;
+
+  interface PagefindResultData {
+    url: string;
+    meta?: { title?: string };
+    excerpt?: string;
+  }
+
+  interface PagefindClient {
+    search: (q: string) => Promise<{
+      results: Array<{ data: () => Promise<PagefindResultData> }>;
+    }>;
+  }
+
+  let pf: PagefindClient | null = null;
+
+  async function initPagefind(): Promise<PagefindClient | null> {
+    if (pf) return pf;
+    try {
+      const modUrl = '/pagefind/pagefind.js';
+      const loaded = (await import(/* @vite-ignore */ modUrl)) as PagefindClient;
+      pf = loaded;
+      return pf;
+    } catch {
+      return null;
+    }
+  }
+
+  async function runSearch(query: string) {
+    if (!statusEl || !resultsEl) return;
+    const term = query.trim();
+    if (!term) {
+      statusEl.textContent = 'Digite um termo para pesquisar no conteúdo publicado.';
+      resultsEl.innerHTML = '';
+      return;
+    }
+
+    statusEl.textContent = 'Buscando...';
+    const client = await initPagefind();
+
+    if (!client) {
+      statusEl.textContent =
+        'O índice de busca estática (Pagefind) é gerado após o comando de build (npm run build).';
+      resultsEl.innerHTML = '';
+      return;
+    }
+
+    const search = await client.search(term);
+    if (!search.results.length) {
+      statusEl.textContent = `Nenhum resultado encontrado para “${term}”.`;
+      resultsEl.innerHTML = '';
+      return;
+    }
+
+    statusEl.textContent = `${search.results.length} resultado(s) para “${term}”.`;
+    const slice = search.results.slice(0, 15);
+    const items = await Promise.all(slice.map((r) => r.data()));
+
+    resultsEl.innerHTML = '';
+    for (const item of items) {
+      const card = document.createElement('a');
+      card.className = 'card';
+      card.href = item.url;
+      const title = document.createElement('h2');
+      title.style.fontSize = '1.0625rem';
+      title.style.marginBottom = '6px';
+      title.textContent = item.meta?.title || item.url;
+      const excerpt = document.createElement('p');
+      excerpt.innerHTML = item.excerpt || '';
+      card.appendChild(title);
+      card.appendChild(excerpt);
+      resultsEl.appendChild(card);
+    }
+  }
+
+  const initialQ = new URLSearchParams(window.location.search).get('q') || '';
+  if (input && initialQ) {
+    input.value = initialQ;
+    runSearch(initialQ);
+  }
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const q = input?.value || '';
+    const url = new URL(window.location.href);
+    if (q.trim()) url.searchParams.set('q', q.trim());
+    else url.searchParams.delete('q');
+    window.history.replaceState({}, '', url.toString());
+    runSearch(q);
+  });
+</script>

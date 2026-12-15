@@ -1,0 +1,94 @@
+---
+import Pagina from '../../layouts/Pagina.astro';
+import CardFerramenta from '../../components/CardFerramenta.astro';
+import Banner from '../../components/Banner.astro';
+import categoriasFerramentas from '../../data/categorias-ferramentas.json';
+import { getActiveTools } from '../../lib/conteudo';
+import { buildBreadcrumbJsonLd } from '../../lib/seo';
+
+const tools = await getActiveTools();
+const breadcrumbs = [{ label: 'Início', href: '/' }, { label: 'Ferramentas' }];
+---
+
+<Pagina
+  title="Ferramentas digitais gratuitas — Treezy"
+  description="Utilitários online gratuitos para links, QR Code, senhas, imagens, JSON e desenvolvimento, com limites e privacidade informados."
+  activeNav="ferramentas"
+  breadcrumbs={breadcrumbs}
+  jsonLd={buildBreadcrumbJsonLd(breadcrumbs)}
+>
+  <section class="s s--hero s--tight">
+    <div class="w">
+      <p class="hero-eyebrow">Utilitários gratuitos</p>
+      <h1>Ferramentas digitais gratuitas</h1>
+      <p class="lead" style="margin: 10px 0 18px; max-width: 720px;">
+        Utilitários online para links, imagens, segurança, desenvolvimento e marketing. Cada
+        página informa limites, formatos aceitos e política de privacidade.
+      </p>
+
+      <div style="max-width: 520px; margin-bottom: 16px;">
+        <label for="tool-quick-filter" class="sr-only">Buscar ferramenta</label>
+        <input
+          id="tool-quick-filter"
+          type="search"
+          placeholder="Buscar ferramenta ativa..."
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="filter-bar">
+        <a class="filter-chip filter-chip--active" href="/ferramentas/" aria-current="page">
+          Todas
+        </a>
+        {categoriasFerramentas.map((grp) => (
+          <a class="filter-chip" href={`/ferramentas/${grp.slug}/`}>
+            {grp.nome}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="s s--alt">
+    <div class="w">
+      <p class="section-label">Ferramentas disponíveis ({tools.length})</p>
+      <div class="grid-cards grid-cards--tools" id="tools-grid">
+        {tools.map((tool) => (
+          <div class="tool-grid-item" data-search={`${tool.data.titulo} ${tool.data.resumo}`.toLowerCase()}>
+            <CardFerramenta entry={tool} showGroup={true} />
+          </div>
+        ))}
+      </div>
+      <p id="tools-empty" class="meta" style="display: none; margin-top: 16px;">
+        Nenhuma ferramenta encontrada com esse termo.
+      </p>
+    </div>
+  </section>
+
+  <section class="s">
+    <div class="w">
+      <p class="section-label">Espaço patrocinado na central</p>
+      <Banner formato="banner-ferramentas" labelDimensao="banner 970×90" />
+    </div>
+  </section>
+</Pagina>
+
+<script>
+  const input = document.getElementById('tool-quick-filter') as HTMLInputElement | null;
+  const items = Array.from(document.querySelectorAll('.tool-grid-item')) as HTMLElement[];
+  const emptyMsg = document.getElementById('tools-empty') as HTMLElement | null;
+
+  input?.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    let visible = 0;
+    for (const el of items) {
+      const hay = el.dataset.search || '';
+      const match = !q || hay.includes(q);
+      el.style.display = match ? '' : 'none';
+      if (match) visible++;
+    }
+    if (emptyMsg) {
+      emptyMsg.style.display = visible === 0 ? 'block' : 'none';
+    }
+  });
+</script>

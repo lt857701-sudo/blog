@@ -1,0 +1,28 @@
+---
+import Base from './Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import type { BreadcrumbItem } from '../lib/seo';
+
+export interface Props {
+  title: string;
+  description: string;
+  activeNav?: string;
+  breadcrumbs?: BreadcrumbItem[];
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  activeNav = '',
+  breadcrumbs = [],
+  noindex = false,
+  jsonLd,
+} = Astro.props;
+---
+
+<Base title={title} description={description} activeNav={activeNav} noindex={noindex} jsonLd={jsonLd}>
+  {breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} />}
+  <slot />
+</Base>

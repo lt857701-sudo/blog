@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /busca/
+
+Sitemap: https://treezy.com.br/sitemap-index.xml

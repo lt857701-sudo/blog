@@ -1,0 +1,85 @@
+<div class="tool-workspace" id="tool-meu-ip">
+  <div class="tool-col-input">
+    <p>
+      Esta consulta lê apenas os cabeçalhos HTTP recebidos na requisição atual em{' '}
+      <code>/api/meu-ip</code>, sem gravar endereços IP em banco de dados nem em arquivos de log.
+    </p>
+    <button type="button" class="btn" id="ip-refresh" style="margin-top: 16px;">
+      Consultar novamente
+    </button>
+    <div id="ip-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="tool-col-output">
+    <label>Seu endereço IP detectado</label>
+    <div class="tool-result-box">
+      <div
+        class="tool-result-mono"
+        id="ip-value"
+        style="font-size: 1.25rem; font-weight: 700; text-align: center;"
+      >
+        Consultando...
+      </div>
+      <span class="meta" id="ip-meta"></span>
+    </div>
+    <div class="tool-actions">
+      <button type="button" class="btn btn--outline btn--sm" id="ip-copy" disabled>
+        Copiar IP
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const ipEl = document.getElementById('ip-value') as HTMLElement | null;
+  const metaEl = document.getElementById('ip-meta') as HTMLElement | null;
+  const btnRefresh = document.getElementById('ip-refresh') as HTMLButtonElement | null;
+  const btnCopy = document.getElementById('ip-copy') as HTMLButtonElement | null;
+  const feedback = document.getElementById('ip-feedback') as HTMLElement | null;
+
+  let currentIp = '';
+
+  function setStatus(msg: string, isErr = false) {
+    if (!feedback) return;
+    feedback.textContent = msg;
+    feedback.className = `form-feedback is-visible ${isErr ? 'form-feedback--err' : 'form-feedback--ok'}`;
+  }
+
+  async function fetchIp() {
+    if (!ipEl || !metaEl) return;
+    ipEl.textContent = 'Consultando...';
+    metaEl.textContent = '';
+    try {
+      let res = await fetch('/api/meu-ip/', { cache: 'no-store' });
+      if (res.status === 404) {
+        res = await fetch('/api/meu-ip', { cache: 'no-store' });
+      }
+      if (!res.ok) throw new Error('Status inválido');
+      const data = (await res.json()) as { ip?: string; protocolo?: string };
+      currentIp = data.ip || 'Não identificado';
+      ipEl.textContent = currentIp;
+      metaEl.textContent = `Protocolo: ${data.protocolo || 'Indefinido'}`;
+      if (btnCopy) btnCopy.disabled = currentIp === 'Não identificado';
+    } catch {
+      currentIp = '';
+      ipEl.textContent = 'Indisponível neste preview';
+      metaEl.textContent = 'Endpoint /api/meu-ip ativo na Vercel ou em astro dev.';
+      if (btnCopy) btnCopy.disabled = true;
+      setStatus('Não foi possível consultar /api/meu-ip neste ambiente estático.', true);
+    }
+  }
+
+  btnRefresh?.addEventListener('click', fetchIp);
+
+  btnCopy?.addEventListener('click', async () => {
+    if (!currentIp) return;
+    try {
+      await navigator.clipboard.writeText(currentIp);
+      setStatus('Endereço IP copiado.');
+    } catch {
+      setStatus('Não foi possível copiar automaticamente.', true);
+    }
+  });
+
+  fetchIp();
+</script>

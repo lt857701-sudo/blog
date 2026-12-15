@@ -1,0 +1,120 @@
+<div class="tool-workspace" id="tool-png-webp">
+  <div class="tool-col-input">
+    <label for="pw-file">Selecione um arquivo PNG (até 10 MB)</label>
+    <input id="pw-file" type="file" accept="image/png" />
+
+    <label for="pw-q" style="margin-top: 14px;">Qualidade WebP (<span id="pw-q-label">85</span>%)</label>
+    <input id="pw-q" type="range" min="30" max="100" value="85" />
+
+    <button type="button" class="btn" id="pw-convert" style="margin-top: 16px;">
+      Converter PNG para WebP
+    </button>
+    <div id="p2w-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="tool-col-output">
+    <label>Resultado</label>
+    <div class="tool-result-box" id="p2w-preview">
+      <span class="meta">Selecione um arquivo PNG válido para converter.</span>
+    </div>
+    <p class="meta" id="p2w-stats" style="margin-top: 8px;"></p>
+    <div class="tool-actions">
+      <button type="button" class="btn btn--outline btn--sm" id="p2w-download" disabled>
+        Baixar arquivo .webp
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const fileEl = document.getElementById('pw-file') as HTMLInputElement | null;
+  const qEl = document.getElementById('pw-q') as HTMLInputElement | null;
+  const qLabel = document.getElementById('pw-q-label') as HTMLElement | null;
+  const btnConv = document.getElementById('pw-convert') as HTMLButtonElement | null;
+  const btnDown = document.getElementById('p2w-download') as HTMLButtonElement | null;
+  const preview = document.getElementById('p2w-preview') as HTMLElement | null;
+  const stats = document.getElementById('p2w-stats') as HTMLElement | null;
+  const feedback = document.getElementById('p2w-feedback') as HTMLElement | null;
+
+  let webpUrl = '';
+  let baseName = 'imagem';
+
+  qEl?.addEventListener('input', () => {
+    if (qLabel) qLabel.textContent = qEl.value;
+  });
+
+  function setStatus(msg: string, isErr = false) {
+    if (!feedback) return;
+    feedback.textContent = msg;
+    feedback.className = `form-feedback is-visible ${isErr ? 'form-feedback--err' : 'form-feedback--ok'}`;
+  }
+
+  async function isValidPng(file: File): Promise<boolean> {
+    const sig = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
+    const bytes = new Uint8Array(await file.slice(0, 8).arrayBuffer());
+    return sig.every((b, idx) => bytes[idx] === b);
+  }
+
+  btnConv?.addEventListener('click', async () => {
+    const file = fileEl?.files?.[0];
+    if (!file || !preview || !stats) {
+      setStatus('Selecione um arquivo PNG primeiro.', true);
+      return;
+    }
+    if (file.size > 10 * 1024 * 1024) {
+      setStatus('Arquivo excede o limite de 10 MB.', true);
+      return;
+    }
+    const valid = await isValidPng(file);
+    if (!valid) {
+      setStatus('Arquivo inválido: assinatura binária não corresponde a um PNG real.', true);
+      return;
+    }
+
+    const srcUrl = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(srcUrl);
+      const canvas = document.createElement('canvas');
+      canvas.width = img.naturalWidth;
+      canvas.height = img.naturalHeight;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) {
+        setStatus('Navegador sem suporte a Canvas 2D.', true);
+        return;
+      }
+      ctx.drawImage(img, 0, 0);
+      const q = (Number(qEl?.value || 85) || 85) / 100;
+      canvas.toBlob(
+        (blob) => {
+          if (!blob) {
+            setStatus('Não foi possível gerar o arquivo WebP.', true);
+            return;
+          }
+          if (webpUrl) URL.revokeObjectURL(webpUrl);
+          webpUrl = URL.createObjectURL(blob);
+          baseName = file.name.replace(/\.png$/i, '') || 'imagem';
+          preview.innerHTML = `<img src="${webpUrl}" alt="Pré-visualização WebP" style="max-height: 220px; border-radius: 4px;" />`;
+          stats.textContent = `PNG: ${(file.size / 1024).toFixed(1)} KB → WebP: ${(blob.size / 1024).toFixed(1)} KB · ${img.naturalWidth}×${img.naturalHeight} px`;
+          if (btnDown) btnDown.disabled = false;
+          setStatus('Arquivo PNG convertido para WebP localmente.');
+        },
+        'image/webp',
+        q
+      );
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(srcUrl);
+      setStatus('O arquivo PNG parece corrompido.', true);
+    };
+    img.src = srcUrl;
+  });
+
+  btnDown?.addEventListener('click', () => {
+    if (!webpUrl) return;
+    const a = document.createElement('a');
+    a.href = webpUrl;
+    a.download = `${baseName}.webp`;
+    a.click();
+  });
+</script>

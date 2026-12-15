@@ -1,0 +1,59 @@
+---
+import Pagina from '../../layouts/Pagina.astro';
+import { getPublishedParceiros } from '../../lib/conteudo';
+import { buildBreadcrumbJsonLd } from '../../lib/seo';
+
+const parceiros = await getPublishedParceiros();
+const breadcrumbs = [{ label: 'Início', href: '/' }, { label: 'Empresas parceiras' }];
+---
+
+<Pagina
+  title="Empresas parceiras — Treezy"
+  description="Empresas e profissionais com parceria, patrocínio ou anúncio verificado no portal Treezy."
+  activeNav="parceiras"
+  noindex={parceiros.length === 0}
+  breadcrumbs={breadcrumbs}
+  jsonLd={buildBreadcrumbJsonLd(breadcrumbs)}
+>
+  <section class="s s--tight">
+    <div class="w">
+      <h1>Empresas parceiras</h1>
+      <p class="lead" style="margin-top: 10px; max-width: 720px;">
+        Perfis comerciais publicados exclusivamente mediante autorização e identificação clara de
+        parceria, patrocínio ou anúncio.
+      </p>
+    </div>
+  </section>
+
+  <section class="s">
+    <div class="w">
+      {parceiros.length > 0 ? (
+        <div class="grid-cards">
+          {parceiros.map((par) => (
+            <a class="card" href={`/empresas-parceiras/${par.id}/`}>
+              <div class="card-media card-media--logo">
+                <img src={par.data.logo} alt={par.data.logoAlt} loading="lazy" />
+              </div>
+              <h3>{par.data.nome}</h3>
+              <p>{par.data.descricao}</p>
+              <p class="meta" style="margin-top: 8px;">{par.data.segmento}</p>
+              <div style="margin-top: 8px;">
+                <span class="badge-sponsored" style="text-transform: capitalize;">
+                  {par.data.tipoRelacao}
+                </span>
+              </div>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <div class="card card--soft card--dashed">
+          <p>
+            Nenhuma empresa parceira publicada no momento. O Treezy não importa perfis antigos nem
+            cadastra empresas sem autorização prévia. Caso queira divulgar sua empresa, conheça a
+            página <a href="/anuncie/" class="kicker">Anuncie no Treezy</a>.
+          </p>
+        </div>
+      )}
+    </div>
+  </section>
+</Pagina>
