@@ -26,12 +26,17 @@ const googleFontsHref =
     <link rel="alternate" type="application/rss+xml" title="Treezy — RSS" href="/rss.xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="preload"
-      as="style"
-      href={googleFontsHref}
-      onload="this.onload=null;this.rel='stylesheet'"
-    />
+    <link id="google-fonts-css" rel="preload" as="style" href={googleFontsHref} />
+    <script is:inline>
+      (function () {
+        var preload = document.getElementById('google-fonts-css');
+        if (!preload) return;
+        var link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = preload.getAttribute('href') || '';
+        document.head.appendChild(link);
+      })();
+    </script>
     <noscript><link href={googleFontsHref} rel="stylesheet" /></noscript>
     <SEO {...seoProps} />
 

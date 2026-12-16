@@ -124,6 +124,13 @@ const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT || '';
       banner.classList.add('is-visible');
     };
 
+    var privacyTriggers = document.querySelectorAll('[data-open-privacy]');
+    for (var i = 0; i < privacyTriggers.length; i++) {
+      privacyTriggers[i].addEventListener('click', function () {
+        window.openTreezyPrivacyPopup();
+      });
+    }
+
     var current = readConsent();
     if (current) {
       applyScripts(current);
