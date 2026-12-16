@@ -41,4 +41,4 @@ O Treezy é um blog estático, sem cadastro, login ou comentários. Conteúdo pa
 - **Razão social**: Treezy Mídia Digital Ltda. (fictício, para fins de exemplo)
 - **CNPJ**: 00.000.000/0001-00 (fictício, para fins de exemplo)
 - **Endereço comercial**: Rua Exemplo, 123 — Sala 1, Centro, Rio de Janeiro/RJ — CEP 00000-000 (fictício, para fins de exemplo)
-- **Contato editorial**: theezyblog@proton.me
+- **Contato editorial**: treezyblog@proton.me

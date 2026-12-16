@@ -11,8 +11,8 @@ noindex: false
 Esta Política de Privacidade explica como o blog **Treezy** (`https://treezy.com.br`) lida com informações durante a sua navegação, em conformidade com a **Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018 — LGPD)**.
 
 - **Controlador responsável**: Treezy Mídia Digital Ltda. (fictício, para fins de exemplo) — CNPJ 00.000.000/0001-00 (fictício, para fins de exemplo)
-- **Encarregado pelo tratamento (DPO)**: Encarregado de Dados Treezy — theezyblog@proton.me
-- **Canal de privacidade**: theezyblog@proton.me
+- **Encarregado pelo tratamento (DPO)**: Encarregado de Dados Treezy — treezyblog@proton.me
+- **Canal de privacidade**: treezyblog@proton.me
 
 ## 2. O que o Treezy não coleta
 
@@ -48,7 +48,7 @@ Os artigos podem apontar para sites de terceiros, documentações oficiais ou ma
 Nos termos da LGPD, você tem direito a confirmar a existência de tratamento, acessar dados, solicitar correção ou eliminação e revogar consentimentos concedidos:
 
 - Para gerenciar cookies e scripts opcionais agora mesmo, acesse a [Central de Preferências de Cookies](/politica-de-cookies/#preferencias).
-- Para solicitações formais referentes à LGPD, utilize o canal `theezyblog@proton.me`.
+- Para solicitações formais referentes à LGPD, utilize o canal `treezyblog@proton.me`.
 
 ## 7. Alterações desta política
 
