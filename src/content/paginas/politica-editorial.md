@@ -33,4 +33,4 @@ O Treezy não vende avaliações positivas nem posicionamento editorial disfarç
 
 ## Correções e atualizações
 
-Caso identifique erro técnico, dado desatualizado ou falha de atribuição, entre em contato pelo e-mail `theezyblog@proton.me` informando a URL da página. Correções procedentes são registradas com data de atualização; ajustes de redação que não alteram o sentido podem ser feitos sem aviso prévio.
+Caso identifique erro técnico, dado desatualizado ou falha de atribuição, entre em contato pelo e-mail `treezyblog@proton.me` informando a URL da página. Correções procedentes são registradas com data de atualização; ajustes de redação que não alteram o sentido podem ser feitos sem aviso prévio.

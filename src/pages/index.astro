@@ -253,12 +253,11 @@ const activeCategories = categoriasBlog.filter((cat) => (categoryCounts.get(cat.
           <div class="card">
             <h4>Categorias do blog</h4>
             <div class="cat-list">
-              {categoriasBlog.map((cat) => {
-                const count = categoryCounts.get(cat.slug) ?? 0;
+              {categoriasBlog.map((cat, idx) => {
                 return (
                   <a class="cat-list__row" href={`/blog/${cat.slug}/`}>
                     <span>{cat.nome}</span>
-                    <span class="cat-list__num">{String(count).padStart(2, '0')}</span>
+                    <span class="cat-list__num">{String(idx + 1).padStart(2, '0')}</span>
                   </a>
                 );
               })}
