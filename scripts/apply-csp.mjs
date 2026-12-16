@@ -84,14 +84,39 @@ if (htmlFiles.length === 0) {
   process.exit(1);
 }
 
+function extractInlineScripts(html) {
+  const scripts = [];
+  const lower = html.toLowerCase();
+  let pos = 0;
+  while (pos < lower.length) {
+    const start = lower.indexOf('<script', pos);
+    if (start === -1) break;
+    const next = lower[start + 7];
+    if (next && !/[\s>]/.test(next)) {
+      pos = start + 7;
+      continue;
+    }
+    const tagEnd = html.indexOf('>', start + 7);
+    if (tagEnd === -1) break;
+    const closeStart = lower.indexOf('</script', tagEnd + 1);
+    if (closeStart === -1) break;
+    const closeEnd = html.indexOf('>', closeStart + 8);
+    if (closeEnd === -1) break;
+    scripts.push({
+      attrs: html.slice(start + 7, tagEnd),
+      body: html.slice(tagEnd + 1, closeStart),
+    });
+    pos = closeEnd + 1;
+  }
+  return scripts;
+}
+
 let updated = 0;
 for (const file of htmlFiles) {
   let html = fs.readFileSync(file, 'utf8');
   const hashes = new Set();
-  for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
-    const attrs = match[1] || '';
+  for (const { attrs, body } of extractInlineScripts(html)) {
     if (/\bsrc\s*=/i.test(attrs)) continue;
-    const body = match[2] || '';
     if (!body.trim()) continue;
     const hash = crypto.createHash('sha256').update(body, 'utf8').digest('base64');
     hashes.add(`'sha256-${hash}'`);
