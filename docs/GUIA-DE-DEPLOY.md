@@ -35,6 +35,7 @@ Nenhuma variável é obrigatória para o blog funcionar. Configure na Vercel (*S
 | Variável | Para que serve |
 | --- | --- |
 | `PUBLIC_GOOGLE_SITE_VERIFICATION` | Código de verificação da propriedade no Google Search Console. Quando configurado, injeta `<meta name="google-site-verification" content="...">` em todas as páginas. |
+| `PUBLIC_BING_SITE_VERIFICATION` | Código de verificação da propriedade no Bing Webmaster Tools. Quando configurado, injeta `<meta name="msvalidate.01" content="...">` em todas as páginas. |
 | `PUBLIC_GA_ID` | ID do Google Analytics 4 (`G-XXXXXXXXXX`). O script só é carregado depois que o visitante autoriza "Análise e desempenho". |
 | `PUBLIC_ADSENSE_CLIENT` | Identificador do Google AdSense (`ca-pub-XXXXXXXXXXXXXXXX`). Ativa a meta `google-adsense-account`, o script do AdSense, a linha do `/ads.txt` e os espaços publicitários. |
 | `PUBLIC_ADSENSE_SLOT_ARTIGO` | ID numérico do bloco de anúncio exibido ao fim dos artigos. |
@@ -78,3 +79,12 @@ Nenhuma variável é obrigatória para o blog funcionar. Configure na Vercel (*S
 7. Alternativa sem variável: verificação por **Registro TXT** no Registro.br (adicione o TXT `google-site-verification=...` sem apagar o SPF existente).
 
 O site já entrega: `robots.txt` liberando busca (bloqueando só `/busca/` e `/api/`), `sitemap-index.xml`, canonicals, `meta robots` com `max-image-preview:large`, Open Graph/Twitter Card, JSON-LD (Organization, WebSite, BreadcrumbList, BlogPosting, Service, CollectionPage, ProfilePage, AboutPage), RSS e `llms.txt`.
+
+## 7. Bing Webmaster Tools e IndexNow
+
+1. A chave IndexNow do Treezy está publicada em `public/` como um arquivo `.txt` próprio do domínio (o mesmo conteúdo do nome do arquivo). Ela não deve ser compartilhada com outros sites.
+2. Depois de qualquer deploy, o envio das URLs do Treezy é feito com `POST https://api.indexnow.org/indexnow` informando `host: "treezy.com.br"`, a `key`, `keyLocation` e a `urlList` extraída de `https://treezy.com.br/sitemap-0.xml`.
+3. No Bing Webmaster Tools, adicione `https://treezy.com.br/` e escolha uma das verificações:
+   - **Meta tag:** copie o valor de `msvalidate.01`, cadastre como `PUBLIC_BING_SITE_VERIFICATION` na Vercel e gere novo deploy; ou
+   - **Importar do Google Search Console:** disponível depois que a propriedade do Treezy estiver verificada no Search Console.
+4. Envie o sitemap `https://treezy.com.br/sitemap-index.xml` no Bing Webmaster Tools.
