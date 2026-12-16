@@ -27,7 +27,7 @@
 
   --footer-bg: #f0ebe0;
   --footer-ink: #1f1b16;
-  --footer-muted: #776d5f;
+  --footer-muted: #665c50;
   --footer-copy: #4f473c;
 
   --danger: #8c2f27;
@@ -1326,9 +1326,21 @@ html.ads-enabled .ad-slot {
 }
 
 .cookie-banner__text a {
-  color: var(--brand);
+  color: var(--brand-dark);
   font-weight: 600;
   text-decoration: underline;
+}
+
+.cookie-banner .btn--outline {
+  background: var(--surface);
+  border-color: var(--ink-muted);
+  color: var(--ink);
+}
+
+.cookie-banner .btn--outline:hover {
+  background: var(--surface-soft);
+  border-color: var(--ink);
+  color: var(--ink);
 }
 
 .cookie-banner__actions {

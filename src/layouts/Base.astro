@@ -12,6 +12,8 @@ export interface Props extends SeoProps {
 const { activeNav = '', ...seoProps } = Astro.props;
 const adsenseClient = (import.meta.env.PUBLIC_ADSENSE_CLIENT || '').trim();
 const adsenseEnabled = /^ca-pub-\d{16}$/.test(adsenseClient);
+const googleFontsHref =
+  'https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap';
 ---
 
 <!doctype html>
@@ -25,9 +27,12 @@ const adsenseEnabled = /^ca-pub-\d{16}$/.test(adsenseClient);
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      as="style"
+      href={googleFontsHref}
+      onload="this.onload=null;this.rel='stylesheet'"
     />
+    <noscript><link href={googleFontsHref} rel="stylesheet" /></noscript>
     <SEO {...seoProps} />
 
     <!-- Google Consent Mode v2: análise e publicidade ficam negadas por padrão até a escolha do visitante -->

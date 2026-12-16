@@ -78,6 +78,9 @@ export default defineConfig({
   site: 'https://treezy.com.br',
   output: 'static',
   trailingSlash: 'always',
+  build: {
+    inlineStylesheets: 'always',
+  },
   integrations: [
     sitemap({
       filter: (page) => {

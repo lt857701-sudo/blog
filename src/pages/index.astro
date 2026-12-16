@@ -77,10 +77,13 @@ const activeCategories = categoriasBlog.filter((cat) => (categoryCounts.get(cat.
         <img
           class="hero-showcase__bg"
           src="/img/hero-portal.webp"
+          srcset="/img/hero-portal-640.webp 640w, /img/hero-portal-960.webp 960w, /img/hero-portal.webp 1280w"
+          sizes="(max-width: 768px) calc(100vw - 32px), 1220px"
           alt="Estação minimalista em alumínio escovado, prisma de vidro óptico e manual editorial sobre pedra travertino iluminada"
           width="1280"
           height="714"
           loading="eager"
+          fetchpriority="high"
         />
 
         <div class="hero-showcase__inner">
