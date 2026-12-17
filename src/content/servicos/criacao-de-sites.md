@@ -32,7 +32,8 @@ faq:
 prazoCondicoes: "Prazo e investimento são definidos em proposta conforme o número de páginas, integrações e conteúdo necessário. O projeto começa depois do alinhamento de escopo."
 artigosRelacionados:
   - "como-aparecer-no-chatgpt"
-  - "core-web-vitals-como-melhorar"
+  - "criar-site-com-ia"
+  - "quanto-custa-um-site-profissional"
 rascunho: false
 ---
 
@@ -54,4 +55,4 @@ Um site profissional cumpre três funções ao mesmo tempo: explica o que você 
 3. **Base técnica de SEO**: URLs legíveis, títulos e descriptions únicos, dados estruturados, sitemap e imagens leves em WebP.
 4. **Velocidade e estabilidade visual**: menos peso para carregar, imagens dimensionadas e Core Web Vitals dentro da faixa considerada boa.
 
-Se você quer revisar a base técnica antes de contratar, veja o guia de [como aparecer no ChatGPT e no Google AI Overviews](/blog/como-aparecer-no-chatgpt/) e o de [Core Web Vitals](/blog/core-web-vitals-como-melhorar/). Eles mostram exatamente o que conferimos na entrega.
+Se você quer revisar a base antes de contratar, veja o guia de [SEO para IA](/blog/como-aparecer-no-chatgpt/) e o de [criar site com IA](/blog/criar-site-com-ia/). Para comparar orçamentos e entender o custo total, leia [quanto custa um site profissional](/blog/quanto-custa-um-site-profissional/).

@@ -34,7 +34,7 @@ faq:
 prazoCondicoes: "Prazo e investimento são definidos após a auditoria do processo e a verificação das APIs e plataformas envolvidas."
 artigosRelacionados:
   - "agente-de-ia-no-whatsapp"
-  - "gerenciador-de-senhas"
+  - "automacao-com-ia-para-empresas"
   - "crm-para-pequenas-empresas"
 rascunho: false
 ---
@@ -54,4 +54,4 @@ Na prática, a automação começa por processos simples: um formulário preench
 
 Fluxos com IA só entram onde existe critério de qualidade e ponto de revisão. Decisões contratuais, preços, respostas jurídicas e comunicações públicas continuam passando por uma pessoa. Antes de integrar dados, avaliamos privacidade, retenção e a base legal conforme a LGPD.
 
-Para entender como isso funciona na prática, leia o guia de [agente de IA no WhatsApp](/blog/agente-de-ia-no-whatsapp/) e o de [gerenciador de senhas](/blog/gerenciador-de-senhas/). Se o seu próximo passo é organizar leads e histórico de clientes, veja também o serviço de [CRM e sistemas](/servicos/crm-e-sistemas/).
+Para entender como isso funciona na prática, leia o guia de [agente de IA para WhatsApp](/blog/agente-de-ia-no-whatsapp/) e o de [automação com IA para empresas](/blog/automacao-com-ia-para-empresas/). Se o seu próximo passo é organizar leads e histórico de clientes, veja também o serviço de [CRM e sistemas](/servicos/crm-e-sistemas/).

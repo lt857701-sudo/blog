@@ -1,15 +1,16 @@
 ---
-titulo: "Como aparecer no ChatGPT e no Google AI Overviews"
-seoTitle: "Como aparecer no ChatGPT e no Google AI Overviews — Treezy"
-resumo: "Guia prático de GEO e AEO: entenda como ChatGPT, Gemini e Google AI Overviews escolhem fontes e o que fazer no site para ser citado."
+titulo: "SEO para IA: como aparecer no ChatGPT, Gemini e Google AI Mode em 2027"
+seoTitle: "SEO para IA: aparecer no ChatGPT e Google AI Mode — Treezy"
+resumo: "SEO para IA é otimizar site e marca para ser citado no ChatGPT, Gemini e Google AI Mode. Veja o que o Google exige e como medir em 2027."
 categoria: "seo-marketing-digital"
-tags: ["geo", "aeo", "seo", "chatgpt", "inteligencia-artificial"]
+tags: ["seo", "geo", "aeo", "chatgpt", "inteligencia-artificial", "marketing-digital"]
 autor: "redacao-treezy"
 dataPublicacao: 2026-12-15
+dataAtualizacao: 2026-12-17
 imagem: "/img/blog/como-aparecer-no-chatgpt/capa.webp"
-imagemAlt: "Mãos digitando em um notebook com a página de busca do Google aberta, ao lado de uma xícara e uma planta sobre mesa de madeira"
+imagemAlt: "Mulher de camisa azul-clara digitando em um notebook sobre mesa de madeira, com caderno, café e celular ao lado, em escritório iluminado por luz natural"
 destaque: true
-ordemDestaque: 1
+ordemDestaque: 2
 rascunho: false
 tipo: "guia"
 patrocinado: false
@@ -17,121 +18,127 @@ servicoRelacionado: "criacao-de-sites"
 fontes:
   - nome: "Google Search Central — Otimizar o site para recursos de IA generativa"
     url: "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
-  - nome: "Google Search Central — Recursos de IA na Pesquisa"
+  - nome: "Google Search Central — Recursos de IA e seu site"
     url: "https://developers.google.com/search/docs/appearance/ai-features"
-  - nome: "Google Blog — A new era for AI Search (I/O 2026)"
-    url: "https://blog.google/products-and-platforms/products/search/search-io-2026/"
-  - nome: "Aggarwal et al. — GEO: Generative Engine Optimization (arXiv:2311.09735)"
+  - nome: "Google Search Central Blog — How to be heard within the AI search conversation (1/12/2026)"
+    url: "https://developers.google.com/search/blog/2026/12/the-ai-search-conversation"
+  - nome: "Google Search Central Blog — Deeper insights into your Search generative AI and property group performance in Search Console (1/12/2026)"
+    url: "https://developers.google.com/search/blog/2026/12/search-generative-ai-insights"
+  - nome: "Google Search Central Blog — Generative AI performance data in the Search Console API (9/12/2026)"
+    url: "https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms"
+  - nome: "OpenAI — Bots e rastreadores (OAI-SearchBot, GPTBot e ChatGPT-User)"
+    url: "https://developers.openai.com/api/docs/bots"
+  - nome: "Ahrefs — AI Overviews no Brasil: analisamos 6,7 milhões de palavras-chave (23/10/2026)"
+    url: "https://ahrefs.com/pt/blog/ai-overviews-brasil/"
+  - nome: "Search Engine Land — Google AI clicks rise 1% as traditional search clicks fall 14%: Study (4/12/2026)"
+    url: "https://searchengineland.com/google-ai-clicks-rise-traditional-search-clicks-fall-study-503770"
+  - nome: "Aggarwal et al. — GEO: Generative Engine Optimization (KDD 2024, arXiv:2311.09735)"
     url: "https://arxiv.org/abs/2311.09735"
-  - nome: "Vídeo — Google's AEO/GEO Guide: How to Rank in AI Mode & AI Overviews (2026)"
-    url: "https://www.youtube.com/watch?v=mwYfX2w3Y_I"
-  - nome: "Vídeo — Como aparecer no ChatGPT? (Gemini, Perplexity e outras IAs) — Guia 2026"
-    url: "https://www.youtube.com/watch?v=dXB989IYyII"
+  - nome: "Vídeo — SEO para IA: como aparecer nas IAs (ChatGPT, Gemini, AI Overview) — Orgânica e Gui de Bortoli"
+    url: "https://www.youtube.com/watch?v=96-gZnGXLJM"
+  - nome: "Vídeo — Google Just Told Us How to Get Cited in AI Mode — Edward Sturm (6/12/2026)"
+    url: "https://www.youtube.com/watch?v=3CSgEvzJHak"
+  - nome: "Vídeo — SEO Pod: Como aparecer no ChatGPT? O novo SEO — Bernardo Ferreira"
+    url: "https://www.youtube.com/watch?v=sMU4srnnNP4"
 ---
 
-**Aparecer no ChatGPT** e no Google AI Overviews virou uma pergunta frequente de quem tem site. A resposta curta: os assistentes de IA pesquisam na web, leem páginas e citam as que respondem com clareza e podem ser verificadas. O trabalho tem duas siglas — GEO e AEO — e começa pelo SEO que você já conhece.
+**SEO para IA** é o trabalho de fazer seu site e sua marca aparecerem nas respostas de ChatGPT, Gemini, Perplexity, Copilot e dos recursos de IA do Google. Não existe um truque técnico separado para isso. O Google repete que otimizar para a busca com IA generativa é otimizar a experiência de busca, ou seja, continua sendo SEO. A diferença está no que fica mais fácil de citar: respostas claras, dados verificáveis, autoria visível e uma marca que existe fora do próprio site.
 
-## Em resumo
+Quem ainda trata isso como tema de 2024 perdeu uma parte importante da conversa. Em 1º de dezembro de 2026, o Search Console passou a mostrar cliques e CTR vindos de AI Overviews e do AI Mode. O Google também detalhou o guia de otimização para recursos generativos e colocou as regras de elegibilidade em termos simples: a página precisa estar indexada e apta a aparecer com trecho na Busca. O resto é trabalho de conteúdo, reputação e medição.
 
-- O Google afirma que otimizar para a busca com IA generativa é otimizar a experiência de busca. Ou seja, continua sendo SEO.
-- Responder à pergunta nas primeiras linhas de cada seção facilita a extração por ChatGPT, Gemini, Perplexity e AI Overviews.
-- Fontes citadas, dados com data e autoria visível aumentam a chance de o conteúdo ser usado como referência.
-- No estudo que popularizou o termo GEO, técnicas como incluir citações, estatísticas e trechos de fontes elevaram a visibilidade em respostas generativas em até 40%.
+## O que mudou no SEO para IA em 2026?
 
-## O que são GEO, AEO e SEO para IA?
+A mudança mais concreta não foi um novo tipo de markup. Foi a possibilidade de medir o que já acontecia. O relatório de desempenho de IA generativa, que antes mostrava só impressões, ganhou cliques e CTR em 1º de dezembro de 2026, segundo o [Google Search Central](https://developers.google.com/search/blog/2026/12/search-generative-ai-insights). Na mesma data, o Google anunciou grupos de consultas e participação de impressões, além de relatórios de IA para perfis verificados de YouTube, Instagram, TikTok e X.
 
-As três siglas convivem, mas não significam a mesma coisa:
+Isso importa porque impressão em resposta de IA não significa visita. Um estudo da Search Engine Land com 143 sites, publicado em 4 de dezembro de 2026, encontrou mediana de CTR de 1,07% nos recursos de IA contra 1,46% nos resultados tradicionais; em contrapartida, posts de blog e guias tiveram CTR cerca de 40% maior nas respostas de IA do que na busca comum. O dado é de um recorte específico, não uma promessa para todo site. Serve como aviso: a pergunta útil deixou de ser só “minha marca aparece?” e passou a incluir “quem clica no link que a IA mostrou?”.
 
-- **SEO** organiza o site para aparecer nos resultados de busca: rastreamento, indexação, relevância, autoridade e experiência de página.
-- **AEO (Answer Engine Optimization)** é o recorte focado em respostas diretas. O objetivo é que um trecho da sua página responda sozinho a uma pergunta específica, em caixas de resposta, resumos de IA e assistentes.
-- **GEO (Generative Engine Optimization)** é o nome dado à otimização para motores generativos: ChatGPT, Gemini, Perplexity, Copilot e o AI Mode do Google. O termo ficou conhecido com o artigo de pesquisadores de Princeton, Georgia Tech e IIT Delhi, publicado em 2024.
-
-O guia oficial do Google sobre recursos generativos coloca a discussão em termos diretos: do ponto de vista da Pesquisa Google, otimizar para a busca com IA generativa é otimizar para a experiência de busca — e, portanto, continua sendo SEO.
-
-Isso não quer dizer que nada mudou. Muda a forma como o conteúdo é consumido: em vez de o leitor clicar em dez links, a IA lê vários e resume. Quem escreve precisa facilitar essa leitura.
-
-## Como ChatGPT, Gemini e Google AI Mode escolhem as fontes?
-
-Quando alguém pergunta "qual a melhor agência para criar um site em Campinas" ou "como resolver um problema de DNS", o sistema não devolve uma lista de links. Ele interpreta a pergunta, divide em subconsultas — o chamado *query fan-out* —, busca cada parte e monta uma resposta com base no que encontrou.
-
-As diferenças entre os sistemas importam para a estratégia:
-
-| Sistema | Como encontra fontes | O que mais pesa no seu site |
+| Sinal de 2026 | O que mostra | O que ainda não responde |
 | --- | --- | --- |
-| Google AI Overviews | Usa os sistemas centrais de ranking e qualidade da Busca; cita páginas que já são relevantes e elegíveis a trecho | Indexação, conteúdo útil, SEO técnico, experiência de página |
-| Google AI Mode | Também parte da Busca, com consultas decompostas e mais exploração | Conteúdo aprofundado, atualidade, entidade clara |
-| ChatGPT (busca) | Faz buscas na web em tempo real e cita fontes; usa o rastreador OAI-SearchBot | Páginas rastreáveis, respostas claras, reputação e menções |
-| Perplexity | Busca na web e valoriza trechos com dados e fontes explícitas | Estatísticas, citações, linguagem objetiva |
-| Gemini / Copilot | Combinam índice próprio e busca na web | Consistência de entidade, fontes primárias, estrutura |
+| Cliques e CTR de IA no Search Console | Visitas atribuídas a AI Overviews e AI Mode | Não separa AI Overviews de AI Mode e não cobre ChatGPT, Gemini app ou Perplexity |
+| Grupos de consultas de IA e impression share | Temas em que seus links aparecem nas respostas generativas do Google | Liberação gradual e dados agrupados por tema, não por consulta individual |
+| Relatórios para YouTube, Instagram, TikTok e X | Como o conteúdo social e em vídeo aparece em IA do Google | Exige propriedade verificada e ajuda a explicar a preferência do Google por vídeo |
+| Medição de prompts feita por você | Se a marca é citada em perguntas reais de compra, e ao lado de quem | Respostas variam entre execuções e entre usuários; uma coleta não vira tendência |
 
-Do lado do Google, o recado é que os recursos de IA estão apoiados nos mesmos sistemas de ranking e qualidade da Busca. Na prática, uma página que ranqueia bem e responde direto tem mais chance de ser citada no AI Overview do que uma página invisível que tenta "otimizar para IA" com truques.
+O Google também declara que as pessoas fazem buscas mais longas e conversacionais no AI Mode. A média chega a ser cerca de três vezes mais longa do que uma consulta tradicional, segundo material do próprio Google citado no blog do Search Central. Por isso, uma página que responde só a uma palavra-chave curta cobre cada vez menos o que a pessoa pergunta.
 
-O AI Mode passou de **1 bilhão de usuários mensais** em maio de 2026, segundo o próprio Google. É audiência demais para ignorar — e motivo suficiente para tratar a busca por IA como parte da estratégia de busca, não como um projeto paralelo.
+O alcance desse formato no Brasil já é grande. Um levantamento da Ahrefs publicado em outubro de 2026 analisou 6.698.455 palavras-chave com 100 ou mais buscas mensais no país e encontrou AI Overview em 47,4% delas. Entre as palavras-chave com 1.000 a 9.999 buscas, a presença subiu para 67,7%. O dado não prova que todo site será citado, mas mostra que ignorar a resposta gerada pelo Google deixou de ser uma opção para quem depende de busca orgânica.
 
-## O que fazer no site: 10 ações práticas de GEO e AEO
+## Como Google, ChatGPT, Gemini e Copilot escolhem fontes?
 
-1. **Permita o rastreamento certo.** Mantenha o `robots.txt` liberando a busca e o sitemap enviado. Para o Google, o rastreador que importa é o Googlebot, que alimenta a Busca, os AI Overviews e o AI Mode. O Google-Extended controla o uso para treinamento e grounding do Gemini, não a inclusão na Busca. Para os assistentes, permita os rastreadores de busca como OAI-SearchBot, Claude-SearchBot e PerplexityBot. Bloquear GPTBot ou ClaudeBot (treinamento) é uma decisão separada, de licenciamento.
-2. **Responda antes de explicar.** Abra cada seção com uma frase que resolva a dúvida. Em geral, as primeiras 40 a 70 palavras já deveriam fazer sentido sozinhas, sem depender do resto da página.
-3. **Use títulos em pergunta.** Um H2 como "Como escolher um gerenciador de senhas?" se aproxima mais da consulta real do que "Considerações sobre gestão de credenciais".
-4. **Cite fontes primárias.** Link para a documentação oficial, para o estudo original ou para o dado do órgão público. Quando a IA precisar verificar uma afirmação, ela encontra a fonte na própria página.
-5. **Mostre dados e datas.** Números, prazos, limites e versões tornam o trecho citável. Deixe visível a data de publicação e a de atualização.
-6. **Prove autoria.** Nome do autor, bio, página de autor, página "Sobre", contato e política editorial. Conteúdo sem dono tem menos força em qualquer superfície, com ou sem IA.
-7. **Marque a entidade com dados estruturados.** `Organization`, `WebSite`, `BlogPosting`, `BreadcrumbList` e `Person` ajudam o buscador a entender quem publicou o quê.
-8. **Entregue HTML renderizado.** Muitos rastreadores de IA não executam JavaScript. Se o texto principal só aparece depois de um script, ele pode não existir para esses sistemas.
-9. **Atualize o que muda.** Regras de plataforma, métricas e ferramentas mudam rápido. Revisar o artigo e registrar a data de atualização é mais útil do que publicar textos novos toda semana.
-10. **Conquiste menções fora do site.** Participar de comunidades, ser citado por veículos do setor e manter perfis consistentes ajuda a construir a entidade da marca. Estudos de correlação mostram relação entre menções e citações em IA; isso não é garantia de nada, e comprar menções artificiais não resolve.
+Cada sistema chega às respostas por caminhos diferentes, embora todos dependam de conteúdo rastreável. O Google usa o índice da Busca e seus sistemas de qualidade; o ChatGPT combina fontes de busca e o robô OAI-SearchBot; o Perplexity tem rastreamento próprio; o Gemini e o Copilot se apoiam em boa parte no ecossistema Google e no índice do Bing, respectivamente. Vale ler a documentação de cada um em vez de aceitar listas de “fatores secretos”.
 
-## GEO funciona mesmo? O que a pesquisa mostra
+| Plataforma | De onde vem boa parte das fontes | O que conferir no seu site |
+| --- | --- | --- |
+| Google AI Overviews e AI Mode | Índice e sistemas de ranking do Google | Página indexada, elegível a trecho, conteúdo útil e controle de inclusão em IA generativa ativo no Search Console |
+| ChatGPT com busca | Busca na web e rastreador OAI-SearchBot | `OAI-SearchBot` liberado no `robots.txt`; GPTBot é o rastreador de treinamento e é uma decisão separada |
+| Gemini | Índice do Google, Perfil da Empresa no Google e peso maior de YouTube em vários contextos | Consistência de marca, dados da empresa, conteúdo em texto e vídeos bem descritos |
+| Perplexity | Rastreamento próprio e busca na web | Páginas acessíveis, respostas objetivas e dados com fonte |
+| Microsoft Copilot | Índice do Bing | Site no Bing Webmaster Tools, sitemap e, quando fizer sentido, IndexNow |
 
-O artigo que popularizou o termo, apresentado na conferência KDD 2024, testou um conjunto de técnicas de otimização em respostas de motores generativos. O resultado: as estratégias de GEO avaliadas aumentaram a visibilidade do conteúdo em até 40%.
+O ponto prático é evitar dois erros opostos. O primeiro é bloquear todos os robôs “de IA” por medo e derrubar junto os rastreadores de busca que alimentam as citações. O segundo é acreditar que um arquivo `llms.txt` ou um schema especial resolve a presença. O Google diz que não precisa de arquivo próprio para IA e que não usa o `llms.txt` na Busca. Para o ChatGPT, a OpenAI documenta separadamente os papéis do OAI-SearchBot, do GPTBot e do ChatGPT-User. Se você quer aparecer, libere o rastreador de busca; se quer discutir treinamento, trate o GPTBot como uma escolha à parte.
 
-Entre as técnicas com melhor desempenho estavam acrescentar citações de fontes, estatísticas e trechos atribuídos a especialistas. Nada disso é novidade para quem escreve conteúdo útil. A diferença é que, em uma resposta de IA, um parágrafo com dado verificável e fonte tende a ser mais fácil de citar do que uma opinião solta.
+## O que fazer no site? 8 ações que pesam de verdade
 
-Vale ler o estudo com calma: o teste usa consultas e motores de um contexto específico, e o resultado não se traduz em promessa de citação. A própria pesquisa é de 2024, e os produtos mudaram desde então.
+1. **Garanta indexação e trecho.** Confirme que a página está no índice, sem `noindex`, e que o trecho não está bloqueado por `nosnippet` ou por um limite muito restritivo. Também verifique se a opção de inclusão em recursos de IA generativa do Google está ativa no Search Console. Sem essa base, o restante perde efeito.
+2. **Responda nas primeiras linhas.** Cada H2 deve resolver a pergunta da seção em uma ou duas frases antes de entrar em detalhes. Um texto que só chega à resposta no quinto parágrafo é mais difícil de extrair.
+3. **Traga dado que só você tem.** Números, datas, preços com data, exemplos reais de projeto, um teste feito por você e limites do que funciona. O estudo que popularizou o termo GEO, apresentado na KDD 2024, já apontava que citar fontes, incluir estatísticas e usar trechos atribuídos a especialistas aumentava a visibilidade em respostas generativas. O resultado não é uma fórmula garantida, mas aponta uma direção: conteúdo com número, data e fonte é mais fácil de citar do que opinião solta.
+4. **Mostre quem escreveu.** Nome ou equipe editorial, página de autor, bio, data de publicação, data de atualização e política editorial. O Google e os outros sistemas precisam entender quem responde pelo conteúdo.
+5. **Padronize a entidade.** Nome, serviços, localização, perfis sociais e descrição da empresa devem dizer a mesma coisa no site, no Google, no LinkedIn, no Reclame Aqui e em diretórios que você usa de verdade. Divergência de informação enfraquece a confiança de todos os sistemas.
+6. **Trabalhe a presença fora do site.** Avaliações reais, participação em comunidades, aparições em veículos e conteúdo em vídeo ajudam a IA a confirmar o que sua página afirma. Comprar menções ou inflar avaliações é risco de reputação e de política, além de produzir um sinal frágil.
+7. **Entregue HTML legível.** O conteúdo principal deve estar no HTML que o servidor entrega, não atrás de um script que só renderiza depois de várias requisições. Use títulos hierárquicos, listas, tabelas e textos alternativos de verdade.
+8. **Atualize quando o assunto muda.** Trocas de preço, regra de plataforma ou mudança de documentação merecem revisão com registro da data. Mudar apenas o ano no título não é atualização.
 
-## Erros comuns ao tentar aparecer em respostas de IA
+## Como medir SEO para IA sem se enganar
 
-- **Bloquear rastreadores por engano.** Um `Disallow: /` para todos os bots derruba junto o Googlebot, o Bingbot e os buscadores de IA. Revise o `robots.txt` antes de mudar qualquer coisa.
-- **Esconder texto ou empilhar palavras-chave.** Texto invisível, instruções escondidas para IA e listas de palavras-chave são violações de política, não atalhos.
-- **Criar páginas diferentes para a IA.** Mostrar um conteúdo para robôs e outro para pessoas é cloaking. Os buscadores penalizam.
-- **Copiar conteúdo de terceiros.** Sem conteúdo original, você vira mais um a repetir o que a IA já sabe.
-- **Inventar dados.** Uma estatística sem fonte ou mal atribuída destrói a confiança do leitor e reduz a chance de citação.
-- **Ignorar a busca tradicional.** Os AI Overviews privilegiam páginas com bom desempenho no Google. Sem SEO, não há GEO.
-- **Deixar o site lento ou dependente de JavaScript.** Na dúvida, teste a página com o JavaScript desligado: o texto principal continua visível?
+Comece pelo relatório de IA generativa do Search Console. Como os dados de IA já estão incluídos no relatório principal de desempenho da Web, não some os dois como se fossem canais separados. O uso correto é comparar proporções: que fatia dos cliques e impressões vem de recursos de IA, quais páginas aparecem com consistência, quais têm CTR melhor e quais temas concentram as impressões. O relatório de desempenho e a API também permitem filtrar dados por página, país, dispositivo e período; a API ganhou o parâmetro `scope=generativeAi` em dezembro de 2026.
 
-## Como medir GEO e AEO sem se enganar com métricas
+Depois, monte um painel manual de perguntas. Escolha de 10 a 15 perguntas que um cliente faria antes de comprar, incluindo marca, problema e comparação. Exemplos: “qual empresa de automação com IA para clínica em Campinas”, “quanto custa um agente de IA no WhatsApp” ou “como escolher CRM para uma loja de 8 pessoas”. Rode cada pergunta em ChatGPT com busca, Google AI Mode e Gemini, no mesmo dia, três vezes por rodada, e registre: data, pergunta, plataforma, se a marca apareceu, qual página foi citada e quais concorrentes apareceram. A repetição importa porque as respostas não são determinísticas.
 
-Não existe um "Google Search Console das IAs" que mostre tudo. O que funciona é uma rotina simples:
+| Métrica | O que ela ajuda a decidir | Cuidado de leitura |
+| --- | --- | --- |
+| Impressões em IA no Search Console | Em quais temas o Google está mostrando seus links | Pode incluir links no fim de respostas longas; não equivale a audiência |
+| CTR de IA | Se o trecho e o título despertam clique quando a IA cita | Comparar com o próprio histórico e com o CTR da busca comum |
+| Participação de impressões por grupo de consultas | Se sua marca aparece numa fatia relevante das respostas de IA sobre o tema | Liberação gradual e faixas de 20 pontos; não é um ranking exato |
+| Citação manual em prompts | Se a marca aparece nas perguntas de compra e quem aparece no lugar | Amostra pequena; mude uma variável por vez e registre a data |
+| Referrers de `chatgpt.com`, `perplexity.ai` e `gemini.google.com` no GA4 | Se há tráfego direto vindo de assistentes | Volumes costumam ser pequenos, e muitos usuários leem a resposta sem clicar |
 
-1. **Teste perguntas reais mensalmente.** Escolha de 10 a 15 perguntas que seu cliente faria — misturando marca, problema e comparação — e faça em ChatGPT, Gemini, Perplexity e Google AI Mode. Registre se a marca aparece, qual página é citada e se há erros factuais.
-2. **Olhe o Search Console.** Impressões e cliques das páginas, consultas que já trazem visitas e o controle de inclusão em recursos de IA generativa. Esses dados mostram se o site está no índice e sendo encontrado.
-3. **Olhe referrers no GA4.** Visitas vindas de `chatgpt.com`, `perplexity.ai`, `gemini.google.com` e semelhantes aparecem como referral. O volume costuma ser pequeno, mas ajuda a ver tendência.
-4. **Compare mudanças com critério.** Anote as datas das alterações (conteúdo, dados estruturados, robots) e as respostas observadas. Sem registro, qualquer conclusão vira palpite.
+## O que não fazer
+
+- **Esconder texto ou criar páginas só para IA.** Cloaking, texto invisível e instruções escondidas violam políticas e destroem a confiança de quem lê.
+- **Empilhar palavras-chave.** Além de não ajudar, o estudo de GEO apontou efeito negativo para essa prática. O foco é responder a intenção real.
+- **Bloquear rastreadores por engano.** Se o objetivo é aparecer no ChatGPT, libere o OAI-SearchBot. Se você quer bloquear treinamento sem sair da busca, trate GPTBot separadamente.
+- **Tratar `llms.txt` como prioridade.** O Google não usa o arquivo na Busca. Você pode mantê-lo para outros sistemas, mas ele não substitui conteúdo, indexação e marca.
+- **Comprar menções em massa.** Citar sua marca em sites artificiais não constrói autoridade real e ainda pode ser lido como manipulação.
+- **Olhar uma única resposta de IA e achar que virou tendência.** Uma captura isolada não é medição. Repita, registre e compare meses.
+
+## SEO para IA vale a pena para pequenos negócios?
+
+Sim, desde que exista uma pergunta real de cliente para capturar. Para uma clínica, um escritório ou uma prestadora de serviços local, a prioridade costuma ser aparecer nas buscas de serviço com a cidade, com página própria, informações completas e avaliações verdadeiras. Para uma empresa B2B, o valor está em ser citada em comparações, cálculos de custo e perguntas de escolha. Nos dois casos, o primeiro passo é o mesmo que já rendia resultado no SEO comum: uma página para cada serviço ou dúvida importante, resposta direta, prova de quem você é e alguém responsável por medir.
+
+Se o seu site falta na base, a IA não vai adivinhar o que você vende. Conheça o serviço de [criação de sites](/servicos/criacao-de-sites/) da Treezy, que já nasce com indexação, dados estruturados, páginas legíveis e medição configurada. Para comparar custos antes de decidir, leia [quanto custa um site profissional](/blog/quanto-custa-um-site-profissional/) e, para entender o impacto da velocidade e da estrutura, veja [criar site com IA](/blog/criar-site-com-ia/). A parte de atendimento que costuma crescer depois dessa base está em [agente de IA para WhatsApp](/blog/agente-de-ia-no-whatsapp/).
 
 ## Perguntas frequentes
 
 ### Como aparecer no ChatGPT de graça?
 
-Não há pagamento para entrar nas respostas orgânicas do ChatGPT. O caminho é ter páginas rastreáveis, úteis, com respostas claras, fontes e boa reputação. Publicidade, quando aparece, é um espaço separado e identificado.
+Não há uma inscrição paga para aparecer nas respostas orgânicas do ChatGPT. O caminho é ter páginas rastreáveis, conteúdo útil, resposta clara e reputação real. Publicidade, quando aparece, ocupa espaço separado e identificado. O que funciona melhor é ser citado em fontes que o próprio ChatGPT consulta.
 
-### Preciso de um arquivo llms.txt para aparecer no Google?
+### Qual a diferença entre SEO, GEO e AEO?
 
-Não. O Google diz que arquivos de texto para IA, como o `llms.txt`, não são necessários para a Busca e não ajudam nem prejudicam o ranking. O arquivo pode ser útil para outros sistemas, mas não é prioridade.
+SEO é o trabalho de aparecer na busca e continuar a base de tudo. AEO costuma nomear a otimização para respostas diretas, em resumos e caixas de resposta. GEO é o recorte de visibilidade em motores generativos. Na prática, são camadas do mesmo projeto: indexação, conteúdo útil, estrutura, autoridade e medição.
 
-### Bloquear o GPTBot impede o ChatGPT de citar meu site?
+### Preciso criar um arquivo llms.txt para aparecer no Google?
 
-Não necessariamente. O GPTBot é o rastreador de treinamento da OpenAI. A busca do ChatGPT usa o OAI-SearchBot. Se o objetivo é continuar citável, permita o OAI-SearchBot. O mesmo raciocínio vale para Claude-SearchBot e PerplexityBot.
+Não. O Google afirma que não usa o `llms.txt` na Busca. Para o ChatGPT, a OpenAI também não pede esse arquivo como requisito. Você pode mantê-lo se quiser orientar outros agentes, mas será um trabalho complementar, não a prioridade.
+
+### Bloquear o GPTBot tira meu site do ChatGPT?
+
+Não necessariamente. O GPTBot está ligado ao treinamento de modelos. A busca do ChatGPT usa o OAI-SearchBot, que precisa ser permitido para o site aparecer nas respostas com pesquisa na web. Muitas empresas bloqueiam os dois por engano e só percebem quando deixam de ser citadas.
+
+### Schema markup sozinho faz aparecer em respostas de IA?
+
+Não. O Google diz que dados estruturados não são requisito para recursos generativos de IA. Markup ajuda a máquina a entender autor, artigo, organização, produtos e auditoria, mas não substitui conteúdo bom, indexação e reputação. Ele é parte da base de SEO, não um atalho.
 
 ### Quanto tempo leva para aparecer em respostas de IA?
 
-Não há prazo garantido. Depende de indexação, qualidade do conteúdo, concorrência, atualização e menções de terceiros. Mudanças em conteúdo e rastreamento podem levar semanas para aparecer nas respostas.
-
-### SEO para IA exige conteúdo diferente para pessoas e robôs?
-
-Não. Criar páginas diferentes para IA é cloaking, prática proibida pelas políticas dos buscadores. O conteúdo precisa ser o mesmo para pessoas e máquinas.
-
-## Conclusão
-
-Aparecer no ChatGPT e no Google AI Overviews é consequência de um site fácil de rastrear, de conteúdo que responde com clareza e de fontes que sustentam o que é dito. O Google chama isso de SEO; o mercado passou a chamar também de GEO e AEO. O rótulo muda, o trabalho é o mesmo.
-
-Se você quer revisar a base técnica do seu site, veja o guia de [Core Web Vitals](/blog/core-web-vitals-como-melhorar/). Para entender como a IA está sendo usada no atendimento, leia sobre [agentes de IA no WhatsApp](/blog/agente-de-ia-no-whatsapp/). E se o seu site precisa de estrutura e conteúdo pensados para busca, conheça o serviço de [criação de sites](/servicos/criacao-de-sites/).
+Depende de indexação, concorrência, autoridade, atualização do conteúdo e do seu histórico de buscas. Citações feitas em tempo real podem aparecer em dias, enquanto a associação entre sua marca e um tema tende a amadurecer por meses. Acompanhe mais de uma coleta por mês e compare direção, não uma foto isolada.
