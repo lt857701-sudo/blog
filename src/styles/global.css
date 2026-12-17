@@ -867,6 +867,31 @@ a.kicker:hover {
   box-shadow: var(--shadow-sm);
 }
 
+.oferta__details {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  color: inherit;
+  text-decoration: none;
+}
+
+.oferta__details:hover .oferta__titulo,
+.oferta__details:focus-visible .oferta__titulo,
+.oferta__details:hover .oferta__resumo,
+.oferta__details:focus-visible .oferta__resumo {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.oferta__details:hover .oferta__media img,
+.oferta__details:focus-visible .oferta__media img {
+  transform: scale(1.03);
+}
+
+.oferta__actions {
+  padding: 0 12px 12px;
+}
+
 .oferta__media {
   position: relative;
   width: 100%;
@@ -884,6 +909,7 @@ a.kicker:hover {
   height: 100%;
   object-fit: contain;
   padding: 6px 10px;
+  transition: transform 240ms var(--ease);
 }
 
 .oferta__media--empty {
@@ -947,7 +973,7 @@ a.kicker:hover {
   justify-content: center;
   gap: 6px;
   width: 100%;
-  margin-top: 8px;
+  margin-top: 0;
   padding: 8px 10px;
   border-radius: var(--radius);
   background: var(--brand);
@@ -956,6 +982,7 @@ a.kicker:hover {
   font-weight: 700;
   line-height: 1.2;
   text-align: center;
+  text-decoration: none;
   transition: background-color 150ms var(--ease);
 }
 
@@ -982,6 +1009,32 @@ a.kicker:hover {
   overflow: hidden;
 }
 
+.oferta-card:hover {
+  border-color: var(--border-strong);
+  background: #fbf8f2;
+}
+
+.oferta-card__details {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  color: inherit;
+  text-decoration: none;
+}
+
+.oferta-card__details:hover .oferta-card__titulo,
+.oferta-card__details:focus-visible .oferta-card__titulo,
+.oferta-card__details:hover .oferta-card__resumo,
+.oferta-card__details:focus-visible .oferta-card__resumo {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.oferta-card__details:hover .oferta-card__media img,
+.oferta-card__details:focus-visible .oferta-card__media img {
+  transform: scale(1.03);
+}
+
 .oferta-card__media {
   position: relative;
   aspect-ratio: 16 / 10;
@@ -998,6 +1051,7 @@ a.kicker:hover {
   height: 100%;
   object-fit: contain;
   padding: 12px;
+  transition: transform 240ms var(--ease);
 }
 
 .oferta-card__media--empty {
@@ -1016,7 +1070,11 @@ a.kicker:hover {
   flex: 1;
   flex-direction: column;
   gap: 4px;
-  padding: 16px 20px 20px;
+  padding: 16px 20px 14px;
+}
+
+.oferta-card__actions {
+  padding: 0 20px 20px;
 }
 
 .oferta-card__cat {
@@ -1035,8 +1093,9 @@ a.kicker:hover {
 }
 
 .oferta-card__cta {
-  margin-top: auto;
-  padding-top: 12px;
+  width: 100%;
+  justify-content: center;
+  text-decoration: none;
 }
 
 /* Pagina individual da oferta */
