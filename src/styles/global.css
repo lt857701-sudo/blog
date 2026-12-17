@@ -1669,6 +1669,20 @@ textarea {
   text-decoration: underline;
 }
 
+.footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 12px;
+  font-size: 0.8125rem;
+  color: var(--footer-copy);
+}
+
+.footer-social a:hover {
+  color: var(--footer-ink);
+  text-decoration: underline;
+}
+
 .footer-bottom {
   margin-top: 32px;
   padding-top: 16px;
