@@ -2,7 +2,7 @@
 titulo: "Contato"
 seoTitle: "Contato — Treezy"
 resumo: "Canais oficiais do Treezy para sugestões de pauta, correções editoriais, privacidade (LGPD) e propostas de serviços por WhatsApp. O site não usa formulários."
-dataAtualizacao: 2026-12-15
+dataAtualizacao: 2026-12-17
 noindex: false
 ---
 
@@ -15,6 +15,7 @@ Quer sugerir uma pauta, apontar um erro em um artigo, solicitar uma proposta de 
 | Propostas de sites, CRM e automação | WhatsApp comercial | Breve descrição do projeto, do negócio e do objetivo |
 | Correção de artigo, sugestão de pauta ou imprensa | E-mail editorial | URL da página, trecho e fonte da correção |
 | Privacidade, cookies e dados pessoais (LGPD) | E-mail de privacidade (DPO) | Descrição da solicitação e dados para contato |
+| Novidades, bastidores e contato pelas redes | Instagram (`@treezyblog`) e Facebook (Treezy) | Mensagem ou comentário; não envie dados sensíveis por rede social |
 
 ## O que esperar
 

@@ -30,6 +30,7 @@ export function buildOrganizationJsonLd(params?: { services?: Array<{ name: stri
     },
     description: site.descricao,
     publishingPrinciples: buildCanonicalUrl('/politica-editorial/'),
+    sameAs: [site.redesSociais.instagram, site.redesSociais.facebook],
     ...(params?.services && params.services.length > 0
       ? {
           hasOfferCatalog: {

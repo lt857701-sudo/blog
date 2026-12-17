@@ -72,6 +72,26 @@ const whatsappHref = whatsappNumero ? `https://wa.me/${whatsappNumero}?text=${wh
             )}
             <p><strong>Editorial, pautas e correções:</strong><br />{site.contato.emailEditorial}</p>
             <p><strong>Privacidade e LGPD (DPO):</strong><br />{site.contato.emailPrivacidade}</p>
+            <p>
+              <strong>Redes sociais:</strong><br />
+              <a
+                href={site.redesSociais.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                style="color: var(--brand); text-decoration: underline;"
+              >
+                Instagram @treezyblog
+              </a>
+              {' · '}
+              <a
+                href={site.redesSociais.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                style="color: var(--brand); text-decoration: underline;"
+              >
+                Facebook Treezy
+              </a>
+            </p>
           </div>
         </div>
       </aside>

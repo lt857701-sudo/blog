@@ -4,6 +4,10 @@
   "idioma": "pt-BR",
   "descricao": "Guias práticos de SEO, marketing digital, IA e negócios digitais, e serviços de criação de sites, CRM e automação com IA para empresas.",
   "ogImagemPadrao": "/og-default.webp",
+  "redesSociais": {
+    "instagram": "https://www.instagram.com/treezyblog/",
+    "facebook": "https://www.facebook.com/people/Treezy/61597378245502/"
+  },
   "contato": {
     "emailEditorial": "treezyblog@proton.me",
     "emailPrivacidade": "treezyblog@proton.me",

@@ -29,7 +29,7 @@ const itens = ofertas.slice(0, 4);
             <a
               class="oferta"
               href={`/ofertas/${oferta.id}/`}
-              aria-label={`Ver detalhes e oferta de ${oferta.data.titulo}`}
+              aria-label={`Ver oferta na Amazon: ${oferta.data.titulo}`}
             >
               <span class:list={['oferta__media', { 'oferta__media--empty': !imagem }]}>
                 {imagem ? (
@@ -70,7 +70,7 @@ const itens = ofertas.slice(0, 4);
                 <span class="oferta__titulo">{oferta.data.titulo}</span>
                 <span class="oferta__resumo">{oferta.data.resumo}</span>
                 <span class="oferta__cta">
-                  Ver detalhes e oferta <span aria-hidden="true">→</span>
+                  Ver oferta na Amazon <span aria-hidden="true">→</span>
                 </span>
               </span>
             </a>
