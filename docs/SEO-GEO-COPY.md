@@ -2,6 +2,8 @@
 
 Este documento registra a pesquisa de intenção de busca, o mapa de palavras-chave e as decisões de copy, SEO técnico, GEO (Generative Engine Optimization) e Google AdSense aplicadas ao blog. Todas as URLs e páginas existentes foram preservadas.
 
+> **Nota de atualização (17/12/2026):** este é um registro histórico da coleta de 15/12/2026. As URLs de artigos antigos citadas nas seções 2 e 3 foram substituídas pelos 7 artigos publicados em 17/12/2026 (mapa atual em `public/llms.txt` e `docs/MAPA-DE-PAGINAS.md`); os termos de busca continuam válidos como referência de intenção. O mapa atual de SEO/GEO dos artigos está no próprio conteúdo e nas `fontes` de cada post.
+
 ## 1. Método e limites dos dados de volume
 
 - **Data da coleta:** 15/12/2026. **Mercado:** Brasil, idioma `pt-BR`.

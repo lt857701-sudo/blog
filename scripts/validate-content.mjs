@@ -295,7 +295,7 @@ for (const item of byCollection.ofertas) {
         `${ctx}: campo "link" deve apontar para a Amazon Brasil (amazon.com.br) ou amzn.to — recebido "${linkUrl.hostname}".`
       );
     } else if (host === 'amazon.com.br' && !linkUrl.searchParams.get('tag')) {
-      warnings.push(`${ctx}: link da Amazon sem parâmetro "tag" de associado; a comissão não será atribuída.`);
+      errors.push(`${ctx}: link da Amazon sem parâmetro "tag" de associado; a comissão não seria atribuída.`);
     }
   }
 }
@@ -426,15 +426,23 @@ try {
   errors.push(`Falha ao montar regras do legado: ${err.message}`);
 }
 
-// 6. Avisos sobre links internos quebrados em Markdown
-const internalLinkRe = /\]\((\/[^)\s#?]+)\)/g;
+// 6. Erros para links internos quebrados em Markdown (inclui âncoras e query strings)
+const internalLinkRe = /\]\((\/[^)\s]+)\)/g;
 for (const col of collections) {
   for (const item of byCollection[col]) {
     let m;
+    internalLinkRe.lastIndex = 0;
     while ((m = internalLinkRe.exec(item.body)) !== null) {
-      const target = m[1].endsWith('/') ? m[1] : `${m[1]}/`;
-      if (!knownRoutes.has(target) && !target.startsWith('/img/')) {
-        warnings.push(`src/content/${col}/${item.file}: link interno "${m[1]}" não corresponde a nenhuma rota conhecida.`);
+      const rawTarget = m[1];
+      const pathOnly = rawTarget.split('#')[0].split('?')[0];
+      if (!pathOnly || pathOnly.startsWith('/img/')) continue;
+      const target = /\.[a-z0-9]+$/i.test(pathOnly)
+        ? pathOnly
+        : pathOnly.endsWith('/')
+          ? pathOnly
+          : `${pathOnly}/`;
+      if (!knownRoutes.has(target)) {
+        errors.push(`src/content/${col}/${item.file}: link interno "${rawTarget}" não corresponde a nenhuma rota conhecida.`);
       }
     }
   }

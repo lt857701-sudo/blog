@@ -17,8 +17,6 @@ servicoRelacionado: "criacao-de-sites"
 fontes:
   - nome: "Consig Invest — Quanto cobrar para fazer um site: referência real e fórmula (1/11/2026)"
     url: "https://www.consiginvest.com/quanto-cobrar-para-fazer-um-site"
-  - nome: "Ciclicko Digital — CPC Google Ads por setor no Brasil (outubro/2026)"
-    url: "https://ciclicko.com.br/cpc-google-ads-por-setor"
   - nome: "Vale da Web — Quanto custa um site em 2026: preços reais no Brasil (18/10/2026), com referência ao guia da Abradi 2024/2025"
     url: "https://www.valedaweb.com.br/quanto-custa-um-site/"
   - nome: "Atom Digital — Quanto custa um site em 2026: preços por tipo, custos mensais e o que muda o valor (5/11/2026)"
@@ -33,12 +31,6 @@ fontes:
     url: "https://registro.br/ajuda/precos/"
   - nome: "Vercel — Pricing"
     url: "https://vercel.com/pricing"
-  - nome: "Vídeo — Quanto custa criar um site? Quanto cobrar por um site? — Chief of Design"
-    url: "https://www.youtube.com/watch?v=V6bbzlQezFU"
-  - nome: "Vídeo — Quanto Custa ter um SITE em 2026? Guia Completo — CanalWP"
-    url: "https://www.youtube.com/watch?v=B80qHls5YiE"
-  - nome: "Vídeo — Quanto cobrar por um site? Trabalhe como freelancer — Larissa Kich"
-    url: "https://www.youtube.com/watch?v=WXfxCQrDjg4"
 ---
 
 **Quanto custa um site profissional** costuma receber respostas entre R$ 400 e mais de R$ 50.000, e quase todas estão certas para algum tipo de projeto. O problema é que a palavra “site” cobre coisas muito diferentes: uma landing page com um formulário, um institucional de cinco páginas, uma loja virtual com frete e pagamento ou um portal com área do cliente e integração com ERP. Sem escopo, o número não ajuda a decidir.

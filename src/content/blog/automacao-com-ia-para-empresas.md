@@ -16,10 +16,6 @@ servicoRelacionado: "automacao-com-ia"
 fontes:
   - nome: "Agência Sebrae de Notícias — Pequenos negócios do Brasil usam mais IA que os norte-americanos, aponta Sebrae (2026)"
     url: "https://agenciasebrae.com.br/dados/pequenos-negocios-do-brasil-usam-mais-ia-que-os-norte-americanos-aponta-sebrae/"
-  - nome: "Sebrae RS — Tendências 2027 para pequenos negócios: 5 movimentos para observar (18/11/2026)"
-    url: "https://digital.sebraers.com.br/blog/mercado/tendencias-2027-para-os-pequenos-negocios-5-movimentos-para-observar"
-  - nome: "Locaweb — Quais são os agentes de IA mais pesquisados pelos brasileiros? (17/04/2026)"
-    url: "https://www.locaweb.com.br/blog/estudos/agentes-de-ia-mais-pesquisados/"
   - nome: "NIST — AI Risk Management Framework"
     url: "https://www.nist.gov/itl/ai-risk-management-framework"
   - nome: "Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018)"
@@ -28,16 +24,6 @@ fontes:
     url: "https://www.gov.br/anpd/pt-br"
   - nome: "n8n — Documentação"
     url: "https://docs.n8n.io/"
-  - nome: "Vitor Santoro — Automação com IA para pequenas empresas: por onde começar (17/11/2026)"
-    url: "https://vitorsantoro.com.br/blog/automacao-com-ia-para-pequenas-empresas-por-onde-comecar"
-  - nome: "Scalor — Automação de processos com IA: o que automatizar primeiro (1/12/2026)"
-    url: "https://scalor.me/blog/automacao-processos-ia-pme"
-  - nome: "Vídeo — Curso N8N Gratuito Para Iniciantes 2026: Crie Automações com IA — NoCode StartUp"
-    url: "https://www.youtube.com/watch?v=-Ka4YKW7RwM"
-  - nome: "Vídeo — AGENTES DE IA: Como CRIAR e USAR para AUTOMATIZAR TUDO em 2026 — Negócios em Mente"
-    url: "https://www.youtube.com/watch?v=UiK9pl8tKao"
-  - nome: "Vídeo — Agentes de IA em 18 minutos (O que 95% não entendem) — LABS"
-    url: "https://www.youtube.com/watch?v=EzcXGtjNm5E"
 ---
 
 **Automação com IA para empresas** é conectar ferramentas e processos para que tarefas repetitivas aconteçam sem alguém copiando dados de um lugar para outro, usando inteligência artificial nos pontos em que a informação chega desorganizada. O ganho não vem de trocar o time inteiro por agentes. Vem de escolher um processo que consome tempo toda semana, entender quantas horas ele custa e decidir se o próximo passo é uma regra simples, um modelo de IA ou um agente com permissão limitada.
@@ -101,7 +87,7 @@ O custo de um agente de WhatsApp tem uma particularidade: desde 1º de outubro d
 
 Automação com IA costuma lidar com dados que não deveriam circular sem cuidado: conversas de clientes, documentos financeiros, currículos, dados de saúde. Antes de ligar o fluxo, mapeie quais dados entram, para que finalidade, quem pode ver, onde ficam armazenados e por quanto tempo. A LGPD vale para dados pessoais em qualquer planilha, CRM ou ferramenta de IA.
 
-Minimize o que é enviado ao modelo. Não mande documentos inteiros quando apenas alguns campos resolvem, não use ferramenta gratuita para dados confidenciais e confirme no contrato do fornecedor se o conteúdo é usado para treinamento, onde fica guardado e como é excluído. Dê à equipe acessos individuais e logs das ações executadas por agentes. Se uma decisão automatizada afetar um cliente, como recusar um pedido ou cobrar uma multa, o artigo 20 da LGPD prevê direito à explicação e à revisão por uma pessoa. O NIST AI Risk Management Framework oferece um roteiro de governar, mapear, medir e gerenciar riscos que funciona bem como lista de conferência em empresas pequenas.
+Minimize o que é enviado ao modelo. Não mande documentos inteiros quando apenas alguns campos resolvem, não use ferramenta gratuita para dados confidenciais e confirme no contrato do fornecedor se o conteúdo é usado para treinamento, onde fica guardado e como é excluído. Dê à equipe acessos individuais e logs das ações executadas por agentes. Se uma decisão automatizada afetar um cliente, como recusar um pedido ou cobrar uma multa, o artigo 20 da LGPD prevê o direito de solicitar a revisão da decisão por uma pessoa natural. O NIST AI Risk Management Framework oferece um roteiro de governar, mapear, medir e gerenciar riscos que funciona bem como lista de conferência em empresas pequenas.
 
 ## Erros que fazem a automação não sair do papel
 

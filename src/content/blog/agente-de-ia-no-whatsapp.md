@@ -24,22 +24,10 @@ fontes:
     url: "https://www.locaweb.com.br/blog/estudos/agentes-de-ia-mais-pesquisados/"
   - nome: "E-Commerce Brasil — Buscas por agentes de IA crescem 22% no Brasil, aponta Locaweb (23/04/2026)"
     url: "https://www.ecommercebrasil.com.br/noticias/buscas-por-agentes-de-ia-crescem-22-no-brasil-aponta-locaweb"
-  - nome: "UOL Tilt — Agentes de IA invadem WhatsApp e são usados por 1 milhão no Brasil (3/08/2026)"
-    url: "https://www.uol.com.br/tilt/colunas/helton-simoes-gomes/2026/08/03/agentes-de-ia-invadem-whatsapp-e-sao-usados-por-1-milhao-no-brasil.htm"
-  - nome: "Brazil AI Market 2026 — faixas de busca do Google Ads para termos de IA no Brasil (coleta 18/11/2026)"
-    url: "https://huggingface.co/datasets/bevillela/brazil-ai-market-2026"
   - nome: "Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018)"
     url: "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
   - nome: "ANPD — Autoridade Nacional de Proteção de Dados"
     url: "https://www.gov.br/anpd/pt-br"
-  - nome: "Vídeo — COMO CRIAR UM AGENTE DE IA PARA WHATSAPP EM 10 MINUTOS — Hora de Negócios"
-    url: "https://www.youtube.com/watch?v=4LVALSXHDcg"
-  - nome: "Vídeo — Como criei o MELHOR Agente de IA para WhatsApp do Brasil?! — Enzo Barbatto"
-    url: "https://www.youtube.com/watch?v=oy4Mps5xt3c"
-  - nome: "Vídeo — N8N + WhatsApp GRÁTIS: Crie seu Agente de IA — Guilherme Lazarotto"
-    url: "https://www.youtube.com/watch?v=KkKlfAb3TSI"
-  - nome: "Vídeo — COMO VENDER MAIS pelo WHATSAPP BUSINESS usando IA — Sebrae PR"
-    url: "https://www.youtube.com/watch?v=Ev7qu79dRT8"
 ---
 
 **Agente de IA para WhatsApp** é um assistente que conversa com clientes dentro do WhatsApp Business, entende perguntas em linguagem natural, consulta a base de conhecimento da empresa e executa tarefas como qualificar um contato, agendar horário, registrar um lead no CRM ou transferir a conversa para uma pessoa. O custo não é uma mensalidade única: envolve as tarifas por mensagem da Meta, o consumo do modelo de IA, a plataforma e o trabalho de implantação e revisão.

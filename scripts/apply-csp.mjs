@@ -15,61 +15,67 @@ function listHtml(dir) {
   return out;
 }
 
+const gaId = (process.env.PUBLIC_GA_ID || '').trim();
+const adsenseClient = (process.env.PUBLIC_ADSENSE_CLIENT || '').trim();
+const gaEnabled = /^G-[A-Za-z0-9]+$/.test(gaId);
+const adsenseEnabled = /^ca-pub-\d{16}$/.test(adsenseClient);
+
 function buildPolicy(scriptHashes) {
+  const scriptSrc = ["'self'", ...scriptHashes];
+  const imgSrc = ["'self'", 'data:'];
+  const connectSrc = ["'self'"];
+  const frameSrc = [];
+
+  if (gaEnabled) {
+    scriptSrc.push('https://www.googletagmanager.com');
+    imgSrc.push('https://*.google-analytics.com');
+    connectSrc.push(
+      'https://*.google-analytics.com',
+      'https://*.analytics.google.com',
+      'https://*.googletagmanager.com'
+    );
+  }
+
+  if (adsenseEnabled) {
+    scriptSrc.push(
+      'https://pagead2.googlesyndication.com',
+      'https://googleads.g.doubleclick.net',
+      'https://ep1.adtrafficquality.google',
+      'https://ep2.adtrafficquality.google'
+    );
+    imgSrc.push(
+      'https://*.googleusercontent.com',
+      'https://*.gstatic.com',
+      'https://*.google.com',
+      'https://*.google-analytics.com',
+      'https://pagead2.googlesyndication.com',
+      'https://*.doubleclick.net'
+    );
+    connectSrc.push(
+      'https://pagead2.googlesyndication.com',
+      'https://*.doubleclick.net',
+      'https://*.adtrafficquality.google'
+    );
+    frameSrc.push(
+      'https://googleads.g.doubleclick.net',
+      'https://*.doubleclick.net',
+      'https://*.googlesyndication.com',
+      'https://www.googletagmanager.com',
+      'https://*.google.com'
+    );
+  }
+
   const directives = [
     ["default-src", ["'self'"]],
     ["base-uri", ["'self'"]],
     ["object-src", ["'none'"]],
     ["form-action", ["'self'"]],
-    [
-      'script-src',
-      [
-        "'self'",
-        ...scriptHashes,
-        'https://www.googletagmanager.com',
-        'https://pagead2.googlesyndication.com',
-        'https://googleads.g.doubleclick.net',
-        'https://ep1.adtrafficquality.google',
-        'https://ep2.adtrafficquality.google',
-      ],
-    ],
+    ['script-src', scriptSrc],
     ['style-src', ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com']],
     ['font-src', ["'self'", 'https://fonts.gstatic.com', 'data:']],
-    [
-      'img-src',
-      [
-        "'self'",
-        'data:',
-        'https://*.googleusercontent.com',
-        'https://*.gstatic.com',
-        'https://*.google.com',
-        'https://*.google-analytics.com',
-        'https://pagead2.googlesyndication.com',
-        'https://*.doubleclick.net',
-      ],
-    ],
-    [
-      'connect-src',
-      [
-        "'self'",
-        'https://*.google-analytics.com',
-        'https://*.analytics.google.com',
-        'https://*.googletagmanager.com',
-        'https://pagead2.googlesyndication.com',
-        'https://*.doubleclick.net',
-        'https://*.adtrafficquality.google',
-      ],
-    ],
-    [
-      'frame-src',
-      [
-        'https://googleads.g.doubleclick.net',
-        'https://*.doubleclick.net',
-        'https://*.googlesyndication.com',
-        'https://www.googletagmanager.com',
-        'https://*.google.com',
-      ],
-    ],
+    ['img-src', imgSrc],
+    ['connect-src', connectSrc],
+    ['frame-src', frameSrc.length ? frameSrc : ["'none'"]],
     ['manifest-src', ["'self'"]],
     ['upgrade-insecure-requests', []],
   ];
@@ -133,4 +139,6 @@ for (const file of htmlFiles) {
   updated += 1;
 }
 
-console.log(`[apply-csp] CSP com hashes aplicada em ${updated} página(s).`);
+console.log(
+  `[apply-csp] CSP com hashes aplicada em ${updated} página(s) (GA: ${gaEnabled ? 'ativo' : 'inativo'}; AdSense: ${adsenseEnabled ? 'ativo' : 'inativo'}).`
+);

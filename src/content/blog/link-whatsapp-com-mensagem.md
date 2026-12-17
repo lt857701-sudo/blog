@@ -28,17 +28,11 @@ fontes:
     url: "https://casedesucesso.com/blog/link-do-whatsapp-com-mensagem-pronta"
   - nome: "Cubo Suite — Como fazer link do WhatsApp com mensagem pronta (15/12/2026)"
     url: "https://www.cubosuite.com.br/blog/link-do-whatsapp"
-  - nome: "Vídeo — Como criar link direto para seu WhatsApp (com contagem de cliques) — TutorialTec"
-    url: "https://www.youtube.com/watch?v=Za7BQqjnH4c"
-  - nome: "Vídeo — Link do WhatsApp com mensagem personalizada — Daiane Aysel"
-    url: "https://www.youtube.com/watch?v=2IWaaImu9Ug"
-  - nome: "Vídeo — Como criar link de WhatsApp com mensagem personalizada e QR Code — Design de Conversão"
-    url: "https://www.youtube.com/watch?v=rvELd-3mvnQ"
 ---
 
 **Link do WhatsApp com mensagem** é um endereço do tipo `wa.me` que abre uma conversa com o seu número já com um texto no campo de digitação. A pessoa ainda precisa tocar em enviar, e pode editar ou apagar o texto antes. O formato é `https://wa.me/55DDDNUMERO?text=TEXTO%20CODIFICADO`: código do país, DDD e número só com dígitos, seguidos de `?text=` e a mensagem codificada para URL.
 
-O recurso é oficial do WhatsApp, gratuito e funciona no celular, no WhatsApp Web e no WhatsApp Desktop. Isso não significa que ele substitua um sistema de atendimento. O link apenas elimina a etapa de salvar o número na agenda. Para medir cliques, acompanhar conversas e automatizar respostas, é preciso combinar o link com uma página intermediária, marcação de campanha ou uma API oficial.
+O recurso é oficial do WhatsApp, gratuito e funciona no celular e no WhatsApp Web. Isso não significa que ele substitua um sistema de atendimento. O link apenas elimina a etapa de salvar o número na agenda. Para medir cliques, acompanhar conversas e automatizar respostas, é preciso combinar o link com uma página intermediária, marcação de campanha ou uma API oficial.
 
 ## Qual é o formato de um link do WhatsApp com mensagem?
 

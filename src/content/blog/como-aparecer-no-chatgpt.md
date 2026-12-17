@@ -34,12 +34,6 @@ fontes:
     url: "https://searchengineland.com/google-ai-clicks-rise-traditional-search-clicks-fall-study-503770"
   - nome: "Aggarwal et al. — GEO: Generative Engine Optimization (KDD 2024, arXiv:2311.09735)"
     url: "https://arxiv.org/abs/2311.09735"
-  - nome: "Vídeo — SEO para IA: como aparecer nas IAs (ChatGPT, Gemini, AI Overview) — Orgânica e Gui de Bortoli"
-    url: "https://www.youtube.com/watch?v=96-gZnGXLJM"
-  - nome: "Vídeo — Google Just Told Us How to Get Cited in AI Mode — Edward Sturm (6/12/2026)"
-    url: "https://www.youtube.com/watch?v=3CSgEvzJHak"
-  - nome: "Vídeo — SEO Pod: Como aparecer no ChatGPT? O novo SEO — Bernardo Ferreira"
-    url: "https://www.youtube.com/watch?v=sMU4srnnNP4"
 ---
 
 **SEO para IA** é o trabalho de fazer seu site e sua marca aparecerem nas respostas de ChatGPT, Gemini, Perplexity, Copilot e dos recursos de IA do Google. Não existe um truque técnico separado para isso. O Google repete que otimizar para a busca com IA generativa é otimizar a experiência de busca, ou seja, continua sendo SEO. A diferença está no que fica mais fácil de citar: respostas claras, dados verificáveis, autoria visível e uma marca que existe fora do próprio site.

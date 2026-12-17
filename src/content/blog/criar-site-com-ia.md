@@ -1,7 +1,7 @@
 ---
 titulo: "Criar site com IA em 2027: vale a pena, quanto custa e quando contratar um profissional"
 seoTitle: "Criar site com IA: vale a pena e quanto custa em 2027 — Treezy"
-resumo: "Criar site com IA pode sair de graça ou custar caro depois. Compare caminhos, preços oficiais, limites e veja quando contratar um profissional."
+resumo: "Criar site com IA pode sair de graça ou custar caro depois. Compare caminhos, preços públicos de referência, limites e veja quando contratar um profissional."
 categoria: "tecnologia-desenvolvimento"
 tags: ["inteligencia-artificial", "desenvolvimento-web", "seo-tecnico", "performance", "imagens"]
 autor: "redacao-treezy"
@@ -29,16 +29,6 @@ fontes:
     url: "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
   - nome: "web.dev — Web Vitals"
     url: "https://web.dev/articles/vitals"
-  - nome: "Hostinger Brasil — Criador de sites com IA"
-    url: "https://www.hostinger.com.br/criador-de-sites"
-  - nome: "Vídeo — COMO CONSTRUIR UM SITE DE 2 MIL REAIS EM 30 MINUTOS COM IA E SEM CODAR — Nerds de Negócios"
-    url: "https://www.youtube.com/watch?v=QC37e8uXbDY"
-  - nome: "Vídeo — Crie Sites PROFISSIONAIS com Claude Code Gastando Pouco — LABS"
-    url: "https://www.youtube.com/watch?v=KstiVYfjf58"
-  - nome: "Vídeo — Aprenda a criar sites de nível agência com Claude Code e Antigravity — Enzo Barbatto"
-    url: "https://www.youtube.com/watch?v=IN2Y4gBNqbM"
-  - nome: "Vídeo — Criando um Site de R$ 5.000 com Claude Code | Aula Completa — Aprendendo Sites"
-    url: "https://www.youtube.com/watch?v=XG7ldFCRq70"
 ---
 
 **Criar site com IA** virou uma expressão usada para coisas diferentes: pedir um site pronto a um construtor com inteligência artificial, montar uma página no Claude ou no ChatGPT e publicar em uma hospedagem estática, ou usar IA como assistente enquanto um profissional desenha estrutura, conteúdo e integrações. A pergunta “vale a pena?” só tem resposta útil depois de escolher o caminho. Para testar uma ideia em uma página, um construtor com IA pode resolver em uma tarde. Para um negócio que depende de busca, formulários, CRM e alguém para manter o site, o barato pode ficar caro no segundo ano.

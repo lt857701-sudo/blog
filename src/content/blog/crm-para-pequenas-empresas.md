@@ -25,26 +25,6 @@ fontes:
     url: "https://www.locaweb.com.br/blog/estudos/agentes-de-ia-mais-pesquisados/"
   - nome: "Lab Growth — CRM para pequenas empresas: como escolher e integrar (5/10/2026)"
     url: "https://labgrowth.com.br/crm-para-pequenas-empresas/"
-  - nome: "UseClint — CRM para pequenas empresas: 8 opções comparadas (14/12/2026)"
-    url: "https://www.useclint.com/blog/crm-para-pequenas-empresas-2026/"
-  - nome: "Smart² — Melhores CRM de 2026: 10 sistemas comparados por uso (28/10/2026)"
-    url: "https://smart2.com.br/blog/melhores-crm"
-  - nome: "HubSpot — CRM and Sales Hub pricing"
-    url: "https://www.hubspot.com/pricing/crm"
-  - nome: "Zoho CRM — Pricing"
-    url: "https://www.zoho.com/crm/zohocrm-pricing.html"
-  - nome: "Pipedrive — Pricing"
-    url: "https://www.pipedrive.com/en/pricing"
-  - nome: "RD Station — Planos"
-    url: "https://www.rdstation.com/planos/"
-  - nome: "Agendor — Preços"
-    url: "https://www.agendor.com.br/precos"
-  - nome: "Vídeo — O fim da bagunça em vendas: CRM + WhatsApp + IA em um só lugar — Agendor"
-    url: "https://www.youtube.com/watch?v=IdwEmqZj3OI"
-  - nome: "Vídeo — Como criar o seu próprio CRM com IA e WhatsApp usando Claude Code ou Codex — Rafael Melgaço"
-    url: "https://www.youtube.com/watch?v=FL1pcBC9x_U"
-  - nome: "Vídeo — O que é CRM? Como funciona um CRM? — Pluga"
-    url: "https://www.youtube.com/watch?v=YbsTLkuM4tM"
 ---
 
 **CRM com IA para pequenas empresas** é um sistema que guarda contatos, conversas, tarefas e etapas do funil em um só lugar e usa inteligência artificial para resumir históricos, sugerir próximos passos, qualificar leads e rascunhar mensagens. A IA não conserta um processo comercial desorganizado. Ela acelera o que já está registrado e mostra com mais clareza onde uma oportunidade ficou parada. Se a equipe não anota nada, a ferramenta mais inteligente do mercado só vai produzir um funil vazio com respostas bonitas.
@@ -76,7 +56,7 @@ Para a maioria das pequenas operações, um CRM pronto com integração ao Whats
 | CRM pronto com IA | Começa rápido, tem aplicativo, integrações e recursos de IA em planos pagos | Mensalidade por usuário, créditos de IA à parte e fluxo desenhado pelo fornecedor | Maioria das empresas com processo comercial padrão e equipe usando WhatsApp e formulário |
 | CRM sob medida | Telas, campos, permissões e relatórios conforme o processo real | Exige levantamento, desenvolvimento, documentação e manutenção | Clínicas, prestadores de serviço e empresas com fluxo próprio, dados em sistemas antigos ou várias integrações |
 
-Um ponto costuma ser ignorado nas comparações: o canal de venda. Um levantamento da Lab Growth em 131 sites de empresas de Curitiba, publicado em outubro de 2026, mostrou que 102 tinham link para o WhatsApp, 56 exibiam formulário de contato e 20 não tinham nenhum dos dois. Entre os sites analisados, apenas 10 mostravam ferramenta de CRM ou de automação de marketing visível na página. O estudo não mede a operação interna de cada empresa, mas deixa uma pista: o contato chega principalmente por conversa. Um CRM que não registra a conversa ou obriga o vendedor a copiar tudo à mão perde história todos os dias.
+Um ponto costuma ser ignorado nas comparações: o canal de venda. Um levantamento da Lab Growth em 131 sites de empresas de Curitiba, divulgado em 2026, mostrou que 102 tinham link para o WhatsApp, 56 exibiam formulário de contato e 20 não tinham nenhum dos dois. Entre os sites analisados, apenas 10 mostravam ferramenta de CRM ou de automação de marketing visível na página. O estudo não mede a operação interna de cada empresa, mas deixa uma pista: o contato chega principalmente por conversa. Um CRM que não registra a conversa ou obriga o vendedor a copiar tudo à mão perde história todos os dias.
 
 A Locaweb, em seu levantamento sobre agentes de IA mais pesquisados no Brasil em 2026, também aponta clínicas, imobiliárias e escritórios de advocacia entre os segmentos que mais buscam atendimento automatizado. São operações com muitos contatos novos, perguntas repetidas e necessidade de agendar ou qualificar antes de passar adiante. Para esses negócios, um CRM com IA só entrega valor se estiver conectado ao canal em que o cliente aparece.
 
