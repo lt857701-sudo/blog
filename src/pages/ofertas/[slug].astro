@@ -78,7 +78,7 @@ const dataFormatada = entry.data.atualizadoEm
           <h1>{entry.data.titulo}</h1>
           <p class="lead" style="margin: 10px 0 18px; max-width: 62ch;">{entry.data.resumo}</p>
           <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
-            <a class="btn" href={entry.data.link} target="_blank" rel="sponsored noopener noreferrer">
+            <a class="btn btn--oferta" href={entry.data.link} target="_blank" rel="sponsored noopener noreferrer">
               Ver oferta na Amazon <span aria-hidden="true">↗</span>
             </a>
             <a class="btn btn--outline" href="/ofertas/">Ver todas as ofertas</a>
@@ -152,7 +152,7 @@ const dataFormatada = entry.data.atualizadoEm
         <div class="card">
           <p class="h-label">Oferta na Amazon</p>
           <p class="meta" style="margin: 6px 0 12px;">{entry.data.categoria}</p>
-          <a class="btn" href={entry.data.link} target="_blank" rel="sponsored noopener noreferrer">
+          <a class="btn btn--oferta" href={entry.data.link} target="_blank" rel="sponsored noopener noreferrer">
             Ver oferta na Amazon <span aria-hidden="true">↗</span>
           </a>
           <p class="meta offer-disclosure" style="margin: 10px 0 0;">
@@ -188,7 +188,7 @@ const dataFormatada = entry.data.atualizadoEm
           Preço, disponibilidade, variante e prazo de entrega são definidos pela Amazon e podem
           mudar. Confira as informações atualizadas no anúncio antes de finalizar a compra.
         </p>
-        <a class="btn" href={entry.data.link} target="_blank" rel="sponsored noopener noreferrer">
+        <a class="btn btn--oferta" href={entry.data.link} target="_blank" rel="sponsored noopener noreferrer">
           Ver oferta na Amazon <span aria-hidden="true">↗</span>
         </a>
       </div>
