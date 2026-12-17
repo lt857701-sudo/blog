@@ -17,8 +17,6 @@ servicoRelacionado: "criacao-de-sites"
 fontes:
   - nome: "Consig Invest — Quanto cobrar para fazer um site: referência real e fórmula (1/11/2026)"
     url: "https://www.consiginvest.com/quanto-cobrar-para-fazer-um-site"
-  - nome: "Ciclicko Digital — CPC Google Ads por setor no Brasil (outubro/2026)"
-    url: "https://ciclicko.com.br/cpc-google-ads-por-setor"
   - nome: "Vale da Web — Quanto custa um site em 2026: preços reais no Brasil (18/10/2026), com referência ao guia da Abradi 2024/2025"
     url: "https://www.valedaweb.com.br/quanto-custa-um-site/"
   - nome: "Atom Digital — Quanto custa um site em 2026: preços por tipo, custos mensais e o que muda o valor (5/11/2026)"
@@ -33,21 +31,15 @@ fontes:
     url: "https://registro.br/ajuda/precos/"
   - nome: "Vercel — Pricing"
     url: "https://vercel.com/pricing"
-  - nome: "Vídeo — Quanto custa criar um site? Quanto cobrar por um site? — Chief of Design"
-    url: "https://www.youtube.com/watch?v=V6bbzlQezFU"
-  - nome: "Vídeo — Quanto Custa ter um SITE em 2026? Guia Completo — CanalWP"
-    url: "https://www.youtube.com/watch?v=B80qHls5YiE"
-  - nome: "Vídeo — Quanto cobrar por um site? Trabalhe como freelancer — Larissa Kich"
-    url: "https://www.youtube.com/watch?v=WXfxCQrDjg4"
 ---
 
-**Quanto custa um site profissional** costuma receber respostas entre R$ 400 e mais de R$ 50.000, e quase todas estão certas para algum tipo de projeto. O problema é que a palavra “site” cobre coisas muito diferentes: uma landing page com um formulário, um institucional de cinco páginas, uma loja virtual com frete e pagamento ou um portal com área do cliente e integração com ERP. Sem escopo, o número não ajuda a decidir.
+**Quanto custa um site profissional** costuma receber respostas entre R$ 400 e mais de R$ 50.000, e quase todas estão certas para algum tipo de projeto. A palavra “site” cobre coisas muito diferentes: uma landing page com um formulário, um institucional de cinco páginas, uma loja virtual com frete e pagamento ou um portal com área do cliente e integração com ERP. Sem escopo, o número não ajuda a decidir.
 
-Não existe uma tabela oficial de preços de site no Brasil. O que existe são levantamentos de mercado, muitos publicados por empresas que também vendem o serviço. Nas pesquisas de 2026 reunidas por diferentes fontes, um site institucional feito por freelancer ou agência ficou na maioria das vezes entre R$ 3.000 e R$ 18.000; uma landing page ficou entre R$ 500 e R$ 3.000 com freelancer; e uma loja virtual começou por volta de R$ 3.000, podendo passar de R$ 50.000. O guia de valores da Abradi na edição 2024/2025, citado pela Vale da Web, aponta mediana de R$ 6.760 para um site institucional simples feito por agência, com preços pesquisados anos antes. Serve como régua histórica, não como orçamento de hoje.
+Não há uma tabela oficial de preços de site no Brasil. As referências vêm de levantamentos de mercado, muitos publicados por empresas que também vendem o serviço. Nas pesquisas de 2026 reunidas por diferentes fontes, um site institucional feito por freelancer ou agência ficou na maioria das vezes entre R$ 3.000 e R$ 18.000. Uma landing page com freelancer ficou entre R$ 500 e R$ 3.000. Uma loja virtual começou por volta de R$ 3.000 e pode passar de R$ 50.000. O guia de valores da Abradi na edição 2024/2025, citado pela Vale da Web, aponta mediana de R$ 6.760 para um site institucional simples feito por agência. Os preços foram pesquisados anos antes. O valor serve como referência histórica. Para um orçamento de hoje, tome como base os levantamentos de 2026.
 
 ## Quais são as faixas de mercado em 2027?
 
-As referências mudam de escopo para escopo. Vale ler cada linha com a definição do que está incluso e pedir ao fornecedor que encaixe a sua necessidade em uma delas, em vez de comparar apenas o número final.
+As referências mudam conforme o escopo. Leia cada linha com a definição do que está incluso. Peça ao fornecedor que encaixe a sua necessidade em uma delas, em vez de comparar só o número final.
 
 | Tipo de projeto | Faixa de referência em 2026 | O que costuma incluir | O que costuma ficar de fora |
 | --- | --- | --- | --- |
@@ -60,13 +52,13 @@ O levantamento da Abradi citado pela Vale da Web tem uma tabela por porte de cid
 
 ## Por que um site custa tão diferente do outro?
 
-A primeira variável é o número de páginas com estrutura própria. Um site que vende três serviços precisa de páginas para cada serviço se quiser aparecer nas buscas de cada um; uma landing page consegue explicar somente uma oferta. Páginas feitas para aparecer no Google e nas respostas de IA exigem pesquisa de intenção, título, descrição, hierarquia de headings, textos únicos e medição. Um modelo preenchido com o nome da empresa não faz esse trabalho.
+A primeira variável é o número de páginas com estrutura própria. Um site que vende três serviços precisa de páginas para cada serviço se quiser aparecer nas buscas de cada um. Uma landing page consegue explicar somente uma oferta. Páginas feitas para aparecer no Google e nas respostas de IA exigem pesquisa de intenção, título, descrição, hierarquia de headings, textos únicos e medição. Um modelo preenchido com o nome da empresa não faz esse trabalho.
 
-A segunda é quem escreve os textos. Quando o cliente entrega o conteúdo, o projeto parece mais barato e costuma atrasar. Quando o fornecedor pesquisa as dúvidas reais dos clientes, escreve cada página e revisa as afirmações, o custo sobe, mas o site chega pronto para vender. O mesmo vale para fotos, vídeos, logotipo e identidade visual: material emprestado de banco de imagens padroniza o visual e pode não mostrar o serviço de verdade.
+A segunda é quem escreve os textos. Quando o cliente entrega o conteúdo, o projeto parece mais barato e costuma atrasar. Quando o fornecedor pesquisa as dúvidas reais dos clientes, escreve cada página e revisa as afirmações, o custo sobe. O site, porém, chega pronto para vender. O mesmo vale para fotos, vídeos, logotipo e identidade visual: material emprestado de banco de imagens padroniza o visual e pode não mostrar o serviço real.
 
 A terceira é a parte técnica. Um site estático publicado em CDN tende a ser mais barato de hospedar do que uma instalação WordPress com muitos plugins, tema e atualizações. Em troca, alguém precisa cuidar do projeto de código e do fluxo de publicação. Um construtor com IA pode ser rápido no início, mas se cada recurso extra exigir plano superior, o custo mensal sobe com o tempo. Em qualquer caminho, velocidade no celular, acessibilidade, formulários com consentimento, SEO técnico e integrações entram no projeto ou serão pagos depois como correção.
 
-Há um dado que ajuda a colocar o barato no lugar. A Agência Fort, em levantamento próprio divulgado em outubro de 2026, afirma que 36% de 2.540 sites de empresas que mediu reprovavam em velocidade no celular. É um dado da própria agência, não uma pesquisa acadêmica, mas o sintoma é conhecido: site bonito e lento, ou barato e incompleto, costuma custar mais em anúncios e retrabalho do que a diferença no orçamento inicial.
+A Agência Fort, em levantamento próprio divulgado em outubro de 2026, afirma que 36% de 2.540 sites de empresas que mediu reprovavam em velocidade no celular. É um dado da própria agência, sem origem em pesquisa acadêmica. Ainda assim, o sintoma é conhecido: site bonito e lento, ou barato e incompleto, costuma custar mais em anúncios e retrabalho do que a diferença no orçamento inicial.
 
 ## Quanto custa manter um site no ar?
 
@@ -81,11 +73,11 @@ Depois do lançamento, a conta continua, mesmo que menor. Domínio, hospedagem, 
 | Conteúdo e mídia | Variável; depende da estratégia de busca, redes e anúncios | Quando o objetivo é atrair visitantes novos além de quem já conhece a empresa |
 | Taxas de venda | Percentual por transação ou mensalidade da plataforma | Somente em lojas virtuais e sites que recebem pagamentos |
 
-A conta que importa é a de 24 meses. Um site de R$ 3.000 com hospedagem de R$ 80 por mês e manutenção de R$ 300 por mês custa, em dois anos, R$ 3.000 + R$ 1.600 de hospedagem + R$ 7.200 de manutenção + R$ 80 de domínio, ou R$ 11.880 no exemplo ilustrativo. Se a empresa conseguir atualizar o conteúdo sozinha e dispensar a manutenção mensal, o total cai para R$ 4.680 no mesmo período. Não é um orçamento nem uma previsão: é uma forma de comparar propostas que apresentam mensalidades diferentes.
+A conta que importa é a de 24 meses. Um site de R$ 3.000 com hospedagem de R$ 80 por mês e manutenção de R$ 300 por mês custa, em dois anos, R$ 3.000 + R$ 1.920 de hospedagem + R$ 7.200 de manutenção + R$ 80 de domínio. O total fica em R$ 12.200 no exemplo ilustrativo. Se a empresa conseguir atualizar o conteúdo sozinha e dispensar a manutenção mensal, o total cai para R$ 5.000 no mesmo período. Esse cálculo serve para comparar propostas que apresentam mensalidades diferentes.
 
 ## Como comparar propostas sem escolher só pelo menor preço?
 
-Peça a proposta por escrito e compare o mesmo escopo em todas. Pergunte quantas páginas estão incluídas, se os textos e as imagens fazem parte, quem fica com o domínio e a hospedagem, qual tecnologia será usada, se há contrato de manutenção, qual o prazo e o que depende da empresa para cumprir. O barato que não inclui conteúdo, domínio ou medição não é barato.
+Peça a proposta por escrito e compare o mesmo escopo em todas. Pergunte quantas páginas estão incluídas, se os textos e as imagens fazem parte, quem fica com o domínio e a hospedagem, qual tecnologia será usada. Confirme se há contrato de manutenção, qual o prazo e o que depende da empresa para cumprir. Um preço baixo que deixa conteúdo, domínio ou medição de fora fica mais caro quando essas peças entram na conta.
 
 | Pergunta para o fornecedor | Resposta que ajuda a decidir |
 | --- | --- |
@@ -98,13 +90,13 @@ Peça a proposta por escrito e compare o mesmo escopo em todas. Pergunte quantas
 | O site está pronto para celular, LGPD e acessibilidade? | Testes de velocidade, formulário com consentimento, textos alternativos, contraste e navegação por teclado |
 | Posso exportar o site ou o conteúdo? | Sim, em formato que outra pessoa consiga manter sem refazer tudo de zero |
 
-Se o fornecedor não responde a essas perguntas por escrito, o problema não é o preço: é a falta de escopo. Uma proposta de R$ 2.500 com tudo documentado é mais segura do que uma de R$ 1.500 que cobra à parte cada alteração de texto e não entrega acesso ao domínio.
+Se o fornecedor não responde a essas perguntas por escrito, falta escopo na proposta. Uma proposta de R$ 2.500 com tudo documentado é mais segura do que uma de R$ 1.500 que cobra à parte cada alteração de texto e não entrega acesso ao domínio.
 
 ## Vale a pena criar o site sozinho com IA?
 
 Para validar uma ideia, montar um portfólio ou a primeira página de um serviço, um construtor com IA pode resolver e custar pouco. Para uma empresa que precisa de site institucional com várias páginas, busca orgânica, formulários integrados, LGPD e alguém para atualizar, o cálculo muda. O tempo gasto aprendendo a ferramenta, corrigindo layout no celular e depois refazendo o que não ficou bom também tem custo. O guia [criar site com IA](/blog/criar-site-com-ia/) mostra os caminhos, os limites e o que a IA costuma deixar faltando.
 
-Se o site já está no ar e você quer entender o que fazer depois, veja [SEO para IA](/blog/como-aparecer-no-chatgpt/) e [automação com IA para empresas](/blog/automacao-com-ia-para-empresas/). Para conversar sobre escopo, páginas e proposta, conheça o serviço de [criação de sites](/servicos/criacao-de-sites/) da Treezy. O valor só é definido depois de entender o que o site precisa fazer; antes disso, qualquer número seria chute.
+Se o site já está no ar e você quer entender o que fazer depois, veja [SEO para IA](/blog/como-aparecer-no-chatgpt/) e [automação com IA para empresas](/blog/automacao-com-ia-para-empresas/). Para conversar sobre escopo, páginas e proposta, conheça o serviço de [criação de sites](/servicos/criacao-de-sites/) da Treezy. O valor só é definido depois de entender o que o site precisa fazer. Antes disso, qualquer número é um palpite sem base.
 
 ## Perguntas frequentes
 

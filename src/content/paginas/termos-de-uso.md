@@ -2,7 +2,7 @@
 titulo: "Termos de uso"
 seoTitle: "Termos de uso — Treezy"
 resumo: "Condições de acesso e uso do blog Treezy: conteúdo informativo, citação com atribuição, links externos, propriedade intelectual e responsabilidades."
-dataAtualizacao: 2026-12-15
+dataAtualizacao: 2026-12-17
 noindex: false
 ---
 
@@ -26,7 +26,7 @@ O blog pode exibir anúncios de redes de terceiros (como Google AdSense) e, even
 
 ## 5. Propriedade intelectual
 
-A marca Treezy, os textos originais, códigos e layout do blog pertencem à operação responsável Treezy Mídia Digital Ltda. (fictício, para fins de exemplo) e não podem ser reproduzidos integralmente sem autorização prévia, ressalvadas as hipóteses de citação com atribuição.
+A marca Treezy, os textos originais, códigos e layout do blog pertencem à operação editorial responsável pelo Treezy (`https://treezy.com.br`) e não podem ser reproduzidos integralmente sem autorização prévia, ressalvadas as hipóteses de citação com atribuição.
 
 ## 6. Alterações e legislação aplicável
 

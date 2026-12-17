@@ -46,18 +46,14 @@ Detalhes em `.env.example` e `docs/GUIA-DE-DEPLOY.md`.
 
 ---
 
-## Lista de `[PLACEHOLDER]` pendentes de confirmação
+## Dados legais e pendências de configuração
 
-Substitua os marcadores abaixo antes da divulgação comercial ou cadastramento fiscal definitivo:
+Os dados societários fictícios foram removidos das páginas institucionais em 17/12/2026. `sobre.md`, `privacidade.md` e `termos-de-uso.md` descrevem a operação editorial e usam os canais oficiais já confirmados:
 
-1. **Dados empresariais e LGPD** (`src/content/paginas/sobre.md`, `privacidade.md`, `termos-de-uso.md`):
-   - `[PLACEHOLDER: Razão social da operação]`
-   - `[PLACEHOLDER: CNPJ]`
-   - `[PLACEHOLDER: Endereço comercial confirmado, quando existir]`
-   - `[PLACEHOLDER: Nome do encarregado de dados (LGPD)]`
-2. **Canais de contato** (`src/data/site.json`, `src/content/paginas/politica-editorial.md`, `privacidade.md`):
-   - `[PLACEHOLDER: email editorial, ex: redacao@treezy.com.br]`
-   - `[PLACEHOLDER: email DPO/privacidade, ex: privacidade@treezy.com.br]`
-   - WhatsApp comercial já configurado em `src/data/site.json`: `(21) 99775-1173` (`5521997751173`).
-3. **Serviços opcionais** (Vercel, apenas quando desejar ativar):
-   - `PUBLIC_GA_ID`, `PUBLIC_ADSENSE_CLIENT`, `PUBLIC_ADSENSE_SLOT_ARTIGO`, `PUBLIC_ADSENSE_SLOT_LISTAGEM`.
+- **Contato editorial e privacidade/LGPD (DPO):** `treezyblog@proton.me`
+- **WhatsApp comercial:** `(21) 99775-1173` (`5521997751173`) em `src/data/site.json`
+- **Redes sociais:** Instagram (`@treezyblog`) e Facebook (Treezy)
+
+Se a operação passar a exibir razão social, CNPJ ou endereço comercial, atualize `sobre.md`, `privacidade.md` e `termos-de-uso.md`, revise a data de atualização e remova esta nota.
+
+**Serviços opcionais** (Vercel, apenas quando desejar ativar): `PUBLIC_GA_ID`, `PUBLIC_ADSENSE_CLIENT`, `PUBLIC_ADSENSE_SLOT_ARTIGO`, `PUBLIC_ADSENSE_SLOT_LISTAGEM`. O script de CSP (`scripts/apply-csp.mjs`) só libera os hosts do Google Analytics e do AdSense quando as variáveis correspondentes estão configuradas no build.

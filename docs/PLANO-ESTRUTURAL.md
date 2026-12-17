@@ -1,6 +1,6 @@
 # Plano Estrutural - Treezy
 
-> **Nota (2026-12-15):** documento histórico. O escopo híbrido (portal + ferramentas + publicidade) foi substituído pelo foco exclusivo no blog — ver `docs/PLANO-LIMPEZA-BLOG.md`. As fases de ferramentas, soluções e publicidade abaixo não serão executadas.
+> **Nota (2026-12-15; atualizada em 2026-12-17):** documento histórico. O escopo híbrido (portal + ferramentas + publicidade) foi substituído pelo foco exclusivo no blog, com a camada de serviços em `/servicos/` — ver `docs/PLANO-LIMPEZA-BLOG.md` e `docs/PLANO-SERVICOS.md`. As fases de ferramentas, soluções e anúncios abaixo não serão executadas. Referências a Astro 5 e `api/meu-ip.js` são históricas: o projeto usa Astro 7 e a única função serverless atual é `api/gone.js`.
 
 Documento vivo da reforma estrutural do portal. Atualizar o status de cada fase conforme for executado.
 

@@ -2,17 +2,16 @@
 titulo: "Política de privacidade"
 seoTitle: "Política de privacidade — Treezy"
 resumo: "Como o blog Treezy trata dados de navegação e cookies opcionais (LGPD), com consentimento para análise e publicidade e canal para exercer seus direitos."
-dataAtualizacao: 2026-12-15
+dataAtualizacao: 2026-12-17
 noindex: false
 ---
 
 ## 1. Controlador e canal de privacidade
 
-Esta Política de Privacidade explica como o blog **Treezy** (`https://treezy.com.br`) lida com informações durante a sua navegação, em conformidade com a **Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018 — LGPD)**.
+Esta Política de Privacidade explica como o blog **Treezy** (`https://treezy.com.br`) lida com informações durante a sua navegação, em conformidade com a **Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018, LGPD)**.
 
-- **Controlador responsável**: Treezy Mídia Digital Ltda. (fictício, para fins de exemplo) — CNPJ 00.000.000/0001-00 (fictício, para fins de exemplo)
-- **Encarregado pelo tratamento (DPO)**: Encarregado de Dados Treezy — treezyblog@proton.me
-- **Canal de privacidade**: treezyblog@proton.me
+- **Controlador responsável**: a operação editorial do Treezy, responsável pelo blog publicado em `https://treezy.com.br`.
+- **Encarregado pelo tratamento (DPO) e canal de privacidade**: treezyblog@proton.me
 
 ## 2. O que o Treezy não coleta
 

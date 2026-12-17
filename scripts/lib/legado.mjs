@@ -27,10 +27,13 @@ export function buildLegacyRoutes(data = loadLegacyData()) {
     destination: r.destination,
     statusCode: r.statusCode || 301,
   }));
-  const rewrites = data.removidos.map((source) => ({
-    source,
-    destination: DESTINO_REMOVIDO,
-  }));
+  const rewrites = data.removidos.flatMap((source) => {
+    const routes = [{ source, destination: DESTINO_REMOVIDO }];
+    if (typeof source === 'string' && source.endsWith('/:path*')) {
+      routes.push({ source: `${source}/`, destination: DESTINO_REMOVIDO });
+    }
+    return routes;
+  });
 
   return { redirects, rewrites };
 }
@@ -41,6 +44,10 @@ export function buildLegacyRoutes(data = loadLegacyData()) {
  * - curinga final: "/en/directory/:path*" (casa a base e qualquer subcaminho)
  */
 export function patternMatches(pattern, pathname) {
+  if (pattern.endsWith('/:path*/')) {
+    const base = pattern.slice(0, -'/:path*/'.length);
+    return pathname === base || pathname === `${base}/` || pathname.startsWith(`${base}/`);
+  }
   if (pattern.endsWith('/:path*')) {
     const base = pattern.slice(0, -'/:path*'.length);
     return pathname === base || pathname === `${base}/` || pathname.startsWith(`${base}/`);
