@@ -81,7 +81,7 @@ Depois do lançamento, a conta continua, mesmo que menor. Domínio, hospedagem, 
 | Conteúdo e mídia | Variável; depende da estratégia de busca, redes e anúncios | Quando o objetivo é atrair visitantes novos além de quem já conhece a empresa |
 | Taxas de venda | Percentual por transação ou mensalidade da plataforma | Somente em lojas virtuais e sites que recebem pagamentos |
 
-A conta que importa é a de 24 meses. Um site de R$ 3.000 com hospedagem de R$ 80 por mês e manutenção de R$ 300 por mês custa, em dois anos, R$ 3.000 + R$ 1.600 de hospedagem + R$ 7.200 de manutenção + R$ 80 de domínio, ou R$ 11.880 no exemplo ilustrativo. Se a empresa conseguir atualizar o conteúdo sozinha e dispensar a manutenção mensal, o total cai para R$ 4.680 no mesmo período. Não é um orçamento nem uma previsão: é uma forma de comparar propostas que apresentam mensalidades diferentes.
+A conta que importa é a de 24 meses. Um site de R$ 3.000 com hospedagem de R$ 80 por mês e manutenção de R$ 300 por mês custa, em dois anos, R$ 3.000 + R$ 1.920 de hospedagem + R$ 7.200 de manutenção + R$ 80 de domínio, ou R$ 12.200 no exemplo ilustrativo. Se a empresa conseguir atualizar o conteúdo sozinha e dispensar a manutenção mensal, o total cai para R$ 5.000 no mesmo período. Esse cálculo não é um orçamento nem uma previsão: é uma forma de comparar propostas que apresentam mensalidades diferentes.
 
 ## Como comparar propostas sem escolher só pelo menor preço?
 
