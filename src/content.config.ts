@@ -91,6 +91,8 @@ const servicos = defineCollection({
     titulo: z.string().min(3),
     seoTitle: z.string().min(5).max(70).optional(),
     resumo: z.string().min(20),
+    imagem: z.string().startsWith('/img/').optional(),
+    imagemAlt: z.string().min(5).optional(),
     ordem: z.number().int().positive(),
     problema: z.string().min(20),
     publico: z.string().min(20),

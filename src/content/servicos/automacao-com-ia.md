@@ -2,6 +2,8 @@
 titulo: "Automação com IA"
 seoTitle: "Automação com IA para Empresas: Processos e Atendimento — Treezy"
 resumo: "Automação com IA para empresas: integrações entre sistemas, atendimento com agentes e supervisão humana, fluxos monitorados e tratamento de erros."
+imagem: "/img/servicos/automacao-com-ia/capa.webp"
+imagemAlt: "Monitor exibindo um fluxo de automação com etapas de atendimento, extração de dados, aprovação humana e integrações, em uma mesa de madeira"
 ordem: 3
 problema: "Tarefas repetitivas entre formulários, planilhas, WhatsApp e sistemas internos consomem tempo da equipe e geram erros que ninguém vê até o cliente reclamar."
 publico: "Empresas que já usam ferramentas digitais e querem conectar processos com automações confiáveis e, quando há ganho real, apoiadas por inteligência artificial com revisão humana."

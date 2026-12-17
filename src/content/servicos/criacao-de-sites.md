@@ -2,6 +2,8 @@
 titulo: "Criação de sites"
 seoTitle: "Criação de Sites para Empresas e Negócios — Treezy"
 resumo: "Sites institucionais, landing pages e páginas de serviço rápidas, responsivas e preparadas para SEO técnico, feitas sob medida para o seu negócio."
+imagem: "/img/servicos/criacao-de-sites/capa.webp"
+imagemAlt: "Monitor exibindo uma página de arquitetura com imagem de casa moderna, ao lado de teclado, mouse, caderno e caneca em uma mesa de madeira"
 ordem: 1
 problema: "Muitas empresas têm um site lento, difícil de atualizar ou que não explica bem o que vende — e perdem contatos qualificados antes do primeiro clique."
 publico: "Negócios locais, prestadores de serviço e empresas B2B que precisam de site institucional, landing page ou página de serviço objetiva, com publicação em domínio próprio."
