@@ -122,6 +122,9 @@ const categoryCrumbs = category
 
     <section class="s s--alt">
       <div class="w">
+        {categoryArticles.length > 0 && (
+          <h2 class="sr-only">Artigos da categoria {category.nome}</h2>
+        )}
         <div style="display: grid; gap: 20px; max-width: 900px;">
           {categoryArticles.length > 0 ? (
             categoryArticles.map((art) => (

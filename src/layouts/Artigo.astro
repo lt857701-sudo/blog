@@ -67,6 +67,8 @@ const jsonLd = [
   canonical={entry.data.canonical}
   image={entry.data.imagem}
   imageAlt={entry.data.imagemAlt}
+  imageWidth={1200}
+  imageHeight={670}
   type="article"
   publishedTime={entry.data.dataPublicacao.toISOString()}
   modifiedTime={(entry.data.dataAtualizacao ?? entry.data.dataPublicacao).toISOString()}
@@ -106,7 +108,11 @@ const jsonLd = [
             srcset={imagemSrcSet}
             sizes="(max-width: 720px) calc(100vw - 40px), 720px"
             alt={entry.data.imagemAlt}
+            width="1200"
+            height="670"
             loading="eager"
+            fetchpriority="high"
+            decoding="async"
           />
         </div>
 

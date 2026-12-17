@@ -375,6 +375,33 @@ for (const col of collections) {
   }
 }
 
+// 7. Imagens em componentes e paginas Astro exigem alt, width e height explicitos
+function listAstroFiles(dir) {
+  const out = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...listAstroFiles(full));
+    else if (entry.name.endsWith('.astro')) out.push(full);
+  }
+  return out;
+}
+
+for (const file of listAstroFiles(path.join(ROOT, 'src'))) {
+  const source = fs.readFileSync(file, 'utf8');
+  const rel = path.relative(ROOT, file).replace(/\\/g, '/');
+  const imgRe = /<img\b[\s\S]*?>/g;
+  let match;
+  while ((match = imgRe.exec(source)) !== null) {
+    const tag = match[0];
+    const line = source.slice(0, match.index).split(/\r?\n/).length;
+    for (const attr of ['alt', 'width', 'height']) {
+      if (!new RegExp(`\\b${attr}\\s*=`).test(tag)) {
+        errors.push(`${rel}:${line}: <img> sem atributo "${attr}" (evita CLS e falta de texto alternativo).`);
+      }
+    }
+  }
+}
+
 if (warnings.length > 0) {
   console.warn('\nAvisos de validação de conteúdo:');
   for (const w of warnings) console.warn(`  - ${w}`);

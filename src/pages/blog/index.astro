@@ -63,6 +63,7 @@ const jsonLd = [
   <section class="s s--alt">
     <div class="w split-layout">
       <div class="split-main" style="display: grid; gap: 20px;">
+        {pageArticles.length > 0 && <h2 class="sr-only">Artigos publicados no blog</h2>}
         {pageArticles.length > 0 ? (
           pageArticles.map((art) => (
             <CardArtigo
@@ -99,7 +100,7 @@ const jsonLd = [
         </form>
 
         <div class="card">
-          <h4>Categorias do blog</h4>
+          <p class="h-label">Categorias do blog</p>
           <div class="cat-list">
             {categoriasBlog.map((cat, idx) => {
               return (
@@ -113,7 +114,7 @@ const jsonLd = [
         </div>
 
         <div class="card">
-          <h4>Sobre o Treezy</h4>
+          <p class="h-label">Sobre o Treezy</p>
           <p class="meta" style="margin-bottom: 12px;">
             Blog editorial independente. Publicamos guias práticos com fontes oficiais, autoria
             identificada e data de atualização visível.

@@ -159,6 +159,17 @@ h4 {
   margin-bottom: 8px;
 }
 
+/* Rotulo visual com aparencia de h4, sem valor de heading no documento */
+.h-label {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
 p,
 li {
   font-size: 0.9375rem;
@@ -1198,7 +1209,8 @@ textarea {
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
 }
 
-.site-footer h4 {
+.site-footer h4,
+.site-footer .h-label {
   color: var(--footer-ink);
   font-size: 0.75rem;
   font-weight: 600;
@@ -1225,6 +1237,23 @@ textarea {
   border-top: 1px solid var(--border);
   font-size: 0.75rem;
   color: var(--footer-muted);
+}
+
+/* Resultados da busca: reserva espaco antes do Pagefind para evitar CLS */
+.search-status {
+  min-height: 1.65em;
+  margin-top: 14px;
+}
+
+.search-results {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+  align-content: start;
+}
+
+.search-results.is-active {
+  min-height: 55vh;
 }
 
 /* Pop-up de privacidade e cookies LGPD */

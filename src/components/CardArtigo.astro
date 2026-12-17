@@ -53,7 +53,10 @@ const imagemSizes = compact
       srcset={imagemSrcSet}
       sizes={imagemSizes}
       alt={entry.data.imagemAlt}
+      width="1200"
+      height="670"
       loading={featured ? 'eager' : 'lazy'}
+      decoding="async"
     />
   </div>
 

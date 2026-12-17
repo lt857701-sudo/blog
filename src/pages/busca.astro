@@ -32,8 +32,8 @@ const breadcrumbs = [{ label: 'Início', href: '/' }, { label: 'Busca' }];
         <button type="submit" class="btn">Buscar</button>
       </form>
 
-      <p id="search-status" class="meta" style="margin-top: 14px;"></p>
-      <div id="search-results" style="display: grid; gap: 14px; margin-top: 18px;"></div>
+      <p id="search-status" class="meta search-status"></p>
+      <div id="search-results" class="search-results"></div>
     </div>
   </section>
 </Pagina>
@@ -75,16 +75,19 @@ const breadcrumbs = [{ label: 'Início', href: '/' }, { label: 'Busca' }];
     const term = query.trim();
     if (!term) {
       statusEl.textContent = 'Digite um tema ou palavra-chave para pesquisar no blog.';
+      resultsEl.classList.remove('is-active');
       resultsEl.innerHTML = '';
       return;
     }
 
+    resultsEl.classList.add('is-active');
     statusEl.textContent = 'Buscando...';
     const client = await initPagefind();
 
     if (!client) {
       statusEl.textContent =
         'A busca estática (Pagefind) é gerada no build de produção (npm run build). Rode o build para testar localmente.';
+      resultsEl.classList.remove('is-active');
       resultsEl.innerHTML = '';
       return;
     }
@@ -92,6 +95,7 @@ const breadcrumbs = [{ label: 'Início', href: '/' }, { label: 'Busca' }];
     const search = await client.search(term);
     if (!search.results.length) {
       statusEl.textContent = `Nenhum resultado encontrado para "${term}". Tente um termo mais curto ou veja as categorias do blog.`;
+      resultsEl.classList.remove('is-active');
       resultsEl.innerHTML = '';
       return;
     }
@@ -110,11 +114,27 @@ const breadcrumbs = [{ label: 'Início', href: '/' }, { label: 'Busca' }];
       title.style.marginBottom = '6px';
       title.textContent = item.meta?.title || item.url;
       const excerpt = document.createElement('p');
-      excerpt.innerHTML = item.excerpt || '';
+      renderExcerpt(excerpt, item.excerpt || '');
       card.appendChild(title);
       card.appendChild(excerpt);
       resultsEl.appendChild(card);
     }
+  }
+
+  // O trecho vem do indice local do Pagefind e usa apenas <mark>; ainda assim,
+  // remove qualquer tag ou atributo diferente disso antes de inserir no DOM.
+  function renderExcerpt(target: HTMLElement, html: string) {
+    const tpl = document.createElement('template');
+    tpl.innerHTML = html;
+    const fragment = tpl.content;
+    for (const el of Array.from(fragment.querySelectorAll('*'))) {
+      if (el.tagName === 'MARK') {
+        for (const attr of Array.from(el.attributes)) el.removeAttribute(attr.name);
+      } else {
+        el.replaceWith(...Array.from(el.childNodes));
+      }
+    }
+    target.replaceChildren(fragment);
   }
 
   const initialQ = new URLSearchParams(window.location.search).get('q') || '';
