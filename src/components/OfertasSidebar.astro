@@ -26,54 +26,64 @@ const itens = ofertas.slice(0, 4);
           const badge = oferta.data.etiqueta ?? (oferta.data.promocao ? 'Promoção' : undefined);
           const imagem = oferta.data.imagem;
           return (
-            <a
-              class="oferta"
-              href={`/ofertas/${oferta.id}/`}
-              aria-label={`Ver oferta na Amazon: ${oferta.data.titulo}`}
-            >
-              <span class:list={['oferta__media', { 'oferta__media--empty': !imagem }]}>
-                {imagem ? (
-                  <img
-                    src={imagem}
-                    alt={oferta.data.imagemAlt ?? oferta.data.titulo}
-                    width={oferta.data.imagemLargura ?? 720}
-                    height={oferta.data.imagemAltura ?? 720}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                ) : (
-                  <svg
-                    width="26"
-                    height="26"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.7"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="m3 11 18-5v12L3 14v-3z" />
-                    <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" />
-                  </svg>
-                )}
-                {badge && (
-                  <span
-                    class:list={['badge-promo', { 'badge-promo--strong': oferta.data.promocao }]}
-                  >
-                    {badge}
-                  </span>
-                )}
-              </span>
-              <span class="oferta__body">
-                <span class="oferta__cat">{oferta.data.categoria}</span>
-                <span class="oferta__titulo">{oferta.data.titulo}</span>
-                <span class="oferta__resumo">{oferta.data.resumo}</span>
-                <span class="oferta__cta">
-                  Ver oferta na Amazon <span aria-hidden="true">→</span>
+            <article class="oferta">
+              <a
+                class="oferta__details"
+                href={`/ofertas/${oferta.id}/`}
+                aria-label={`Ver detalhes de ${oferta.data.titulo}`}
+              >
+                <span class:list={['oferta__media', { 'oferta__media--empty': !imagem }]}>
+                  {imagem ? (
+                    <img
+                      src={imagem}
+                      alt={oferta.data.imagemAlt ?? oferta.data.titulo}
+                      width={oferta.data.imagemLargura ?? 720}
+                      height={oferta.data.imagemAltura ?? 720}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  ) : (
+                    <svg
+                      width="26"
+                      height="26"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="m3 11 18-5v12L3 14v-3z" />
+                      <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" />
+                    </svg>
+                  )}
+                  {badge && (
+                    <span
+                      class:list={['badge-promo', { 'badge-promo--strong': oferta.data.promocao }]}
+                    >
+                      {badge}
+                    </span>
+                  )}
                 </span>
-              </span>
-            </a>
+                <span class="oferta__body">
+                  <span class="oferta__cat">{oferta.data.categoria}</span>
+                  <span class="oferta__titulo">{oferta.data.titulo}</span>
+                  <span class="oferta__resumo">{oferta.data.resumo}</span>
+                </span>
+              </a>
+              <div class="oferta__actions">
+                <a
+                  class="oferta__cta"
+                  href={oferta.data.link}
+                  target="_blank"
+                  rel="sponsored noopener noreferrer"
+                  aria-label={`Ver oferta na Amazon: ${oferta.data.titulo}`}
+                >
+                  Ver oferta na Amazon <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
           );
         })}
       </div>
