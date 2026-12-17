@@ -1,0 +1,95 @@
+---
+import Pagina from '../../layouts/Pagina.astro';
+import CardOferta from '../../components/CardOferta.astro';
+import { getPublishedOfertas } from '../../lib/conteudo';
+import { buildBreadcrumbJsonLd, buildCollectionPageJsonLd } from '../../lib/seo';
+
+const ofertas = await getPublishedOfertas();
+const breadcrumbs = [{ label: 'Início', href: '/' }, { label: 'Ofertas selecionadas' }];
+const title = 'Ofertas selecionadas — Curadoria Treezy';
+const description =
+  'Ofertas e achados de tecnologia, casa, cozinha, beleza e presentes para o fim de ano, com links de afiliado da Amazon e divulgação transparente.';
+const jsonLd = [
+  buildBreadcrumbJsonLd(breadcrumbs),
+  buildCollectionPageJsonLd({
+    name: 'Ofertas selecionadas no Treezy',
+    description,
+    url: '/ofertas/',
+    items: ofertas.map((oferta) => ({
+      name: oferta.data.titulo,
+      url: `/ofertas/${oferta.id}/`,
+    })),
+  }),
+];
+---
+
+<Pagina
+  title={title}
+  description={description}
+  activeNav="ofertas"
+  breadcrumbs={breadcrumbs}
+  noindex={ofertas.length === 0}
+  jsonLd={jsonLd}
+>
+  <section class="s s--hero s--tight">
+    <div class="w">
+      <p class="hero-eyebrow">Curadoria Treezy</p>
+      <h1>Ofertas selecionadas</h1>
+      <p class="lead" style="margin: 10px 0 18px; max-width: 68ch;">
+        Ofertas e achados de tecnologia, casa, cozinha, beleza e presentes para o fim de ano,
+        selecionados para ajudar você a resolver as compras sem perder tempo. Cada oferta tem uma
+        página própria com o que conferir antes de comprar e o botão para a Amazon. Os links para a
+        Amazon são de afiliado: podemos receber comissão por compras qualificadas, sem custo
+        adicional para você.
+      </p>
+      <span class="badge-sponsored">Publicidade · links de afiliado</span>
+    </div>
+  </section>
+
+  <section class="s">
+    <div class="w">
+      {ofertas.length > 0 ? (
+        <>
+          <div class="section-head section-head--rule">
+            <div>
+              <p class="section-label">Seleção atual</p>
+              <h2 class="section-title">Todas as ofertas</h2>
+            </div>
+          </div>
+          <div class="grid-cards">
+            {ofertas.map((oferta) => (
+              <CardOferta oferta={oferta} />
+            ))}
+          </div>
+        </>
+      ) : (
+        <div class="card card--soft card--dashed" style="max-width: 760px;">
+          <h2 style="font-size: 1.125rem; margin-bottom: 8px;">Nenhuma oferta publicada no momento</h2>
+          <p>
+            As ofertas selecionadas aparecem aqui assim que a curadoria for publicada. Enquanto isso,
+            veja os{' '}
+            <a href="/blog/" style="color: var(--brand); text-decoration: underline;">
+              artigos do blog
+            </a>.
+          </p>
+        </div>
+      )}
+
+      <div class="card card--soft" style="margin-top: 28px; max-width: 860px;">
+        <p class="section-label">Transparência</p>
+        <h2 style="font-size: 1.35rem; margin: 4px 0 8px;">Como escolhemos as ofertas</h2>
+        <p style="margin-bottom: 8px;">
+          A curadoria reúne produtos de categorias variadas, com foco em presentes e itens úteis
+          para o fim de ano no Brasil. Cada card abre uma página com a explicação do produto e o
+          botão para a Amazon. Antes de comprar, confira no anúncio a reputação do vendedor, as
+          avaliações, a variante escolhida e o prazo de entrega para o seu CEP. A comissão vem
+          apenas das compras feitas pelos links de afiliado.
+        </p>
+        <p class="meta">
+          Preço, disponibilidade, entrega e garantia são definidos pela Amazon e pelos vendedores.
+          Confira os detalhes na página da Amazon antes de comprar.
+        </p>
+      </div>
+    </div>
+  </section>
+</Pagina>

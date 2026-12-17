@@ -2,22 +2,28 @@
 import Base from '../layouts/Base.astro';
 import CardArtigo from '../components/CardArtigo.astro';
 import CardServico from '../components/CardServico.astro';
+import OfertasSidebar from '../components/OfertasSidebar.astro';
+import SobreTreezyCard from '../components/SobreTreezyCard.astro';
 import categoriasBlog from '../data/categorias-blog.json';
 import site from '../data/site.json';
 import {
   getPublishedAutores,
   getPublishedBlog,
+  getPublishedOfertas,
   getPublishedPatrocinadores,
   getPublishedServicos,
 } from '../lib/conteudo';
 import { buildOrganizationJsonLd, buildWebSiteJsonLd } from '../lib/seo';
 
-const [articles, autores, servicos, patrocinadores] = await Promise.all([
+const [articles, autores, servicos, patrocinadores, ofertas] = await Promise.all([
   getPublishedBlog(),
   getPublishedAutores(),
   getPublishedServicos(),
   getPublishedPatrocinadores(),
+  getPublishedOfertas(),
 ]);
+
+const ofertasHome = ofertas.filter((oferta) => oferta.data.destaque).slice(0, 4);
 
 const autorMap = new Map(autores.map((a) => [a.id, a.data.nome]));
 
@@ -173,18 +179,17 @@ const activeCategories = categoriasBlog.filter((cat) => (categoryCounts.get(cat.
             autorNome={autorMap.get(mainFeatured.data.autor)}
             featured={true}
           />
-          {secondaryFeatured.length > 0 && (
-            <div class="featured-secondary">
-              {secondaryFeatured.map((item) => (
-                <CardArtigo
-                  entry={item}
-                  autorNome={autorMap.get(item.data.autor)}
-                  horizontal={true}
-                  compact={true}
-                />
-              ))}
-            </div>
-          )}
+          <div class="featured-secondary">
+            {secondaryFeatured.map((item) => (
+              <CardArtigo
+                entry={item}
+                autorNome={autorMap.get(item.data.autor)}
+                horizontal={true}
+                compact={true}
+              />
+            ))}
+            <SobreTreezyCard />
+          </div>
         </div>
       </div>
     </section>
@@ -200,7 +205,7 @@ const activeCategories = categoriasBlog.filter((cat) => (categoryCounts.get(cat.
         <a class="kicker" href="/blog/">Ver todos os artigos →</a>
       </div>
 
-      <div class="split-layout">
+      <div class="split-layout split-layout--ofertas">
         <div class="split-main">
           {recentArticles.length > 0 ? (
             <div style="display: grid; gap: 16px;">
@@ -228,48 +233,7 @@ const activeCategories = categoriasBlog.filter((cat) => (categoryCounts.get(cat.
         </div>
 
         <aside class="split-aside">
-          <div class="card sidebar-about">
-            <div class="sidebar-about__avatar" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 6h14M12 6v13" />
-                <circle cx="17.5" cy="16.5" r="2.2" fill="currentColor" stroke="none" />
-              </svg>
-            </div>
-            <h3 style="margin-top: 0;">Redação Treezy</h3>
-            <p class="meta" style="margin: 6px 0 14px;">
-              Equipe editorial que pesquisa, escreve e revisa guias de SEO, marketing digital, IA e
-              negócios digitais com fontes oficiais.
-            </p>
-            <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 8px;">
-              <a class="btn btn--sm btn--outline" href="/sobre/">Sobre o Treezy</a>
-              <a
-                class="btn btn--sm btn--outline"
-                href="/feed/"
-                title="Assinar o feed RSS do Treezy"
-              >
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
-                  <path d="M4 11a9 9 0 0 1 9 9" />
-                  <path d="M4 4a16 16 0 0 1 16 16" />
-                  <circle cx="5" cy="19" r="1.2" fill="currentColor" stroke="none" />
-                </svg>
-                Feed RSS
-              </a>
-            </div>
-          </div>
-
-          <div class="card">
-            <p class="h-label">Categorias do blog</p>
-            <div class="cat-list">
-              {categoriasBlog.map((cat, idx) => {
-                return (
-                  <a class="cat-list__row" href={`/blog/${cat.slug}/`}>
-                    <span>{cat.nome}</span>
-                    <span class="cat-list__num">{String(idx + 1).padStart(2, '0')}</span>
-                  </a>
-                );
-              })}
-            </div>
-          </div>
+          {ofertasHome.length > 0 && <OfertasSidebar ofertas={ofertasHome} />}
         </aside>
       </div>
     </div>

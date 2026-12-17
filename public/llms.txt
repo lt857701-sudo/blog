@@ -8,6 +8,7 @@
 - [Blog](https://treezy.com.br/blog/): todos os artigos publicados em ordem de publicação.
 - [Serviços](https://treezy.com.br/servicos/): criação de sites, CRM e sistemas sob medida e automação com IA para empresas.
 - [Patrocinados](https://treezy.com.br/patrocinados/): como funciona o espaço patrocinado identificado do Treezy e patrocinadores ativos.
+- [Ofertas selecionadas](https://treezy.com.br/ofertas/): curadoria de produtos com links de afiliado da Amazon, identificados como publicidade.
 - [Autores](https://treezy.com.br/autores/): quem escreve e revisa o conteúdo.
 - [Sobre](https://treezy.com.br/sobre/): o que é o Treezy, temas cobertos e método de produção.
 - [Política editorial](https://treezy.com.br/politica-editorial/): critérios de apuração, fontes, uso de IA, correções e publicidade.

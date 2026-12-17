@@ -233,3 +233,19 @@ export function buildWebPageJsonLd(params: {
     ...(params.dateModified ? { dateModified: params.dateModified.toISOString() } : {}),
   };
 }
+
+export function buildProductJsonLd(params: {
+  name: string;
+  description: string;
+  category?: string;
+  url: string;
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: params.name,
+    description: params.description,
+    url: buildCanonicalUrl(params.url),
+    ...(params.category ? { category: params.category } : {}),
+  };
+}

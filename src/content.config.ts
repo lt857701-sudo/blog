@@ -139,10 +139,43 @@ const patrocinadores = defineCollection({
   }),
 });
 
+const ofertas = defineCollection({
+  loader: glob({ pattern: '**/[^_]*.md', base: './src/content/ofertas' }),
+  schema: z.object({
+    titulo: z.string().min(3).max(90),
+    seoTitle: z.string().min(5).max(70).optional(),
+    resumo: z.string().min(20).max(220),
+    descricaoSeo: z.string().min(70).max(160),
+    categoria: z.string().min(2).max(40),
+    link: z.string().url(),
+    imagem: z.string().startsWith('/img/').optional(),
+    imagemAlt: z.string().min(5).optional(),
+    imagemLargura: z.number().int().positive().optional(),
+    imagemAltura: z.number().int().positive().optional(),
+    etiqueta: z.string().min(2).max(24).optional(),
+    promocao: z.boolean().default(false),
+    atualizadoEm: z.coerce.date().optional(),
+    especificacoes: z
+      .array(
+        z.object({
+          nome: z.string().min(2).max(40),
+          valor: z.string().min(1).max(120),
+        })
+      )
+      .default([]),
+    pontosFortes: z.array(z.string().min(5).max(180)).default([]),
+    pontosDeAtencao: z.array(z.string().min(5).max(180)).default([]),
+    destaque: z.boolean().default(true),
+    ordem: z.number().int().positive().default(99),
+    rascunho: z.boolean().default(false),
+  }),
+});
+
 export const collections = {
   blog,
   autores,
   paginas,
   servicos,
   patrocinadores,
+  ofertas,
 };
