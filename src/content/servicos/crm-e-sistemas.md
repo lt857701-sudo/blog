@@ -32,8 +32,8 @@ faq:
 prazoCondicoes: "Prazo e investimento são definidos após o mapeamento de requisitos, integrações e volume de dados."
 artigosRelacionados:
   - "crm-para-pequenas-empresas"
-  - "gerenciador-de-senhas"
   - "agente-de-ia-no-whatsapp"
+  - "automacao-com-ia-para-empresas"
 rascunho: false
 ---
 
@@ -52,4 +52,4 @@ Quando cada pessoa anota um lead em um lugar diferente, o histórico se perde, o
 
 O sistema parte de um núcleo enxuto — cadastro de clientes e leads, histórico de interações, tarefas e etapas do funil — e cresce conforme a operação pede. Cada perfil de acesso vê apenas o que precisa, e cada alteração relevante fica registrada.
 
-Para decidir como começar, veja o guia de [CRM para pequenas empresas](/blog/crm-para-pequenas-empresas/). Se o próximo passo for automatizar tarefas e conectar o CRM a outras ferramentas, conheça o serviço de [automação com IA](/servicos/automacao-com-ia/).
+Para decidir como começar, veja o guia de [CRM com IA para pequenas empresas](/blog/crm-para-pequenas-empresas/). Se o próximo passo for automatizar tarefas e conectar o CRM a outras ferramentas, leia [automação com IA para empresas](/blog/automacao-com-ia-para-empresas/) e conheça o serviço de [automação com IA](/servicos/automacao-com-ia/).

@@ -24,21 +24,22 @@
 
 ## Categorias
 
-- [SEO e Marketing Digital](https://treezy.com.br/blog/seo-marketing-digital/): SEO técnico, GEO/AEO, conteúdo, analytics e conversão.
-- [Links e Redes Sociais](https://treezy.com.br/blog/links-redes-sociais/): link na bio, link do WhatsApp, parâmetros UTM, QR Code e redes sociais.
-- [Tecnologia e Desenvolvimento](https://treezy.com.br/blog/tecnologia-desenvolvimento/): web, DNS, segurança, Core Web Vitals e imagens WebP.
-- [Produtividade Digital](https://treezy.com.br/blog/produtividade-digital/): gerenciador de senhas, acessos seguros, organização e automação pessoal.
-- [Inteligência Artificial](https://treezy.com.br/blog/inteligencia-artificial/): agentes de IA no WhatsApp, automação com IA, supervisão humana e privacidade.
-- [Negócios Digitais](https://treezy.com.br/blog/negocios-digitais/): CRM para pequenas empresas, vendas, operação e sistemas.
+- [SEO e Marketing Digital](https://treezy.com.br/blog/seo-marketing-digital/): SEO técnico, SEO para IA, GEO/AEO, conteúdo, analytics e conversão.
+- [Links e Redes Sociais](https://treezy.com.br/blog/links-redes-sociais/): link do WhatsApp com mensagem, link na bio, parâmetros UTM, QR Code e redes sociais.
+- [Tecnologia e Desenvolvimento](https://treezy.com.br/blog/tecnologia-desenvolvimento/): web, criação de sites com IA, performance e imagens WebP.
+- [Produtividade Digital](https://treezy.com.br/blog/produtividade-digital/): automação com IA em empresas, processos repetitivos, integrações e produtividade.
+- [Inteligência Artificial](https://treezy.com.br/blog/inteligencia-artificial/): agentes de IA para WhatsApp, custos, automação, supervisão humana e privacidade.
+- [Negócios Digitais](https://treezy.com.br/blog/negocios-digitais/): CRM com IA para pequenas empresas, custos de site, vendas, operação e sistemas.
 
 ## Artigos publicados
 
-- [Como aparecer no ChatGPT e no Google AI Overviews](https://treezy.com.br/blog/como-aparecer-no-chatgpt/): guia prático de GEO e AEO, rastreadores de IA, dados estruturados e como medir citações.
-- [Link na bio e link do WhatsApp: como criar, organizar e medir](https://treezy.com.br/blog/link-na-bio-e-link-do-whatsapp/): formato wa.me, mensagem pronta, links do Instagram, parâmetros UTM e medição.
-- [Core Web Vitals em 2026: como melhorar LCP, INP e CLS](https://treezy.com.br/blog/core-web-vitals-como-melhorar/): faixas boas das métricas, dados de campo (CrUX) e plano prático de otimização.
-- [Gerenciador de senhas: como escolher e usar com segurança](https://treezy.com.br/blog/gerenciador-de-senhas/): como funciona a criptografia, opções gratuitas e pagas, passkeys, 2FA e configuração em 7 passos.
-- [Agente de IA no WhatsApp: como funciona e como aplicar](https://treezy.com.br/blog/agente-de-ia-no-whatsapp/): API oficial versus alternativas, o que automatizar, supervisão humana e LGPD.
-- [CRM para pequenas empresas: como escolher e implantar](https://treezy.com.br/blog/crm-para-pequenas-empresas/): quando sair da planilha, CRM pronto versus sob medida, implantação em 7 passos e privacidade.
+- [SEO para IA: como aparecer no ChatGPT, Gemini e Google AI Mode em 2027](https://treezy.com.br/blog/como-aparecer-no-chatgpt/): o que o Google exige, como funcionam os rastreadores e como medir cliques, CTR, citações e presença em IA sem se enganar.
+- [Agente de IA para WhatsApp: quanto custa, como funciona e vale a pena em 2027](https://treezy.com.br/blog/agente-de-ia-no-whatsapp/): tarifas oficiais da Meta, custo de IA, plataforma, implantação, exemplos de conta e critérios para decidir.
+- [Criar site com IA em 2027: vale a pena, quanto custa e quando contratar um profissional](https://treezy.com.br/blog/criar-site-com-ia/): caminhos, preços públicos, limites da IA, checklist de aceite e quando contratar um profissional.
+- [CRM com IA para pequenas empresas: como escolher, implantar e medir em 2027](https://treezy.com.br/blog/crm-para-pequenas-empresas/): o que a IA faz no CRM, custos, prós e contras entre pronto e sob medida, implantação em 30 dias e LGPD.
+- [Quanto custa um site profissional em 2027? Faixas de mercado e custos recorrentes](https://treezy.com.br/blog/quanto-custa-um-site-profissional/): faixas de mercado com fonte, domínio, hospedagem, manutenção, custo total em 24 meses e perguntas para comparar propostas.
+- [Link do WhatsApp com mensagem: como criar, testar e medir cliques em 2027](https://treezy.com.br/blog/link-whatsapp-com-mensagem/): formato wa.me, codificação, erros comuns, onde usar, UTM e GA4 para medir cliques.
+- [Automação com IA para empresas: 7 processos que valem a pena em 2027](https://treezy.com.br/blog/automacao-com-ia-para-empresas/): diferença entre regra, IA e agente, sete processos com retorno, como calcular ROI, LGPD e piloto em 30 dias.
 
 ## Privacidade e cookies
 
