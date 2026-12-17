@@ -9,6 +9,7 @@ const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT || '';
   role="dialog"
   aria-modal="false"
   aria-labelledby="cookie-popup-title"
+  aria-describedby="cookie-popup-text"
   data-ga-id={gaId}
   data-adsense-client={adsenseClient}
 >
@@ -22,7 +23,7 @@ const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT || '';
     <strong id="cookie-popup-title">Privacidade e Cookies</strong>
   </div>
 
-  <p class="cookie-banner__text">
+  <p class="cookie-banner__text" id="cookie-popup-text">
     O Treezy não coleta cadastros nem e-mails de visitantes. Usamos apenas armazenamento essencial
     para lembrar sua escolha e, se você autorizar, medição (Google Analytics) e publicidade (Google
     AdSense) opcionais. Leia nossa{' '}
@@ -51,8 +52,26 @@ const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT || '';
     var btnReject = document.getElementById('cookie-reject');
     if (!banner) return;
 
+    var lastTrigger = null;
     var gaId = banner.getAttribute('data-ga-id') || '';
     var adsenseClient = banner.getAttribute('data-adsense-client') || '';
+
+    function focusBanner() {
+      var target = btnAccept || banner;
+      if (!target) return;
+      try {
+        target.focus({ preventScroll: true });
+      } catch (e) {}
+    }
+
+    function restoreFocus() {
+      if (lastTrigger && document.contains(lastTrigger)) {
+        try {
+          lastTrigger.focus({ preventScroll: true });
+        } catch (e) {}
+      }
+      lastTrigger = null;
+    }
 
     function readConsent() {
       try {
@@ -117,17 +136,31 @@ const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT || '';
       } catch (e) {}
       banner.classList.remove('is-visible');
       applyScripts(prefs);
+      restoreFocus();
       window.dispatchEvent(new CustomEvent('treezy:consent-updated', { detail: prefs }));
     }
 
-    window.openTreezyPrivacyPopup = function () {
+    window.openTreezyPrivacyPopup = function (trigger) {
+      lastTrigger = trigger || document.activeElement || null;
       banner.classList.add('is-visible');
+      focusBanner();
     };
+
+    document.addEventListener('keydown', function (event) {
+      if (
+        event.key === 'Escape' &&
+        banner.classList.contains('is-visible') &&
+        (lastTrigger || readConsent())
+      ) {
+        banner.classList.remove('is-visible');
+        restoreFocus();
+      }
+    });
 
     var privacyTriggers = document.querySelectorAll('[data-open-privacy]');
     for (var i = 0; i < privacyTriggers.length; i++) {
       privacyTriggers[i].addEventListener('click', function () {
-        window.openTreezyPrivacyPopup();
+        window.openTreezyPrivacyPopup(this);
       });
     }
 

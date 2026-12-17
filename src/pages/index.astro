@@ -103,7 +103,14 @@ const activeCategories = categoriasBlog.filter((cat) => (categoryCounts.get(cat.
           <div class="hero-dock" aria-label="Patrocinadores e espaço patrocinado">
             {heroSponsors.map((item) => (
               <a class="hero-dock__item" href={`/patrocinados/${item.id}/`}>
-                <img src={item.data.imagem} alt={item.data.imagemAlt} loading="eager" />
+                <img
+                  src={item.data.imagem}
+                  alt={item.data.imagemAlt}
+                  width="68"
+                  height="52"
+                  loading="eager"
+                  decoding="async"
+                />
                 <div>
                   <div class="hero-dock__meta hero-dock__meta--sponsored">
                     Patrocinado · {item.data.nome}
@@ -251,7 +258,7 @@ const activeCategories = categoriasBlog.filter((cat) => (categoryCounts.get(cat.
           </div>
 
           <div class="card">
-            <h4>Categorias do blog</h4>
+            <p class="h-label">Categorias do blog</p>
             <div class="cat-list">
               {categoriasBlog.map((cat, idx) => {
                 return (

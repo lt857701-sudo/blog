@@ -15,7 +15,7 @@ const items = headings.filter((h) => h.depth === 2 || h.depth === 3);
 
 {items.length >= 2 && (
   <nav class="card card--soft" style="margin: 20px 0;" aria-label="Sumário do artigo">
-    <h4>Sumário</h4>
+    <p class="h-label">Sumário</p>
     <div style="display: grid; gap: 6px; font-size: 0.875rem;">
       {items.map((h) => (
         <a

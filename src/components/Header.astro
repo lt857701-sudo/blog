@@ -77,9 +77,22 @@ const menuItems = navegacao.principal;
   const header = document.getElementById('site-header');
   const toggle = document.getElementById('nav-toggle');
   if (header && toggle) {
-    toggle.addEventListener('click', () => {
-      const open = header.classList.toggle('is-open');
+    const setOpen = (open: boolean) => {
+      header.classList.toggle('is-open', open);
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    toggle.addEventListener('click', () => {
+      setOpen(!header.classList.contains('is-open'));
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && header.classList.contains('is-open')) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    const desktop = window.matchMedia('(min-width: 961px)');
+    desktop.addEventListener('change', (event) => {
+      if (event.matches) setOpen(false);
     });
   }
 </script>

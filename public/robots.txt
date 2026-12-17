@@ -1,8 +1,9 @@
 # Blog Treezy — rastreadores de busca (Googlebot, Bingbot, OAI-SearchBot,
 # Claude-SearchBot, PerplexityBot e demais) podem rastrear o conteúdo público.
+# /busca/ não é bloqueada aqui: ela usa <meta name="robots" content="noindex"> e
+# precisa ser rastreada para que o noindex seja lido e a página saia do índice.
 User-agent: *
 Allow: /
-Disallow: /busca/
 Disallow: /api/
 
 Sitemap: https://treezy.com.br/sitemap-index.xml
