@@ -4,12 +4,14 @@
     { "id": "blog", "label": "Blog", "href": "/blog/" },
     { "id": "servicos", "label": "Serviços", "href": "/servicos/" },
     { "id": "patrocinados", "label": "Patrocinados", "href": "/patrocinados/" },
+    { "id": "ofertas", "label": "Ofertas", "href": "/ofertas/" },
     { "id": "sobre", "label": "Sobre", "href": "/sobre/" },
     { "id": "contato", "label": "Contato", "href": "/contato/" }
   ],
   "rodape": {
     "explorar": [
       { "label": "Serviços", "href": "/servicos/" },
+      { "label": "Ofertas", "href": "/ofertas/" },
       { "label": "Patrocinados", "href": "/patrocinados/" },
       { "label": "Blog", "href": "/blog/" },
       { "label": "Autores", "href": "/autores/" },

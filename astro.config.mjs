@@ -68,6 +68,17 @@ function getActiveBlogCategories() {
   return ativas;
 }
 
+function hasPublishedOfertas() {
+  const dir = path.join(process.cwd(), 'src', 'content', 'ofertas');
+  if (!fs.existsSync(dir)) return false;
+  for (const file of fs.readdirSync(dir)) {
+    if (!file.endsWith('.md') || file.startsWith('_')) continue;
+    const raw = fs.readFileSync(path.join(dir, file), 'utf8');
+    if (!/\nrascunho:\s*true\b/.test(raw)) return true;
+  }
+  return false;
+}
+
 const blogCategories = JSON.parse(
   fs.readFileSync(path.join(process.cwd(), 'src', 'data', 'categorias-blog.json'), 'utf8')
 ).map((c) => c.slug);
@@ -86,6 +97,9 @@ export default defineConfig({
       filter: (page) => {
         const pathname = new URL(page).pathname;
         if (pathname === '/busca/' || pathname === '/404/' || pathname === '/404.html') {
+          return false;
+        }
+        if (pathname === '/ofertas/' && !hasPublishedOfertas()) {
           return false;
         }
         for (const cat of blogCategories) {

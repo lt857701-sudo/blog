@@ -42,6 +42,13 @@ export async function getPublishedPatrocinadores(): Promise<CollectionEntry<'pat
     .sort((a, b) => a.data.ordem - b.data.ordem);
 }
 
+export async function getPublishedOfertas(): Promise<CollectionEntry<'ofertas'>[]> {
+  const entries = await getCollection('ofertas');
+  return entries
+    .filter((entry) => !(isProd && entry.data.rascunho))
+    .sort((a, b) => a.data.ordem - b.data.ordem);
+}
+
 export function getBlogCategoryBySlug(slug: string) {
   return categoriasBlog.find((c) => c.slug === slug);
 }

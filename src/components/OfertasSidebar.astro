@@ -1,0 +1,93 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+export interface Props {
+  ofertas: CollectionEntry<'ofertas'>[];
+}
+
+const { ofertas } = Astro.props;
+const itens = ofertas.slice(0, 4);
+---
+
+{
+  itens.length > 0 && (
+    <div
+      class:list={['card', 'ofertas-card', { 'ofertas-card--sparse': itens.length < 4 }]}
+      aria-label="Ofertas selecionadas com links de afiliado"
+    >
+      <div class="ofertas-card__head">
+        <p class="h-label">Ofertas selecionadas</p>
+        <span class="badge-sponsored">Publicidade</span>
+      </div>
+      <p class="meta ofertas-card__intro">Curadoria Treezy com links de afiliado da Amazon.</p>
+
+      <div class="ofertas-list">
+        {itens.map((oferta) => {
+          const badge = oferta.data.etiqueta ?? (oferta.data.promocao ? 'Promoção' : undefined);
+          const imagem = oferta.data.imagem;
+          return (
+            <a
+              class="oferta"
+              href={`/ofertas/${oferta.id}/`}
+              aria-label={`Ver detalhes e oferta de ${oferta.data.titulo}`}
+            >
+              <span class:list={['oferta__media', { 'oferta__media--empty': !imagem }]}>
+                {imagem ? (
+                  <img
+                    src={imagem}
+                    alt={oferta.data.imagemAlt ?? oferta.data.titulo}
+                    width={oferta.data.imagemLargura ?? 720}
+                    height={oferta.data.imagemAltura ?? 720}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : (
+                  <svg
+                    width="26"
+                    height="26"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m3 11 18-5v12L3 14v-3z" />
+                    <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" />
+                  </svg>
+                )}
+                {badge && (
+                  <span
+                    class:list={['badge-promo', { 'badge-promo--strong': oferta.data.promocao }]}
+                  >
+                    {badge}
+                  </span>
+                )}
+              </span>
+              <span class="oferta__body">
+                <span class="oferta__cat">{oferta.data.categoria}</span>
+                <span class="oferta__titulo">{oferta.data.titulo}</span>
+                <span class="oferta__resumo">{oferta.data.resumo}</span>
+                <span class="oferta__cta">
+                  Ver detalhes e oferta <span aria-hidden="true">→</span>
+                </span>
+              </span>
+            </a>
+          );
+        })}
+      </div>
+
+      <div class="ofertas-card__foot">
+        <p class="meta ofertas-card__disclosure">
+          Como Associado da Amazon, o Treezy pode receber comissão por compras qualificadas feitas a
+          partir destas ofertas, sem custo adicional para você. Preço e disponibilidade são exibidos
+          na Amazon.
+        </p>
+        <a class="kicker" href="/ofertas/">
+          Ver todas as ofertas →
+        </a>
+      </div>
+    </div>
+  )
+}

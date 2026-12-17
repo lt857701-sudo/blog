@@ -121,7 +121,7 @@ const blogCategories = new Set(readJson('categorias-blog.json').map((c) => c.slu
 const allowedTags = new Set(readJson('tags.json'));
 const redirects = readJson('redirects.json');
 
-const collections = ['blog', 'autores', 'paginas', 'servicos', 'patrocinadores'];
+const collections = ['blog', 'autores', 'paginas', 'servicos', 'patrocinadores', 'ofertas'];
 
 const byCollection = {};
 for (const col of collections) {
@@ -237,8 +237,63 @@ for (const item of byCollection.patrocinadores) {
   }
 }
 
+// 3.4. Validar ofertas selecionadas com links de afiliado
+for (const item of byCollection.ofertas) {
+  const ctx = `src/content/ofertas/${item.file}`;
+  for (const field of ['titulo', 'resumo', 'categoria', 'link']) {
+    if (!item.data[field]) {
+      errors.push(`${ctx}: campo "${field}" é obrigatório.`);
+    }
+  }
+  if (!item.data.descricaoSeo) {
+    errors.push(`${ctx}: campo "descricaoSeo" é obrigatório.`);
+  } else {
+    const len = String(item.data.descricaoSeo).length;
+    if (len < 70 || len > 160) {
+      errors.push(`${ctx}: "descricaoSeo" deve ter entre 70 e 160 caracteres (atual: ${len}).`);
+    }
+  }
+  const temCamposImagem =
+    item.data.imagem ||
+    item.data.imagemAlt ||
+    item.data.imagemLargura ||
+    item.data.imagemAltura;
+  if (temCamposImagem) {
+    if (!item.data.imagem) {
+      errors.push(`${ctx}: campo "imagem" é obrigatório quando há dados de imagem.`);
+    }
+    if (!item.data.imagemAlt) {
+      errors.push(`${ctx}: campo "imagemAlt" é obrigatório quando há imagem.`);
+    }
+    if (!item.data.imagemLargura || !item.data.imagemAltura) {
+      errors.push(`${ctx}: informe "imagemLargura" e "imagemAltura" quando houver imagem.`);
+    }
+    assertImageExists(item.data.imagem, ctx);
+  }
+  if (item.data.link) {
+    let linkUrl;
+    try {
+      linkUrl = new URL(String(item.data.link));
+    } catch {
+      errors.push(`${ctx}: campo "link" não é uma URL válida.`);
+      continue;
+    }
+    if (linkUrl.protocol !== 'https:') {
+      errors.push(`${ctx}: campo "link" deve usar https://.`);
+    }
+    const host = linkUrl.hostname.toLowerCase().replace(/^www\./, '');
+    if (!['amazon.com.br', 'amzn.to'].includes(host)) {
+      errors.push(
+        `${ctx}: campo "link" deve apontar para a Amazon Brasil (amazon.com.br) ou amzn.to — recebido "${linkUrl.hostname}".`
+      );
+    } else if (host === 'amazon.com.br' && !linkUrl.searchParams.get('tag')) {
+      warnings.push(`${ctx}: link da Amazon sem parâmetro "tag" de associado; a comissão não será atribuída.`);
+    }
+  }
+}
+
 // 3.5. Avisos de tamanho de title/description (SEO on-page)
-for (const col of ['blog', 'paginas', 'servicos', 'patrocinadores']) {
+for (const col of ['blog', 'paginas', 'servicos', 'patrocinadores', 'ofertas']) {
   for (const item of byCollection[col]) {
     const ctx = `src/content/${col}/${item.file}`;
     if (item.data.seoTitle && String(item.data.seoTitle).length > 65) {
@@ -267,6 +322,7 @@ const knownRoutes = new Set([
   '/contato/',
   '/autores/',
   '/patrocinados/',
+  '/ofertas/',
   '/feed/',
   '/politica-editorial/',
   '/privacidade/',
@@ -280,6 +336,7 @@ for (const item of byCollection.blog) knownRoutes.add(`/blog/${item.slug}/`);
 for (const item of byCollection.autores) knownRoutes.add(`/autores/${item.slug}/`);
 for (const item of byCollection.servicos) knownRoutes.add(`/servicos/${item.slug}/`);
 for (const item of byCollection.patrocinadores) knownRoutes.add(`/patrocinados/${item.slug}/`);
+for (const item of byCollection.ofertas) knownRoutes.add(`/ofertas/${item.slug}/`);
 
 // 5. Validar redirects, rotas removidas e sincronizacao do vercel.json
 const redirectOrigins = new Set();
