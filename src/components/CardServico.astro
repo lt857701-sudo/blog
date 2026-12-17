@@ -7,13 +7,33 @@ export interface Props {
 }
 
 const { entry, index } = Astro.props;
+const imagem = entry.data.imagem;
+const imagemAlt = entry.data.imagemAlt ?? entry.data.titulo;
+const imagemBase = imagem?.replace(/\.webp$/i, '');
+const imagemSrcSet = imagemBase ? `${imagemBase}-640.webp 640w, ${imagem} 1200w` : undefined;
 ---
 
-<a class="card" href={`/servicos/${entry.id}/`}>
-  {typeof index === 'number' && (
-    <p class="cat-index">{String(index + 1).padStart(2, '0')}</p>
+<a class="card card-servico" href={`/servicos/${entry.id}/`}>
+  {imagem && (
+    <div class="card-servico__media">
+      <img
+        src={imagem}
+        srcset={imagemSrcSet}
+        sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 960px) calc((100vw - 64px) / 2), 390px"
+        alt={imagemAlt}
+        width="1200"
+        height="675"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
   )}
-  <h3 style="margin-top: 2px;">{entry.data.titulo}</h3>
-  <p>{entry.data.resumo}</p>
-  <p class="kicker" style="margin-top: 12px;">Ver escopo →</p>
+  <div class="card-servico__body">
+    {typeof index === 'number' && (
+      <p class="cat-index">{String(index + 1).padStart(2, '0')}</p>
+    )}
+    <h3>{entry.data.titulo}</h3>
+    <p>{entry.data.resumo}</p>
+    <p class="kicker">Ver escopo →</p>
+  </div>
 </a>

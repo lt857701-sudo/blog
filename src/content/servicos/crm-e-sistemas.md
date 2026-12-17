@@ -2,6 +2,8 @@
 titulo: "CRM e sistemas"
 seoTitle: "CRM e Sistemas Sob Medida para sua Empresa — Treezy"
 resumo: "CRM e sistemas web sob medida para organizar leads, clientes, tarefas e relatórios, com controle de acesso por perfil e integrações com suas ferramentas."
+imagem: "/img/servicos/crm-e-sistemas/capa.webp"
+imagemAlt: "Monitor exibindo um painel de CRM com funil de vendas e gráficos, sobre uma mesa de madeira em um escritório iluminado"
 ordem: 2
 problema: "Planilhas espalhadas, leads sem histórico e tarefas em conversas soltas dificultam o acompanhamento comercial e escondem gargalos da operação."
 publico: "Equipes comerciais, operacionais e administrativas que precisam centralizar cadastros, leads, tarefas e relatórios internos em um sistema simples de usar."

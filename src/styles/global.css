@@ -514,6 +514,60 @@ a.card:hover {
   border-color: var(--border-strong);
 }
 
+/* Cards de serviços com imagem no topo e texto abaixo */
+.card-servico {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 12px;
+}
+
+.card-servico__media {
+  aspect-ratio: 16 / 9;
+  border-radius: calc(var(--radius-lg) - 4px);
+  overflow: hidden;
+  background: var(--surface-ph);
+}
+
+.card-servico__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 240ms var(--ease);
+}
+
+.card-servico:hover .card-servico__media img {
+  transform: scale(1.02);
+}
+
+.card-servico__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  padding: 14px 8px 8px;
+}
+
+.card-servico__body h3 {
+  margin-top: 2px;
+}
+
+.card-servico__body .kicker {
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+@media (max-width: 640px) {
+  .card-servico {
+    padding: 10px;
+  }
+
+  .card-servico__body {
+    padding: 12px 6px 6px;
+  }
+}
+
 .card-media {
   background: var(--surface-ph);
   border-radius: var(--radius);

@@ -203,6 +203,14 @@ for (const item of byCollection.servicos) {
   if (!Array.isArray(item.data.etapas) || item.data.etapas.length === 0) {
     errors.push(`${ctx}: "etapas" deve ser uma lista com pelo menos uma etapa.`);
   }
+  if (item.data.imagem) {
+    if (!item.data.imagemAlt) {
+      errors.push(`${ctx}: imagemAlt é obrigatório quando há imagem.`);
+    }
+    assertImageExists(item.data.imagem, ctx);
+  } else if (item.data.imagemAlt) {
+    errors.push(`${ctx}: imagemAlt exige o campo "imagem".`);
+  }
   if (Array.isArray(item.data.artigosRelacionados)) {
     for (const slug of item.data.artigosRelacionados) {
       if (!blogSlugs.has(slug)) {
