@@ -29,7 +29,11 @@ const autorMap = new Map(autores.map((a) => [a.id, a.data.nome]));
 
 const flagged = articles
   .filter((a) => a.data.destaque)
-  .sort((a, b) => (a.data.ordemDestaque ?? 99) - (b.data.ordemDestaque ?? 99));
+  .sort(
+    (a, b) =>
+      b.data.dataPublicacao.getTime() - a.data.dataPublicacao.getTime() ||
+      (a.data.ordemDestaque ?? 99) - (b.data.ordemDestaque ?? 99)
+  );
 
 const featuredList = flagged.length > 0 ? flagged.slice(0, 4) : articles.slice(0, 4);
 const mainFeatured = featuredList[0];
