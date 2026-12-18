@@ -1972,3 +1972,93 @@ html.ads-enabled .ad-slot {
   gap: 8px;
   margin-top: 2px;
 }
+
+/* Loader inicial com logo Treezy */
+.site-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: var(--brand);
+  color: var(--surface);
+  transition: opacity 360ms var(--ease), visibility 360ms var(--ease);
+}
+
+.site-loader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.site-loader__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.site-loader__logo {
+  display: block;
+  width: 84px;
+  height: 84px;
+  border-radius: 22px;
+  animation: site-loader-pulse 1.6s ease-in-out infinite;
+}
+
+.site-loader__brand {
+  font-family: var(--font-sans);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #fdfbf7;
+}
+
+.site-loader__bar {
+  width: 148px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(253, 251, 247, 0.2);
+  overflow: hidden;
+}
+
+.site-loader__bar span {
+  display: block;
+  width: 42%;
+  height: 100%;
+  border-radius: inherit;
+  background: #fdfbf7;
+  animation: site-loader-slide 1.15s ease-in-out infinite;
+}
+
+@keyframes site-loader-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.045);
+  }
+}
+
+@keyframes site-loader-slide {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(340%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-loader__logo,
+  .site-loader__bar span {
+    animation: none;
+  }
+
+  .site-loader__bar span {
+    width: 100%;
+    transform: none;
+  }
+}
