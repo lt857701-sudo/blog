@@ -39,6 +39,7 @@ const googleFontsHref =
     </script>
     <noscript><link href={googleFontsHref} rel="stylesheet" /></noscript>
     <SEO {...seoProps} />
+    <noscript><style>.site-loader{display:none !important}</style></noscript>
 
     <!-- Google Consent Mode v2: análise e publicidade ficam negadas por padrão até a escolha do visitante -->
     <script is:inline>
@@ -80,6 +81,52 @@ const googleFontsHref =
     )}
   </head>
   <body>
+    <div id="site-loader" class="site-loader" role="status" aria-live="polite">
+      <div class="site-loader__inner">
+        <img
+          class="site-loader__logo"
+          src="/logo-treezy.png"
+          alt=""
+          width="84"
+          height="84"
+          aria-hidden="true"
+          decoding="async"
+        />
+        <span class="site-loader__brand">treezy</span>
+        <span class="site-loader__bar" aria-hidden="true"><span></span></span>
+        <span class="sr-only">Carregando o Treezy…</span>
+      </div>
+    </div>
+    <script is:inline>
+      (function () {
+        var loader = document.getElementById('site-loader');
+        if (!loader) return;
+        var reduced =
+          window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var minShow = reduced ? 150 : 500;
+        var started = performance.now ? performance.now() : Date.now();
+        var done = false;
+        function finish() {
+          if (done) return;
+          done = true;
+          loader.classList.add('is-hidden');
+          window.setTimeout(function () {
+            if (loader.parentNode) loader.parentNode.removeChild(loader);
+          }, 420);
+        }
+        function schedule() {
+          var elapsed = (performance.now ? performance.now() : Date.now()) - started;
+          var wait = Math.max(0, minShow - elapsed);
+          window.setTimeout(finish, wait);
+        }
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', schedule, { once: true });
+        } else {
+          schedule();
+        }
+        window.setTimeout(finish, 3500);
+      })();
+    </script>
     <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo principal</a>
     <Header active={activeNav} />
     <main id="conteudo-principal" data-pagefind-body={seoProps.noindex ? undefined : ''}>
