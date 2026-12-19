@@ -37,12 +37,9 @@ export function buildOrganizationJsonLd(params?: { services?: Array<{ name: stri
             '@type': 'OfferCatalog',
             name: `Serviços ${site.nome}`,
             itemListElement: params.services.map((service) => ({
-              '@type': 'Offer',
-              itemOffered: {
-                '@type': 'Service',
-                name: service.name,
-                url: buildCanonicalUrl(service.url),
-              },
+              '@type': 'Service',
+              name: service.name,
+              url: buildCanonicalUrl(service.url),
             })),
           },
         }
@@ -86,11 +83,6 @@ export function buildWebSiteJsonLd() {
     inLanguage: site.idioma,
     description: site.descricao,
     publisher: { '@type': 'Organization', name: site.nome, url: buildCanonicalUrl('/') },
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: `${site.url.replace(/\/+$/, '')}/busca/?q={search_term_string}`,
-      'query-input': 'required name=search_term_string',
-    },
   };
 }
 
@@ -121,6 +113,7 @@ export function buildArticleJsonLd(params: {
   dateModified?: Date;
   authorName: string;
   authorUrl?: string;
+  authorType?: 'Person' | 'Organization';
   type?: 'Article' | 'BlogPosting' | 'NewsArticle';
   section?: string;
   tags?: string[];
@@ -140,7 +133,7 @@ export function buildArticleJsonLd(params: {
     ...(params.tags && params.tags.length > 0 ? { keywords: params.tags.join(', ') } : {}),
     ...(params.wordCount ? { wordCount: params.wordCount } : {}),
     author: {
-      '@type': 'Person',
+      '@type': params.authorType ?? 'Person',
       name: params.authorName,
       ...(params.authorUrl ? { url: buildCanonicalUrl(params.authorUrl) } : {}),
     },
@@ -198,21 +191,28 @@ export function buildProfilePageJsonLd(params: {
   description: string;
   url: string;
   image?: string;
+  entityType?: 'Person' | 'Organization';
 }) {
+  const type = params.entityType ?? 'Person';
+  const mainEntity: Record<string, unknown> = {
+    '@type': type,
+    name: params.name,
+    description: params.description,
+    url: buildCanonicalUrl(params.url),
+    ...(params.image ? { image: absUrl(params.image) } : {}),
+    worksFor: { '@type': 'Organization', name: site.nome, url: buildCanonicalUrl('/') },
+  };
+
+  if (type === 'Person') {
+    mainEntity.jobTitle = params.jobTitle;
+  }
+
   return {
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',
     url: buildCanonicalUrl(params.url),
     inLanguage: site.idioma,
-    mainEntity: {
-      '@type': 'Person',
-      name: params.name,
-      jobTitle: params.jobTitle,
-      description: params.description,
-      url: buildCanonicalUrl(params.url),
-      ...(params.image ? { image: absUrl(params.image) } : {}),
-      worksFor: { '@type': 'Organization', name: site.nome, url: buildCanonicalUrl('/') },
-    },
+    mainEntity,
   };
 }
 
@@ -240,13 +240,55 @@ export function buildProductJsonLd(params: {
   description: string;
   category?: string;
   url: string;
+  image?: string;
+  review?: {
+    name: string;
+    authorName: string;
+    authorUrl?: string;
+    datePublished?: string;
+    positiveNotes?: string[];
+    negativeNotes?: string[];
+  };
 }) {
-  return {
+  const toItemList = (notes?: string[]) => {
+    const valid = (notes ?? []).map((note) => note.trim()).filter(Boolean);
+    if (valid.length === 0) return undefined;
+    return {
+      '@type': 'ItemList',
+      itemListElement: valid.map((name, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name,
+      })),
+    };
+  };
+
+  const product: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: params.name,
     description: params.description,
     url: buildCanonicalUrl(params.url),
     ...(params.category ? { category: params.category } : {}),
+    ...(params.image ? { image: absUrl(params.image) } : {}),
   };
+
+  if (params.review) {
+    const positiveNotes = toItemList(params.review.positiveNotes);
+    const negativeNotes = toItemList(params.review.negativeNotes);
+    product.review = {
+      '@type': 'Review',
+      name: params.review.name,
+      author: {
+        '@type': 'Organization',
+        name: params.review.authorName,
+        ...(params.review.authorUrl ? { url: buildCanonicalUrl(params.review.authorUrl) } : {}),
+      },
+      ...(params.review.datePublished ? { datePublished: params.review.datePublished } : {}),
+      ...(positiveNotes ? { positiveNotes } : {}),
+      ...(negativeNotes ? { negativeNotes } : {}),
+    };
+  }
+
+  return product;
 }

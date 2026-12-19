@@ -3,7 +3,7 @@ import Pagina from '../../../layouts/Pagina.astro';
 import CardArtigo from '../../../components/CardArtigo.astro';
 import Paginacao from '../../../components/Paginacao.astro';
 import { getPublishedAutores, getPublishedBlog } from '../../../lib/conteudo';
-import { buildBreadcrumbJsonLd } from '../../../lib/seo';
+import { buildBreadcrumbJsonLd, buildCollectionPageJsonLd } from '../../../lib/seo';
 
 export async function getStaticPaths() {
   const PAGE_SIZE = 6;
@@ -33,19 +33,34 @@ const breadcrumbs = [
   { label: 'Blog', href: '/blog/' },
   { label: `Página ${page}` },
 ];
+const description = `Página ${page} do blog Treezy: artigos, tutoriais e guias sobre SEO, marketing digital, inteligência artificial e negócios digitais.`;
+const jsonLd = [
+  buildBreadcrumbJsonLd(breadcrumbs),
+  buildCollectionPageJsonLd({
+    name: `Blog — Página ${page}`,
+    description,
+    url: `/blog/pagina/${page}/`,
+    items: items.map((art) => ({ name: art.data.titulo, url: `/blog/${art.id}/` })),
+  }),
+];
 ---
 
 <Pagina
   title={`Blog — Página ${page} — Treezy`}
-  description={`Página ${page} do blog Treezy: artigos, tutoriais e guias sobre SEO, marketing digital, inteligência artificial e negócios digitais.`}
+  description={description}
   activeNav="blog"
   breadcrumbs={breadcrumbs}
-  jsonLd={buildBreadcrumbJsonLd(breadcrumbs)}
+  jsonLd={jsonLd}
 >
   <section class="s">
     <div class="w">
       <p class="hero-eyebrow">Arquivo do blog</p>
-      <h1 style="margin-bottom: 20px;">Blog — Página {page}</h1>
+      <h1 style="margin-bottom: 14px;">Blog — Página {page}</h1>
+      <p class="lead" style="margin: 0 0 22px; max-width: 68ch;">
+        Esta é a página {page} do arquivo do blog Treezy. Os artigos abaixo continuam a lista em
+        ordem de publicação, com os mais recentes primeiro. Para começar pelo início ou rever os
+        primeiros textos, use a paginação ou volte à primeira página do blog.
+      </p>
       <div style="display: grid; gap: 20px; max-width: 900px;">
         {items.map((art) => (
           <CardArtigo

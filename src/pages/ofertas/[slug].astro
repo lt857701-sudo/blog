@@ -2,7 +2,7 @@
 import { render, type CollectionEntry } from 'astro:content';
 import Pagina from '../../layouts/Pagina.astro';
 import CardOferta from '../../components/CardOferta.astro';
-import { getPublishedOfertas } from '../../lib/conteudo';
+import { getPublishedAutores, getPublishedOfertas } from '../../lib/conteudo';
 import {
   buildBreadcrumbJsonLd,
   buildProductJsonLd,
@@ -23,8 +23,11 @@ export interface Props {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
-const todas = await getPublishedOfertas();
+const [todas, autores] = await Promise.all([getPublishedOfertas(), getPublishedAutores()]);
 const outras = todas.filter((item) => item.id !== entry.id).slice(0, 3);
+const autorEditorial = autores.find((autor) => autor.data.responsavelEditorial) ?? autores[0];
+const autorNome = autorEditorial?.data.nome ?? 'Redação Treezy';
+const autorUrl = autorEditorial ? `/autores/${autorEditorial.id}/` : undefined;
 
 const title = entry.data.seoTitle ?? `${entry.data.titulo} — Ofertas Treezy`;
 const description = entry.data.descricaoSeo || entry.data.resumo;
@@ -47,6 +50,15 @@ const jsonLd = [
     description,
     category: entry.data.categoria,
     url: pageUrl,
+    image: entry.data.imagem,
+    review: {
+      name: `Análise editorial da oferta: ${entry.data.titulo}`,
+      authorName: autorNome,
+      authorUrl: autorUrl,
+      datePublished: entry.data.atualizadoEm?.toISOString().slice(0, 10),
+      positiveNotes: entry.data.pontosFortes,
+      negativeNotes: entry.data.pontosDeAtencao,
+    },
   }),
 ];
 
@@ -91,6 +103,16 @@ const dataFormatada = entry.data.atualizadoEm
           {dataFormatada && (
             <p class="meta" style="margin: 8px 0 0;">Oferta verificada em {dataFormatada}.</p>
           )}
+          <p class="meta" style="margin: 8px 0 0;">
+            Análise editorial da{' '}
+            <a
+              href={autorUrl ?? '/autores/'}
+              style="font-weight: 600; color: inherit; text-decoration: underline;"
+            >
+              {autorNome}
+            </a>
+            .
+          </p>
         </div>
 
         {imagem && (

@@ -34,6 +34,7 @@ const jsonLd = [
     description: autor.data.bio,
     url: `/autores/${autor.id}/`,
     image: autor.data.avatar,
+    entityType: autor.data.responsavelEditorial ? 'Organization' : 'Person',
   }),
 ];
 ---

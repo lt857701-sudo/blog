@@ -147,6 +147,41 @@ const categoryCrumbs = category
           )}
 
           <AdSlot slot={adSlot} label="Publicidade" />
+
+          {category.sobre && category.sobre.length > 0 && (
+            <div class="card card--soft" style="max-width: 900px; padding: 24px;">
+              <p class="section-label">Sobre a categoria</p>
+              <h2 style="font-size: 1.35rem; margin: 4px 0 10px;">{category.nome}</h2>
+              {category.sobre.map((paragraph) => (
+                <p style="margin-bottom: 10px;">{paragraph}</p>
+              ))}
+              {category.topicos && category.topicos.length > 0 && (
+                <>
+                  <p class="h-label" style="margin: 16px 0 8px;">
+                    Temas que você encontra aqui
+                  </p>
+                  <ul style="padding-left: 20px; display: grid; gap: 6px; margin: 0 0 14px;">
+                    {category.topicos.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              {category.links && category.links.length > 0 && (
+                <p class="meta" style="margin: 0;">
+                  Leia também:{' '}
+                  {category.links.map((link, index) => (
+                    <span>
+                      {index > 0 ? ' · ' : ''}
+                      <a href={link.href} style="color: var(--brand); text-decoration: underline;">
+                        {link.label}
+                      </a>
+                    </span>
+                  ))}
+                </p>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </section>
