@@ -4,41 +4,161 @@
     "nome": "SEO e Marketing Digital",
     "seoTitle": "SEO e Marketing Digital: guias práticos — Treezy",
     "descricao": "Guias de SEO técnico, SEO para IA, conteúdo, tráfego orgânico, analytics e conversão para posicionar seu site no Google e atrair demanda qualificada.",
-    "intro": "SEO e marketing digital reúnem as estratégias para aparecer no Google, nas respostas de IA e transformar visitas em clientes. Aqui você encontra guias práticos de SEO técnico, GEO, conteúdo, analytics e conversão, com checklists e fontes oficiais."
+    "intro": "SEO e marketing digital reúnem as estratégias para aparecer no Google, nas respostas de IA e transformar visitas em clientes. Aqui você encontra guias práticos de SEO técnico, GEO, conteúdo, analytics e conversão, com checklists e fontes oficiais.",
+    "sobre": [
+      "SEO e marketing digital mudam de regra com frequência: surgem novos formatos de busca, atualizações do Google e mudanças na forma como as pessoas pesquisam. Por isso, os conteúdos desta categoria partem de documentação oficial e de dados recentes antes de propor qualquer ação.",
+      "Aqui você encontra guias para entender o que o Google valoriza, como medir resultados e como aplicar essa base em sites de empresas e projetos próprios. O foco é explicar o raciocínio por trás de cada recomendação, com limites claros e sem promessas de primeira posição."
+    ],
+    "topicos": [
+      "Como o Google descobre, rastreia e cita páginas em resultados tradicionais e com IA",
+      "SEO técnico, estrutura de conteúdo e escolhas de arquitetura que facilitam a indexação",
+      "Métricas de busca, analytics e formas de avaliar o retorno do trabalho",
+      "Uso responsável de conteúdo e dados, sem técnicas enganosas"
+    ],
+    "links": [
+      {
+        "label": "SEO para IA: como aparecer no ChatGPT e no Google AI Mode",
+        "href": "/blog/como-aparecer-no-chatgpt/"
+      },
+      {
+        "label": "Quanto custa um site profissional",
+        "href": "/blog/quanto-custa-um-site-profissional/"
+      }
+    ]
   },
   {
     "slug": "links-redes-sociais",
     "nome": "Links e Redes Sociais",
     "seoTitle": "Links e Redes Sociais: WhatsApp, bio e QR Code — Treezy",
     "descricao": "Como criar, organizar e medir links em redes sociais e no WhatsApp: link wa.me com mensagem, link na bio do Instagram, UTM, QR Code e relatórios no GA4.",
-    "intro": "Links e redes sociais são a porta de entrada do tráfego de perfis e campanhas. Esta categoria explica como criar link do WhatsApp com mensagem, usar link na bio, marcar campanhas com UTM e medir cada clique."
+    "intro": "Links e redes sociais são a porta de entrada do tráfego de perfis e campanhas. Esta categoria explica como criar link do WhatsApp com mensagem, usar link na bio, marcar campanhas com UTM e medir cada clique.",
+    "sobre": [
+      "Links são a ponte entre um perfil, uma campanha e um atendimento. Um endereço mal montado ou sem contexto faz a pessoa desistir antes de chegar ao destino, enquanto um link bem marcado mostra de onde o contato veio e ajuda a equipe a continuar a conversa.",
+      "Esta categoria reúne tutoriais sobre link do WhatsApp com mensagem, parâmetros UTM, QR Code e uso de links em bios e anúncios. Os textos explicam o formato técnico, erros comuns e como medir cliques no GA4 sem depender de encurtadores duvidosos."
+    ],
+    "topicos": [
+      "Formato do wa.me, codificação de mensagens e testes antes de divulgar",
+      "Parâmetros UTM para diferenciar bio, anúncio, e-mail e materiais impressos",
+      "Como acompanhar cliques e conversas sem confundir a origem dos contatos",
+      "Boas práticas de privacidade ao pedir dados em um primeiro contato"
+    ],
+    "links": [
+      {
+        "label": "Link do WhatsApp com mensagem",
+        "href": "/blog/link-whatsapp-com-mensagem/"
+      },
+      {
+        "label": "Criar site com IA",
+        "href": "/blog/criar-site-com-ia/"
+      }
+    ]
   },
   {
     "slug": "tecnologia-desenvolvimento",
     "nome": "Tecnologia e Desenvolvimento",
     "seoTitle": "Tecnologia e Desenvolvimento: web, IA e performance — Treezy",
     "descricao": "Conteúdos práticos de desenvolvimento web, criação de sites com IA, performance, imagens WebP, APIs e infraestrutura para sites rápidos e fáceis de manter.",
-    "intro": "Tecnologia e desenvolvimento web sustentam qualquer projeto digital. Publicamos guias sobre criação de sites com IA, performance, imagens WebP, APIs e infraestrutura em linguagem acessível."
+    "intro": "Tecnologia e desenvolvimento web sustentam qualquer projeto digital. Publicamos guias sobre criação de sites com IA, performance, imagens WebP, APIs e infraestrutura em linguagem acessível.",
+    "sobre": [
+      "Tecnologia e desenvolvimento aparecem no dia a dia de qualquer negócio digital, da escolha da hospedagem à forma como o site é publicado. Entender o básico evita decisões caras e facilita a conversa com quem desenvolve ou mantém o projeto.",
+      "Os guias desta categoria tratam de criação de sites com IA, performance, imagens WebP, SEO técnico e infraestrutura. A ideia é mostrar o que cada escolha resolve, quais são os limites e o que vale conferir antes de colocar uma página no ar."
+    ],
+    "topicos": [
+      "Caminhos para criar um site com IA e o que ainda exige revisão humana",
+      "Publicação em domínio próprio, hospedagem estática e cuidados com performance",
+      "Imagens leves, dimensões corretas e Core Web Vitals na prática",
+      "Checklist técnico antes de publicar e depois de cada alteração"
+    ],
+    "links": [
+      {
+        "label": "Criar site com IA",
+        "href": "/blog/criar-site-com-ia/"
+      },
+      {
+        "label": "Criação de sites",
+        "href": "/servicos/criacao-de-sites/"
+      }
+    ]
   },
   {
     "slug": "produtividade-digital",
     "nome": "Produtividade Digital",
     "seoTitle": "Produtividade Digital: automação com IA e processos — Treezy",
     "descricao": "Guias de produtividade digital: automação com IA em empresas, processos repetitivos, integrações, indicadores e rotinas com menos trabalho manual.",
-    "intro": "Produtividade digital é usar tecnologia e processos para trabalhar com menos atrito. Os guias desta categoria cobrem automação com IA para empresas, processos repetitivos, integrações e rotinas com menos trabalho manual."
+    "intro": "Produtividade digital é usar tecnologia e processos para trabalhar com menos atrito. Os guias desta categoria cobrem automação com IA para empresas, processos repetitivos, integrações e rotinas com menos trabalho manual.",
+    "sobre": [
+      "Produtividade digital começa por reduzir trabalho manual repetitivo e deixar regras claras para o que pode ser automatizado, em vez de acumular ferramentas. Processos simples, medidos e com responsável definido costumam render mais do que projetos grandes que ninguém acompanha.",
+      "Aqui você encontra guias sobre automação com IA para empresas, integrações entre sistemas e formas de calcular retorno antes de contratar. Os exemplos mostram onde a IA ajuda, onde uma regra simples basta e quando a decisão precisa continuar com uma pessoa."
+    ],
+    "topicos": [
+      "Como escolher o primeiro processo para automatizar",
+      "Diferença entre regra fixa, modelo de IA e agente com permissões",
+      "Cálculo de retorno com horas poupadas, erros evitados e custo de ferramentas",
+      "Supervisão humana, logs e privacidade em fluxos com dados de clientes"
+    ],
+    "links": [
+      {
+        "label": "Automação com IA para empresas",
+        "href": "/blog/automacao-com-ia-para-empresas/"
+      },
+      {
+        "label": "Automação com IA",
+        "href": "/servicos/automacao-com-ia/"
+      }
+    ]
   },
   {
     "slug": "inteligencia-artificial",
     "nome": "Inteligência Artificial",
     "seoTitle": "Inteligência Artificial: agentes de IA e automação — Treezy",
     "descricao": "Aplicações práticas de inteligência artificial: agentes de IA para WhatsApp, custos, automação em empresas, atendimento, supervisão humana, privacidade e LGPD.",
-    "intro": "Inteligência artificial deixou de ser tendência e virou parte da operação. Aqui você encontra guias sobre agentes de IA para WhatsApp, custos, automação com IA, atendimento ao cliente, supervisão humana e privacidade."
+    "intro": "Inteligência artificial deixou de ser tendência e virou parte da operação. Aqui você encontra guias sobre agentes de IA para WhatsApp, custos, automação com IA, atendimento ao cliente, supervisão humana e privacidade.",
+    "sobre": [
+      "Inteligência artificial já faz parte do atendimento, da organização de leads e da produção de conteúdo, mas o valor depende de limites bem definidos. Um agente que responde fora do escopo ou promete o que a empresa não cumpre cria mais problemas do que economiza tempo.",
+      "Esta categoria explica como funcionam agentes de IA no WhatsApp, quais são os custos reais por mensagem e de que forma manter supervisão humana e cuidado com dados pessoais. O objetivo é ajudar você a decidir com números e critérios, sem promessas de automação total."
+    ],
+    "topicos": [
+      "Custos da API oficial do WhatsApp e do uso de modelos de IA",
+      "Quando um agente ajuda de verdade e quando respostas prontas resolvem",
+      "Transferência para atendimento humano e revisão de respostas",
+      "LGPD, finalidade, retenção e contratação de fornecedores"
+    ],
+    "links": [
+      {
+        "label": "Agente de IA para WhatsApp",
+        "href": "/blog/agente-de-ia-no-whatsapp/"
+      },
+      {
+        "label": "Automação com IA",
+        "href": "/servicos/automacao-com-ia/"
+      }
+    ]
   },
   {
     "slug": "negocios-digitais",
     "nome": "Negócios Digitais",
     "seoTitle": "Negócios Digitais: CRM, custos e gestão — Treezy",
     "descricao": "Guia de CRM com IA para pequenas empresas, vendas, custos de site, presença digital e sistemas sob medida para pequenas e médias empresas decidirem com dados.",
-    "intro": "Negócios digitais crescem quando a operação e as decisões caminham juntas. Esta categoria aborda CRM com IA para pequenas empresas, custos de site, processos de vendas, presença digital, sistemas sob medida e métricas para pequenas e médias empresas."
+    "intro": "Negócios digitais crescem quando a operação e as decisões caminham juntas. Esta categoria aborda CRM com IA para pequenas empresas, custos de site, processos de vendas, presença digital, sistemas sob medida e métricas para pequenas e médias empresas.",
+    "sobre": [
+      "Negócios digitais precisam de clareza sobre custos, clientes e processo comercial. Sem isso, fica difícil saber se um site, um CRM ou uma campanha está resolvendo um problema real ou apenas adicionando mais uma assinatura mensal.",
+      "Os conteúdos desta categoria tratam de CRM com IA para pequenas empresas, custos de site, funil de vendas e sistemas sob medida. As comparações priorizam o que a operação consegue manter no dia a dia e mostram onde pedir proposta, orçamento e garantias."
+    ],
+    "topicos": [
+      "Como comparar CRM pronto, CRM com IA e sistema sob medida",
+      "Cálculo do custo total de um site em 24 meses",
+      "Implantação em etapas, migração de dados e treinamento da equipe",
+      "Indicadores de vendas, tempo de resposta e oportunidades esquecidas"
+    ],
+    "links": [
+      {
+        "label": "CRM com IA para pequenas empresas",
+        "href": "/blog/crm-para-pequenas-empresas/"
+      },
+      {
+        "label": "Quanto custa um site profissional",
+        "href": "/blog/quanto-custa-um-site-profissional/"
+      }
+    ]
   }
 ]
