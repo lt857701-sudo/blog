@@ -6,8 +6,8 @@
     "descricao": "Guias de SEO técnico, SEO para IA, conteúdo, tráfego orgânico, analytics e conversão para posicionar seu site no Google e atrair demanda qualificada.",
     "intro": "SEO e marketing digital reúnem as estratégias para aparecer no Google, nas respostas de IA e transformar visitas em clientes. Aqui você encontra guias práticos de SEO técnico, GEO, conteúdo, analytics e conversão, com checklists e fontes oficiais.",
     "sobre": [
-      "SEO e marketing digital mudam de regra com frequência: surgem novos formatos de busca, atualizações do Google e mudanças na forma como as pessoas pesquisam. Por isso, os conteúdos desta categoria partem de documentação oficial e de dados recentes antes de propor qualquer ação.",
-      "Aqui você encontra guias para entender o que o Google valoriza, como medir resultados e como aplicar essa base em sites de empresas e projetos próprios. O foco é explicar o raciocínio por trás de cada recomendação, com limites claros e sem promessas de primeira posição."
+      "SEO e marketing digital mudam de regra com frequência: surgem novos formatos de busca, atualizações do Google e mudanças na forma como as pessoas pesquisam. Por isso, os conteúdos desta categoria partem de documentação oficial e de dados recentes antes de recomendar uma ação.",
+      "Os guias desta página ajudam a entender o que o Google valoriza, como medir resultados e como aplicar essa base em sites de empresas e projetos próprios. Cada texto explica o raciocínio por trás da recomendação, com limites claros e sem promessas de primeira posição."
     ],
     "topicos": [
       "Como o Google descobre, rastreia e cita páginas em resultados tradicionais e com IA",
@@ -33,8 +33,8 @@
     "descricao": "Como criar, organizar e medir links em redes sociais e no WhatsApp: link wa.me com mensagem, link na bio do Instagram, UTM, QR Code e relatórios no GA4.",
     "intro": "Links e redes sociais são a porta de entrada do tráfego de perfis e campanhas. Esta categoria explica como criar link do WhatsApp com mensagem, usar link na bio, marcar campanhas com UTM e medir cada clique.",
     "sobre": [
-      "Links são a ponte entre um perfil, uma campanha e um atendimento. Um endereço mal montado ou sem contexto faz a pessoa desistir antes de chegar ao destino, enquanto um link bem marcado mostra de onde o contato veio e ajuda a equipe a continuar a conversa.",
-      "Esta categoria reúne tutoriais sobre link do WhatsApp com mensagem, parâmetros UTM, QR Code e uso de links em bios e anúncios. Os textos explicam o formato técnico, erros comuns e como medir cliques no GA4 sem depender de encurtadores duvidosos."
+      "Um link liga um perfil, uma campanha ou um anúncio ao atendimento. Um endereço mal montado ou sem contexto faz a pessoa desistir antes de chegar ao destino, enquanto um link bem marcado mostra de onde o contato veio e ajuda a equipe a continuar a conversa.",
+      "Os tutoriais cobrem o link do WhatsApp com mensagem, parâmetros UTM, QR Code e o uso de links em bios e anúncios. Cada texto explica o formato técnico, os erros mais comuns e como medir cliques no GA4 sem depender de encurtadores."
     ],
     "topicos": [
       "Formato do wa.me, codificação de mensagens e testes antes de divulgar",
@@ -61,7 +61,7 @@
     "intro": "Tecnologia e desenvolvimento web sustentam qualquer projeto digital. Publicamos guias sobre criação de sites com IA, performance, imagens WebP, APIs e infraestrutura em linguagem acessível.",
     "sobre": [
       "Tecnologia e desenvolvimento aparecem no dia a dia de qualquer negócio digital, da escolha da hospedagem à forma como o site é publicado. Entender o básico evita decisões caras e facilita a conversa com quem desenvolve ou mantém o projeto.",
-      "Os guias desta categoria tratam de criação de sites com IA, performance, imagens WebP, SEO técnico e infraestrutura. A ideia é mostrar o que cada escolha resolve, quais são os limites e o que vale conferir antes de colocar uma página no ar."
+      "Os textos abordam criação de sites com IA, performance, imagens WebP, SEO técnico e infraestrutura. Cada guia mostra o que a escolha resolve, quais são os limites e o que vale conferir antes de colocar uma página no ar."
     ],
     "topicos": [
       "Caminhos para criar um site com IA e o que ainda exige revisão humana",
@@ -88,7 +88,7 @@
     "intro": "Produtividade digital é usar tecnologia e processos para trabalhar com menos atrito. Os guias desta categoria cobrem automação com IA para empresas, processos repetitivos, integrações e rotinas com menos trabalho manual.",
     "sobre": [
       "Produtividade digital começa por reduzir trabalho manual repetitivo e deixar regras claras para o que pode ser automatizado, em vez de acumular ferramentas. Processos simples, medidos e com responsável definido costumam render mais do que projetos grandes que ninguém acompanha.",
-      "Aqui você encontra guias sobre automação com IA para empresas, integrações entre sistemas e formas de calcular retorno antes de contratar. Os exemplos mostram onde a IA ajuda, onde uma regra simples basta e quando a decisão precisa continuar com uma pessoa."
+      "Os guias cobrem automação com IA para empresas, integrações entre sistemas e formas de calcular retorno antes de contratar. Os exemplos mostram onde a IA ajuda, onde uma regra simples basta e quando a decisão precisa continuar com uma pessoa."
     ],
     "topicos": [
       "Como escolher o primeiro processo para automatizar",
@@ -115,7 +115,7 @@
     "intro": "Inteligência artificial deixou de ser tendência e virou parte da operação. Aqui você encontra guias sobre agentes de IA para WhatsApp, custos, automação com IA, atendimento ao cliente, supervisão humana e privacidade.",
     "sobre": [
       "Inteligência artificial já faz parte do atendimento, da organização de leads e da produção de conteúdo, mas o valor depende de limites bem definidos. Um agente que responde fora do escopo ou promete o que a empresa não cumpre cria mais problemas do que economiza tempo.",
-      "Esta categoria explica como funcionam agentes de IA no WhatsApp, quais são os custos reais por mensagem e de que forma manter supervisão humana e cuidado com dados pessoais. O objetivo é ajudar você a decidir com números e critérios, sem promessas de automação total."
+      "Os guias mostram como funcionam agentes de IA no WhatsApp, quais são os custos reais por mensagem e como manter supervisão humana e cuidado com dados pessoais. A decisão fica mais fácil com números e critérios claros, sem promessas de automação total."
     ],
     "topicos": [
       "Custos da API oficial do WhatsApp e do uso de modelos de IA",
@@ -142,7 +142,7 @@
     "intro": "Negócios digitais crescem quando a operação e as decisões caminham juntas. Esta categoria aborda CRM com IA para pequenas empresas, custos de site, processos de vendas, presença digital, sistemas sob medida e métricas para pequenas e médias empresas.",
     "sobre": [
       "Negócios digitais precisam de clareza sobre custos, clientes e processo comercial. Sem isso, fica difícil saber se um site, um CRM ou uma campanha está resolvendo um problema real ou apenas adicionando mais uma assinatura mensal.",
-      "Os conteúdos desta categoria tratam de CRM com IA para pequenas empresas, custos de site, funil de vendas e sistemas sob medida. As comparações priorizam o que a operação consegue manter no dia a dia e mostram onde pedir proposta, orçamento e garantias."
+      "Os artigos comparam CRM pronto, CRM com IA e sistema sob medida, além de detalhar custos de site e funil de vendas. As comparações priorizam o que a operação consegue manter no dia a dia e mostram onde pedir proposta, orçamento e garantias."
     ],
     "topicos": [
       "Como comparar CRM pronto, CRM com IA e sistema sob medida",
