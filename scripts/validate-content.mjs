@@ -253,6 +253,14 @@ for (const item of byCollection.ofertas) {
       errors.push(`${ctx}: campo "${field}" é obrigatório.`);
     }
   }
+  const totalNotasEditoriais =
+    (Array.isArray(item.data.pontosFortes) ? item.data.pontosFortes.length : 0) +
+    (Array.isArray(item.data.pontosDeAtencao) ? item.data.pontosDeAtencao.length : 0);
+  if (totalNotasEditoriais < 2) {
+    errors.push(
+      `${ctx}: ofertas precisam de pelo menos dois itens somando pontosFortes e pontosDeAtencao para o Review do Product.`
+    );
+  }
   if (!item.data.descricaoSeo) {
     errors.push(`${ctx}: campo "descricaoSeo" é obrigatório.`);
   } else {

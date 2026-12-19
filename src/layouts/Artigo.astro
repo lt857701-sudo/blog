@@ -53,6 +53,7 @@ const jsonLd = [
     dateModified: entry.data.dataAtualizacao,
     authorName: autorNome,
     authorUrl: autorHref,
+    authorType: autor?.data.responsavelEditorial ? 'Organization' : 'Person',
     type: 'BlogPosting',
     section: cat?.nome,
     tags: entry.data.tags,
