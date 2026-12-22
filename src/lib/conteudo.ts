@@ -20,7 +20,10 @@ export async function getPublishedBlog(): Promise<CollectionEntry<'blog'>[]> {
   const entries = await getCollection('blog');
   return entries
     .filter((entry) => isPublished(entry))
-    .sort((a, b) => b.data.dataPublicacao.getTime() - a.data.dataPublicacao.getTime());
+    .sort(
+      (a, b) =>
+        b.data.dataPublicacao.getTime() - a.data.dataPublicacao.getTime() || String(a.id).localeCompare(String(b.id))
+    );
 }
 
 export async function getPublishedAutores(): Promise<CollectionEntry<'autores'>[]> {

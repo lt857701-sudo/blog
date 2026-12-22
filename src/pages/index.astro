@@ -27,15 +27,9 @@ const ofertasHome = ofertas.filter((oferta) => oferta.data.destaque).slice(0, 4)
 
 const autorMap = new Map(autores.map((a) => [a.id, a.data.nome]));
 
-const flagged = articles
-  .filter((a) => a.data.destaque)
-  .sort(
-    (a, b) =>
-      b.data.dataPublicacao.getTime() - a.data.dataPublicacao.getTime() ||
-      (a.data.ordemDestaque ?? 99) - (b.data.ordemDestaque ?? 99)
-  );
-
-const featuredList = flagged.length > 0 ? flagged.slice(0, 4) : articles.slice(0, 4);
+// A home sempre destaca os artigos mais recentes por data de publicação.
+// Assim, publicar um Markdown novo já o coloca no lugar certo, sem flag manual.
+const featuredList = articles.slice(0, 4);
 const mainFeatured = featuredList[0];
 const secondaryFeatured = featuredList.slice(1, 4);
 const recentArticles = articles.slice(0, 6);

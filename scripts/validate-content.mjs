@@ -117,6 +117,20 @@ function assertImageExists(imgPath, contextLabel) {
   }
 }
 
+function assertBlogImageVariants(imgPath, contextLabel) {
+  if (!imgPath || typeof imgPath !== 'string' || !/\.webp$/i.test(imgPath)) return;
+  const base = imgPath.replace(/\.webp$/i, '');
+  for (const suffix of ['-320', '-640', '-960']) {
+    const variant = `${base}${suffix}.webp`;
+    const resolved = path.join(PUBLIC_DIR, variant.replace(/^\//, ''));
+    if (!fs.existsSync(resolved)) {
+      errors.push(
+        `${contextLabel}: variante responsiva ausente "public${variant}". Rode "npm run sync:images" (o prebuild já gera automaticamente).`
+      );
+    }
+  }
+}
+
 const blogCategories = new Set(readJson('categorias-blog.json').map((c) => c.slug));
 const allowedTags = new Set(readJson('tags.json'));
 const redirects = readJson('redirects.json');
@@ -178,6 +192,7 @@ for (const item of byCollection.blog) {
     errors.push(`${ctx}: imagemAlt é obrigatório.`);
   }
   assertImageExists(item.data.imagem, ctx);
+  assertBlogImageVariants(item.data.imagem, ctx);
 }
 
 // 3. Validar autores
