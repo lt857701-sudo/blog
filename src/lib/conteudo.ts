@@ -26,6 +26,11 @@ export async function getPublishedBlog(): Promise<CollectionEntry<'blog'>[]> {
     );
 }
 
+export async function getPublishedAtualizacoes(): Promise<CollectionEntry<'blog'>[]> {
+  const entries = await getPublishedBlog();
+  return entries.filter((entry) => entry.data.editoria === 'atualizacoes');
+}
+
 export async function getPublishedAutores(): Promise<CollectionEntry<'autores'>[]> {
   const entries = await getCollection('autores');
   return entries.filter((entry) => !(isProd && entry.data.rascunho));

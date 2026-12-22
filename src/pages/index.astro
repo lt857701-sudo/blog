@@ -2,11 +2,13 @@
 import Base from '../layouts/Base.astro';
 import CardArtigo from '../components/CardArtigo.astro';
 import CardServico from '../components/CardServico.astro';
+import CardAtualizacoes from '../components/CardAtualizacoes.astro';
 import OfertasSidebar from '../components/OfertasSidebar.astro';
 import SobreTreezyCard from '../components/SobreTreezyCard.astro';
 import categoriasBlog from '../data/categorias-blog.json';
 import site from '../data/site.json';
 import {
+  getPublishedAtualizacoes,
   getPublishedAutores,
   getPublishedBlog,
   getPublishedOfertas,
@@ -15,24 +17,27 @@ import {
 } from '../lib/conteudo';
 import { buildOrganizationJsonLd, buildWebSiteJsonLd } from '../lib/seo';
 
-const [articles, autores, servicos, patrocinadores, ofertas] = await Promise.all([
+const [articles, autores, servicos, patrocinadores, ofertas, atualizacoes] = await Promise.all([
   getPublishedBlog(),
   getPublishedAutores(),
   getPublishedServicos(),
   getPublishedPatrocinadores(),
   getPublishedOfertas(),
+  getPublishedAtualizacoes(),
 ]);
 
 const ofertasHome = ofertas.filter((oferta) => oferta.data.destaque).slice(0, 4);
 
 const autorMap = new Map(autores.map((a) => [a.id, a.data.nome]));
 
-// A home sempre destaca os artigos mais recentes por data de publicação.
-// Assim, publicar um Markdown novo já o coloca no lugar certo, sem flag manual.
-const featuredList = articles.slice(0, 4);
+// A home destaca os guias mais recentes por data; atualizações ficam no card próprio
+// da editoria e seguem aparecendo normalmente em "Últimos artigos" e no blog.
+const featuredPool = articles.filter((a) => a.data.editoria !== 'atualizacoes');
+const featuredList = (featuredPool.length > 0 ? featuredPool : articles).slice(0, 4);
 const mainFeatured = featuredList[0];
 const secondaryFeatured = featuredList.slice(1, 4);
 const recentArticles = articles.slice(0, 6);
+const latestUpdate = atualizacoes[0];
 
 const heroSponsors = patrocinadores.slice(0, 2);
 const whatsappSponsorHref = `https://wa.me/${site.contato.whatsappNumero}?text=${encodeURIComponent(
@@ -186,7 +191,7 @@ const activeCategories = categoriasBlog.filter((cat) => (categoryCounts.get(cat.
                 compact={true}
               />
             ))}
-            <SobreTreezyCard />
+            <CardAtualizacoes latest={latestUpdate} total={atualizacoes.length} />
           </div>
         </div>
       </div>
@@ -228,6 +233,9 @@ const activeCategories = categoriasBlog.filter((cat) => (categoryCounts.get(cat.
               </p>
             </div>
           )}
+          <div style="margin-top: 20px;">
+            <SobreTreezyCard />
+          </div>
         </div>
 
         <aside class="split-aside">

@@ -111,6 +111,7 @@ function buildLastmodMap() {
 
   const blogDir = path.join(root, 'src', 'content', 'blog');
   const blogEntries = [];
+  const updateDates = [];
   const categoryDates = new Map();
   if (fs.existsSync(blogDir)) {
     for (const file of fs.readdirSync(blogDir).filter((name) => name.endsWith('.md')).sort()) {
@@ -123,6 +124,7 @@ function buildLastmodMap() {
       if (last) {
         map.set(`/blog/${slug}/`, last);
         blogEntries.push({ published: published ?? last, last });
+        if (frontmatterValue(frontmatter, 'editoria') === 'atualizacoes') updateDates.push(last);
       }
       const category = frontmatterValue(frontmatter, 'categoria');
       if (category && last) {
@@ -131,6 +133,7 @@ function buildLastmodMap() {
     }
   }
   for (const [category, date] of categoryDates) map.set(`/blog/${category}/`, date);
+  if (updateDates.length > 0) map.set('/atualizacoes/', latestIsoDate(updateDates));
   const orderedBlog = blogEntries.sort((a, b) => new Date(b.published).getTime() - new Date(a.published).getTime());
   map.set('/blog/', latestIsoDate(orderedBlog.map((entry) => entry.last)));
   const blogTotalPages = Math.max(1, Math.ceil(orderedBlog.length / 6));

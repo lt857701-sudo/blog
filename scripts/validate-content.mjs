@@ -185,6 +185,16 @@ for (const item of byCollection.blog) {
   if (item.data.patrocinado === true && !item.data.patrocinador) {
     errors.push(`${ctx}: conteúdo marcado como patrocinado exige o campo "patrocinador".`);
   }
+  if (item.data.editoria === 'atualizacoes') {
+    if (item.data.tipo !== 'atualizacao') {
+      errors.push(`${ctx}: artigos da editoria "atualizacoes" devem usar tipo "atualizacao".`);
+    }
+    if (!Array.isArray(item.data.fontes) || item.data.fontes.length === 0) {
+      errors.push(`${ctx}: atualização da editoria "atualizacoes" exige ao menos uma fonte oficial em "fontes".`);
+    }
+  } else if (item.data.tipo === 'atualizacao') {
+    errors.push(`${ctx}: tipo "atualizacao" exige editoria "atualizacoes".`);
+  }
   if (item.data.servicoRelacionado && !servicoSlugs.has(item.data.servicoRelacionado)) {
     errors.push(`${ctx}: servicoRelacionado "${item.data.servicoRelacionado}" não existe em src/content/servicos/.`);
   }
@@ -348,6 +358,7 @@ for (const cat of readJson('categorias-blog.json')) {
 const knownRoutes = new Set([
   '/',
   '/blog/',
+  '/atualizacoes/',
   '/servicos/',
   '/sobre/',
   '/contato/',

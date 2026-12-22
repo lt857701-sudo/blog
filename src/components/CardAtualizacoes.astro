@@ -1,0 +1,45 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDatePtBr } from '../lib/slugs';
+
+export interface Props {
+  latest?: CollectionEntry<'blog'>;
+  total?: number;
+}
+
+const { latest, total = 0 } = Astro.props;
+---
+
+<div class="card sidebar-about sidebar-about--updates">
+  <div class="update-card__head">
+    <div class="sidebar-about__avatar" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 4.5h11a2 2 0 0 1 2 2V19H7a2 2 0 0 1-2-2V4.5Z" />
+        <path d="M18 9h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2" />
+        <path d="M8.5 8.5h6M8.5 12h4" />
+      </svg>
+    </div>
+    <div>
+      <p class="section-label">Editoria</p>
+      <h3>Atualizações</h3>
+    </div>
+  </div>
+
+  <p class="meta update-card__desc">
+    Mudanças no Google, IA, WhatsApp e ferramentas com fonte oficial e o que fazer.
+  </p>
+
+  {latest ? (
+    <div class="update-card__latest">
+      <p class="h-label">Última atualização</p>
+      <a href={`/blog/${latest.id}/`}>{latest.data.titulo}</a>
+      <p class="meta">{formatDatePtBr(latest.data.dataPublicacao)}</p>
+    </div>
+  ) : (
+    <p class="meta update-card__desc">As primeiras notas editoriais estão em apuração.</p>
+  )}
+
+  <a class="btn btn--sm btn--outline update-card__cta" href="/atualizacoes/">
+    Ver atualizações{total > 0 ? ` (${total})` : ''}
+  </a>
+</div>

@@ -607,6 +607,30 @@ a.card:hover {
 }
 
 /* Rubrica de categoria — texto quieto, sem pílula */
+.update-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.5;
+}
+
+.update-badge--link {
+  text-decoration: none;
+}
+
+.update-badge--link:hover {
+  background: var(--brand);
+  color: var(--brand-contrast);
+}
+
 .cat-tag {
   display: inline-flex;
   align-items: center;
@@ -779,6 +803,83 @@ a.kicker:hover {
 .sidebar-about {
   text-align: center;
   padding: 24px 20px;
+}
+
+.sidebar-about--updates {
+  text-align: left;
+  padding: 16px;
+}
+
+.sidebar-about--updates .sidebar-about__avatar {
+  width: 38px;
+  height: 38px;
+  margin: 0;
+  border-radius: 10px;
+  flex: 0 0 auto;
+}
+
+.update-card__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.update-card__head h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+
+.update-card__head .section-label {
+  margin: 0 0 2px;
+}
+
+.update-card__desc {
+  margin: 0 0 12px;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.update-card__latest {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.update-card__latest .h-label {
+  margin: 0;
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.update-card__latest a {
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.update-card__latest a:hover {
+  color: var(--brand);
+  text-decoration: underline;
+}
+
+.update-card__latest .meta {
+  margin: 0;
+  font-size: 0.75rem;
+}
+
+.update-card__cta {
+  width: 100%;
+  justify-content: center;
 }
 
 .sidebar-about__avatar {

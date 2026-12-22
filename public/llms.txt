@@ -6,6 +6,7 @@
 
 - [Início](https://treezy.com.br/): destaques, últimos artigos, serviços e categorias do blog.
 - [Blog](https://treezy.com.br/blog/): todos os artigos publicados em ordem de publicação.
+- [Atualizações](https://treezy.com.br/atualizacoes/): editoria de mudanças no Google, IA, WhatsApp e ferramentas, com o que mudou, o que fazer e fonte oficial.
 - [Serviços](https://treezy.com.br/servicos/): criação de sites, CRM e sistemas sob medida e automação com IA para empresas.
 - [Patrocinados](https://treezy.com.br/patrocinados/): como funciona o espaço patrocinado identificado do Treezy e patrocinadores ativos.
 - [Ofertas selecionadas](https://treezy.com.br/ofertas/): curadoria de produtos com links de afiliado da Amazon, identificados como publicidade.
@@ -43,6 +44,7 @@
 - [n8n em 2027: o que é, para que serve, é gratuito? Quanto custa e como começar](https://treezy.com.br/blog/n8n-o-que-e-para-que-serve/): o que a ferramenta faz, gatilhos, nós e workflows, preços oficiais do n8n Cloud, limites da licença gratuita e quando vale para pequenas empresas.
 - [Google Meu Negócio em 2027: o que é, é grátis? Como cadastrar e aparecer no Google](https://treezy.com.br/blog/google-meu-negocio-como-cadastrar/): quem pode ter o Perfil da Empresa no Google, como cadastrar e verificar, o que editar e como aparecer no Google Maps.
 - [Link na bio do Instagram em 2027: onde fica, como colocar e quantos links dá para usar](https://treezy.com.br/blog/link-na-bio-instagram/): até cinco links nativos no app, como adicionar, reordenar, definir o principal, usar o Meta One e medir cliques com UTM.
+- [Search Console passa a mostrar cliques e CTR de IA generativa: o que mudou em dezembro de 2026](https://treezy.com.br/blog/search-console-cliques-ctr-ia-generativa/): mudanças do Google em 1º/12/2026 nos relatórios de IA generativa, grupos de consultas, propriedades de plataformas e grupos de propriedades, com o que fazer agora.
 
 ## Privacidade e cookies
 

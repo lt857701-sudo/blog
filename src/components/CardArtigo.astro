@@ -62,6 +62,7 @@ const imagemSizes = compact
 
   <div style={horizontal ? 'flex: 1 1 240px; min-width: 0;' : 'margin-top: 14px;'}>
     <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+      {entry.data.editoria === 'atualizacoes' && <span class="update-badge">Atualização</span>}
       <span class="cat-tag">{cat?.nome ?? entry.data.categoria}</span>
       {entry.data.patrocinado && <span class="badge-sponsored">Patrocinado</span>}
     </div>

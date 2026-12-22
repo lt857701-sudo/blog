@@ -2,6 +2,7 @@
   "principal": [
     { "id": "inicio", "label": "Início", "href": "/" },
     { "id": "blog", "label": "Blog", "href": "/blog/" },
+    { "id": "atualizacoes", "label": "Atualizações", "href": "/atualizacoes/" },
     { "id": "servicos", "label": "Serviços", "href": "/servicos/" },
     { "id": "patrocinados", "label": "Patrocinados", "href": "/patrocinados/" },
     { "id": "ofertas", "label": "Ofertas", "href": "/ofertas/" },
@@ -14,6 +15,7 @@
       { "label": "Ofertas", "href": "/ofertas/" },
       { "label": "Patrocinados", "href": "/patrocinados/" },
       { "label": "Blog", "href": "/blog/" },
+      { "label": "Atualizações", "href": "/atualizacoes/" },
       { "label": "Autores", "href": "/autores/" },
       { "label": "Feed RSS", "href": "/feed/" }
     ],

@@ -51,6 +51,9 @@ const jsonLd = [
         <a class="filter-chip filter-chip--active" href="/blog/" aria-current="page">
           Todos
         </a>
+        <a class="filter-chip" href="/atualizacoes/">
+          Atualizações
+        </a>
         {categoriasBlog.map((cat) => (
           <a class="filter-chip" href={`/blog/${cat.slug}/`}>
             {cat.nome}
