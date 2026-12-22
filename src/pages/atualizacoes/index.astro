@@ -1,0 +1,86 @@
+---
+import Pagina from '../../layouts/Pagina.astro';
+import CardArtigo from '../../components/CardArtigo.astro';
+import { getPublishedAtualizacoes, getPublishedAutores } from '../../lib/conteudo';
+import { buildBreadcrumbJsonLd, buildCollectionPageJsonLd } from '../../lib/seo';
+
+const [updates, autores] = await Promise.all([getPublishedAtualizacoes(), getPublishedAutores()]);
+const autorMap = new Map(autores.map((a) => [a.id, a.data.nome]));
+
+const title = 'Atualizações — Google, IA, WhatsApp e ferramentas | Treezy';
+const description =
+  'Mudanças no Google, IA, WhatsApp e ferramentas explicadas com fonte oficial: o que mudou, quem é afetado e o que fazer agora.';
+const breadcrumbs = [{ label: 'Início', href: '/' }, { label: 'Atualizações' }];
+const jsonLd = [
+  buildBreadcrumbJsonLd(breadcrumbs),
+  buildCollectionPageJsonLd({
+    name: 'Atualizações Treezy',
+    description,
+    url: '/atualizacoes/',
+    items: updates.map((art) => ({
+      name: art.data.titulo,
+      url: `/blog/${art.id}/`,
+    })),
+  }),
+];
+---
+
+<Pagina
+  title={title}
+  description={description}
+  activeNav="atualizacoes"
+  breadcrumbs={breadcrumbs}
+  jsonLd={jsonLd}
+>
+  <section class="s s--hero s--tight">
+    <div class="w">
+      <p class="hero-eyebrow">Editoria de atualizações</p>
+      <h1>Atualizações</h1>
+      <p class="lead" style="margin: 10px 0 20px; max-width: 70ch;">
+        Mudanças de regras, preços e recursos no Google, na IA, no WhatsApp e nas ferramentas que
+        afetam sites e negócios digitais. Cada nota explica o que mudou, quem é afetado, o que
+        fazer agora e traz a fonte oficial.
+      </p>
+      <div class="filter-bar">
+        <a class="filter-chip" href="/blog/">Todos os artigos</a>
+        <a class="filter-chip filter-chip--active" href="/atualizacoes/" aria-current="page">
+          Atualizações
+        </a>
+        <a class="filter-chip" href="/feed/">Assinar feed RSS</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="s s--alt">
+    <div class="w">
+      <div class="section-head section-head--rule">
+        <div>
+          <p class="section-label">Radar editorial</p>
+          <h2 class="section-title">Últimas atualizações</h2>
+        </div>
+        <a class="kicker" href="/feed/">Assinar o feed RSS →</a>
+      </div>
+
+      {updates.length > 0 ? (
+        <div style="display: grid; gap: 20px; max-width: 920px;">
+          {updates.map((art) => (
+            <CardArtigo
+              entry={art}
+              autorNome={autorMap.get(art.data.autor)}
+              horizontal={true}
+            />
+          ))}
+        </div>
+      ) : (
+        <div class="card card--soft card--dashed">
+          <h2 style="font-size: 1.125rem; margin-bottom: 8px;">Primeiras notas em apuração</h2>
+          <p>
+            Estamos conferindo mudanças recentes em fontes oficiais antes de publicar. Acompanhe
+            pelo <a href="/feed/" style="color: var(--brand); text-decoration: underline;">feed RSS</a>
+            ou volte em breve.
+          </p>
+        </div>
+      )}
+    </div>
+  </section>
+</Pagina>

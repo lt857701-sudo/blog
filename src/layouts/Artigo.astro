@@ -83,11 +83,18 @@ const jsonLd = [
   <section class="s">
     <div class="w">
       <article class="article-wrap" style="margin: 0 auto;">
-        {cat && (
-          <a class="cat-tag" href={`/blog/${cat.slug}/`}>
-            {cat.nome}
-          </a>
-        )}
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+          {entry.data.editoria === 'atualizacoes' && (
+            <a class="update-badge update-badge--link" href="/atualizacoes/">
+              Atualização
+            </a>
+          )}
+          {cat && (
+            <a class="cat-tag" href={`/blog/${cat.slug}/`}>
+              {cat.nome}
+            </a>
+          )}
+        </div>
         <h1 style="margin: 8px 0 12px;">{entry.data.titulo}</h1>
         <p class="meta">
           Por{' '}

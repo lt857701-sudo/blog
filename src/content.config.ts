@@ -17,6 +17,7 @@ const blog = defineCollection({
     seoTitle: z.string().min(5).max(70).optional(),
     resumo: z.string().min(20),
     categoria: categoriaBlogEnum,
+    editoria: z.enum(['atualizacoes']).optional(),
     tags: z.array(z.string()).default([]),
     autor: z.string().min(2),
     dataPublicacao: z.coerce.date(),
@@ -26,7 +27,7 @@ const blog = defineCollection({
     destaque: z.boolean().default(false),
     ordemDestaque: z.number().int().positive().optional(),
     rascunho: z.boolean().default(false),
-    tipo: z.enum(['artigo', 'tutorial', 'guia', 'comparativo', 'analise', 'opiniao']).default('artigo'),
+    tipo: z.enum(['artigo', 'tutorial', 'guia', 'comparativo', 'analise', 'opiniao', 'atualizacao']).default('artigo'),
     patrocinado: z.boolean().default(false),
     patrocinador: z.string().optional(),
     patrocinadorLinks: z
