@@ -25,11 +25,11 @@
 ## Categorias
 
 - [SEO e Marketing Digital](https://treezy.com.br/blog/seo-marketing-digital/): SEO técnico, SEO para IA, GEO/AEO, conteúdo, analytics e conversão.
-- [Links e Redes Sociais](https://treezy.com.br/blog/links-redes-sociais/): link do WhatsApp com mensagem, link na bio, parâmetros UTM, QR Code e redes sociais.
+- [Links e Redes Sociais](https://treezy.com.br/blog/links-redes-sociais/): link do WhatsApp com mensagem, link na bio do Instagram, parâmetros UTM, QR Code e redes sociais.
 - [Tecnologia e Desenvolvimento](https://treezy.com.br/blog/tecnologia-desenvolvimento/): web, criação de sites com IA, performance e imagens WebP.
-- [Produtividade Digital](https://treezy.com.br/blog/produtividade-digital/): automação com IA em empresas, processos repetitivos, integrações e produtividade.
+- [Produtividade Digital](https://treezy.com.br/blog/produtividade-digital/): automação com IA em empresas, n8n, processos repetitivos, integrações e produtividade.
 - [Inteligência Artificial](https://treezy.com.br/blog/inteligencia-artificial/): agentes de IA para WhatsApp, custos, automação, supervisão humana e privacidade.
-- [Negócios Digitais](https://treezy.com.br/blog/negocios-digitais/): CRM com IA para pequenas empresas, custos de site, vendas, operação e sistemas.
+- [Negócios Digitais](https://treezy.com.br/blog/negocios-digitais/): CRM com IA para pequenas empresas, Google Meu Negócio, custos de site, vendas, operação e sistemas.
 
 ## Artigos publicados
 
@@ -40,6 +40,9 @@
 - [Quanto custa um site profissional em 2027? Faixas de mercado e custos recorrentes](https://treezy.com.br/blog/quanto-custa-um-site-profissional/): faixas de mercado com fonte, domínio, hospedagem, manutenção, custo total em 24 meses e perguntas para comparar propostas.
 - [Link do WhatsApp com mensagem: como criar, testar e medir cliques em 2027](https://treezy.com.br/blog/link-whatsapp-com-mensagem/): formato wa.me, codificação, erros comuns, onde usar, UTM e GA4 para medir cliques.
 - [Automação com IA para empresas: 7 processos que valem a pena em 2027](https://treezy.com.br/blog/automacao-com-ia-para-empresas/): diferença entre regra, IA e agente, sete processos com retorno, como calcular ROI, LGPD e piloto em 30 dias.
+- [n8n em 2027: o que é, para que serve, é gratuito? Quanto custa e como começar](https://treezy.com.br/blog/n8n-o-que-e-para-que-serve/): o que a ferramenta faz, gatilhos, nós e workflows, preços oficiais do n8n Cloud, limites da licença gratuita e quando vale para pequenas empresas.
+- [Google Meu Negócio em 2027: o que é, é grátis? Como cadastrar e aparecer no Google](https://treezy.com.br/blog/google-meu-negocio-como-cadastrar/): quem pode ter o Perfil da Empresa no Google, como cadastrar e verificar, o que editar e como aparecer no Google Maps.
+- [Link na bio do Instagram em 2027: onde fica, como colocar e quantos links dá para usar](https://treezy.com.br/blog/link-na-bio-instagram/): até cinco links nativos no app, como adicionar, reordenar, definir o principal, usar o Meta One e medir cliques com UTM.
 
 ## Privacidade e cookies
 
