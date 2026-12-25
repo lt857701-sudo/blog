@@ -133,7 +133,7 @@ Não. A mensagem aparece no campo de digitação da conversa, mas a pessoa preci
 
 ### Posso colocar o link do WhatsApp na bio do Instagram?
 
-Pode. O Instagram permite adicionar até cinco links ao perfil, em Editar perfil, segundo a Central de Ajuda. Alguns tipos de conta também podem exibir um botão direto de WhatsApp. Em ambos os casos, use uma mensagem que identifique que o contato veio do Instagram.
+Pode. O Instagram permite [adicionar até cinco links ao perfil](/blog/link-na-bio-instagram/), em Editar perfil, segundo a Central de Ajuda. Alguns tipos de conta também podem exibir um botão direto de WhatsApp. Em ambos os casos, use uma mensagem que identifique que o contato veio do Instagram.
 
 ### Como saber quantas pessoas clicaram no link do WhatsApp?
 

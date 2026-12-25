@@ -125,7 +125,7 @@ O custo soma ferramentas, consumo de IA, horas de implantação e manutenção. 
 
 ### Preciso saber programar para automatizar?
 
-Ferramentas de automação como n8n e Make permitem montar fluxos com blocos e integrações sem escrever código. Ainda assim, é preciso entender o processo, cuidar de permissões, testar exceções e manter o fluxo funcionando. Para integrações críticas ou dados sensíveis, contar com alguém que saiba revisar segurança e tratamento de erros evita um problema maior depois.
+Ferramentas de automação como [n8n](/blog/n8n-o-que-e-para-que-serve/) e Make permitem montar fluxos com blocos e integrações sem escrever código. Ainda assim, é preciso entender o processo, cuidar de permissões, testar exceções e manter o fluxo funcionando. Para integrações críticas ou dados sensíveis, contar com alguém que saiba revisar segurança e tratamento de erros evita um problema maior depois.
 
 ### Como usar IA em automação sem violar a LGPD?
 

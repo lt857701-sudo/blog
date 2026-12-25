@@ -1,6 +1,10 @@
 import site from '../data/site.json';
 
 const logoPath = '/logo-treezy.png';
+const siteOrigin = site.url.replace(/\/+$/, '');
+const organizationId = `${siteOrigin}/#organization`;
+const websiteId = `${siteOrigin}/#website`;
+const blogId = `${siteOrigin}/blog/#blog`;
 
 export function buildCanonicalUrl(pathname: string, siteUrl = site.url): string {
   const base = siteUrl.replace(/\/+$/, '');
@@ -20,6 +24,7 @@ export function buildOrganizationJsonLd(params?: { services?: Array<{ name: stri
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': organizationId,
     name: site.nome,
     url: buildCanonicalUrl('/'),
     logo: {
@@ -62,6 +67,7 @@ export function buildServiceJsonLd(params: {
     url: buildCanonicalUrl(params.url),
     provider: {
       '@type': 'Organization',
+      '@id': organizationId,
       name: site.nome,
       url: buildCanonicalUrl('/'),
       logo: {
@@ -78,11 +84,12 @@ export function buildWebSiteJsonLd() {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
+    '@id': websiteId,
     name: site.nome,
     url: buildCanonicalUrl('/'),
     inLanguage: site.idioma,
     description: site.descricao,
-    publisher: { '@type': 'Organization', name: site.nome, url: buildCanonicalUrl('/') },
+    publisher: { '@id': organizationId },
   };
 }
 
@@ -129,6 +136,7 @@ export function buildArticleJsonLd(params: {
     datePublished: params.datePublished.toISOString(),
     dateModified: (params.dateModified ?? params.datePublished).toISOString(),
     inLanguage: site.idioma,
+    isAccessibleForFree: true,
     ...(params.section ? { articleSection: params.section } : {}),
     ...(params.tags && params.tags.length > 0 ? { keywords: params.tags.join(', ') } : {}),
     ...(params.wordCount ? { wordCount: params.wordCount } : {}),
@@ -139,7 +147,9 @@ export function buildArticleJsonLd(params: {
     },
     publisher: {
       '@type': 'Organization',
+      '@id': organizationId,
       name: site.nome,
+      url: buildCanonicalUrl('/'),
       logo: {
         '@type': 'ImageObject',
         url: absUrl(logoPath),
@@ -149,8 +159,10 @@ export function buildArticleJsonLd(params: {
     },
     isPartOf: {
       '@type': 'Blog',
+      '@id': blogId,
       name: `Blog ${site.nome}`,
       url: buildCanonicalUrl('/blog/'),
+      publisher: { '@id': organizationId },
     },
   };
 }
@@ -164,11 +176,12 @@ export function buildCollectionPageJsonLd(params: {
   return {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
+    '@id': `${buildCanonicalUrl(params.url)}#webpage`,
     name: params.name,
     description: params.description,
     url: buildCanonicalUrl(params.url),
     inLanguage: site.idioma,
-    isPartOf: { '@type': 'WebSite', name: site.nome, url: buildCanonicalUrl('/') },
+    isPartOf: { '@type': 'WebSite', '@id': websiteId, name: site.nome, url: buildCanonicalUrl('/') },
     ...(params.items && params.items.length > 0
       ? {
           mainEntity: {
