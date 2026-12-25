@@ -14,7 +14,6 @@
 - [Sobre](https://treezy.com.br/sobre/): o que é o Treezy, temas cobertos e método de produção.
 - [Política editorial](https://treezy.com.br/politica-editorial/): critérios de apuração, fontes, uso de IA, correções e publicidade.
 - [Contato](https://treezy.com.br/contato/): canais editoriais, comerciais e de privacidade.
-- [Feed RSS (página)](https://treezy.com.br/feed/): como assinar o feed do Treezy.
 - [Feed RSS (XML)](https://treezy.com.br/rss.xml): artigos publicados em XML.
 
 ## Serviços
