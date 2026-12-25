@@ -54,13 +54,22 @@ let autorObj: CollectionEntry<'autores'> | undefined;
 if (props.kind === 'article') {
   articleRendered = await render(props.entry);
   autorObj = autorMap.get(props.entry.data.autor);
-  const mesmaCategoria = allArticles.filter(
-    (a) => a.id !== props.entry.id && a.data.categoria === props.entry.data.categoria
-  );
-  const outras = allArticles.filter(
-    (a) => a.id !== props.entry.id && a.data.categoria !== props.entry.data.categoria
-  );
-  relacionados = [...mesmaCategoria, ...outras].slice(0, 3);
+  const entryAtual = props.entry;
+  const tagsAtuais = new Set(entryAtual.data.tags ?? []);
+  const candidatos = allArticles
+    .filter((a) => a.id !== entryAtual.id)
+    .map((a) => {
+      const tagsEmComum = (a.data.tags ?? []).filter((tag) => tagsAtuais.has(tag)).length;
+      const mesmaCategoria = a.data.categoria === entryAtual.data.categoria ? 2 : 0;
+      return { artigo: a, score: mesmaCategoria + tagsEmComum };
+    })
+    .sort(
+      (a, b) =>
+        b.score - a.score ||
+        new Date(b.artigo.data.dataPublicacao).getTime() -
+          new Date(a.artigo.data.dataPublicacao).getTime()
+    );
+  relacionados = candidatos.slice(0, 3).map((item) => item.artigo);
 }
 
 const adSlot = import.meta.env.PUBLIC_ADSENSE_SLOT_LISTAGEM || '';

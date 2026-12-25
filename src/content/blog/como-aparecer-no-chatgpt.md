@@ -38,7 +38,7 @@ fontes:
 
 **SEO para IA** é o trabalho de fazer seu site e sua marca aparecerem nas respostas de ChatGPT, Gemini, Perplexity, Copilot e dos recursos de IA do Google. Não existe um truque técnico separado para isso. O Google repete que otimizar para a busca com IA generativa é otimizar a experiência de busca, ou seja, continua sendo SEO. A diferença está no que fica mais fácil de citar: respostas claras, dados verificáveis, autoria visível e uma marca que existe fora do próprio site.
 
-Quem ainda trata isso como tema de 2024 perdeu uma parte importante da conversa. Em 1º de dezembro de 2026, o Search Console passou a mostrar cliques e CTR vindos de AI Overviews e do AI Mode. O Google também detalhou o guia de otimização para recursos generativos e colocou as regras de elegibilidade em termos simples: a página precisa estar indexada e apta a aparecer com trecho na Busca. Atendidos esses requisitos, o resultado depende de conteúdo, reputação e medição.
+Quem ainda trata isso como tema de 2024 perdeu uma parte importante da conversa. Em 1º de dezembro de 2026, o [Search Console passou a mostrar cliques e CTR](/blog/search-console-cliques-ctr-ia-generativa/) vindos de AI Overviews e do AI Mode. O Google também detalhou o guia de otimização para recursos generativos e colocou as regras de elegibilidade em termos simples: a página precisa estar indexada e apta a aparecer com trecho na Busca. Atendidos esses requisitos, o resultado depende de conteúdo, reputação e medição.
 
 ## O que mudou no SEO para IA em 2026?
 
@@ -65,7 +65,7 @@ Cada sistema chega às respostas por caminhos diferentes, embora todos dependam 
 | --- | --- | --- |
 | Google AI Overviews e AI Mode | Índice e sistemas de ranking do Google | Página indexada, elegível a trecho, conteúdo útil e controle de inclusão em IA generativa ativo no Search Console |
 | ChatGPT com busca | Busca na web e rastreador OAI-SearchBot | `OAI-SearchBot` liberado no `robots.txt`; GPTBot é o rastreador de treinamento e é uma decisão separada |
-| Gemini | Índice do Google, Perfil da Empresa no Google e peso maior de YouTube em vários contextos | Consistência de marca, dados da empresa, conteúdo em texto e vídeos bem descritos |
+| Gemini | Índice do Google, [Perfil da Empresa no Google](/blog/google-meu-negocio-como-cadastrar/) e peso maior de YouTube em vários contextos | Consistência de marca, dados da empresa, conteúdo em texto e vídeos bem descritos |
 | Perplexity | Rastreamento próprio e busca na web | Páginas acessíveis, respostas objetivas e dados com fonte |
 | Microsoft Copilot | Índice do Bing | Site no Bing Webmaster Tools, sitemap e, quando fizer sentido, IndexNow |
 
