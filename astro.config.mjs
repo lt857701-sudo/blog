@@ -197,7 +197,12 @@ export default defineConfig({
     sitemap({
       filter: (page) => {
         const pathname = new URL(page).pathname;
-        if (pathname === '/busca/' || pathname === '/404/' || pathname === '/404.html') {
+        if (
+          pathname === '/busca/' ||
+          pathname === '/feed/' ||
+          pathname === '/404/' ||
+          pathname === '/404.html'
+        ) {
           return false;
         }
         if (pathname === '/ofertas/' && !hasPublishedOfertas()) {
