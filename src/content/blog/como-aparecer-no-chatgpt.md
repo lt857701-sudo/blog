@@ -2,7 +2,7 @@
 titulo: "SEO para IA: como aparecer no ChatGPT, Gemini e Google AI Mode em 2027"
 seoTitle: "SEO para IA: aparecer no ChatGPT e Google AI Mode — Treezy"
 resumo: "SEO para IA é otimizar site e marca para ser citado no ChatGPT, Gemini e Google AI Mode. Veja o que o Google exige e como medir em 2027."
-categoria: "seo-marketing-digital"
+categoria: "marketing-digital"
 tags: ["seo", "geo", "aeo", "chatgpt", "inteligencia-artificial", "marketing-digital"]
 autor: "redacao-treezy"
 dataPublicacao: 2026-12-15

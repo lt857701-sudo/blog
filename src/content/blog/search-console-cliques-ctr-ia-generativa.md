@@ -2,7 +2,7 @@
 titulo: "Search Console passa a mostrar cliques e CTR de IA generativa: o que mudou em dezembro de 2026"
 seoTitle: "Search Console: cliques e CTR de IA generativa (dez/2026)"
 resumo: "Google adicionou cliques, CTR, grupos de consultas de IA e relatórios para redes sociais no Search Console. Veja o que mudou e o que fazer agora."
-categoria: "seo-marketing-digital"
+categoria: "marketing-digital"
 editoria: "atualizacoes"
 tags: ["seo", "analytics", "geo", "aeo", "marketing-digital", "atualizacoes"]
 autor: "redacao-treezy"
