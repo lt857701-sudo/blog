@@ -32,14 +32,15 @@ const autorMap = new Map(autores.map((a) => [a.id, a.data.nome]));
 
 // A home destaca os 5 guias mais recentes por data; atualizações ficam no card próprio
 // da editoria e seguem aparecendo normalmente em "Todos artigos" e no blog.
-// Quando um artigo novo entra no destaque, o mais antigo do bloco desce para "Todos artigos",
-// sem repetir o mesmo artigo nas duas seções.
+// "Todos artigos" mantém o tamanho original da seção (6 cards) e mostra os próximos
+// artigos mais recentes fora do destaque, sem repetir o mesmo artigo nas duas seções.
 const featuredPool = articles.filter((a) => a.data.editoria !== 'atualizacoes');
 const featuredList = (featuredPool.length > 0 ? featuredPool : articles).slice(0, 5);
 const featuredIds = new Set(featuredList.map((a) => a.id));
 const olderArticles = articles.filter((a) => !featuredIds.has(a.id));
+const recentArticles = olderArticles.slice(0, 6);
 const mainFeatured = featuredList[0];
-const secondaryFeatured = featuredList.slice(1);
+const secondaryFeatured = featuredList.slice(1, 5);
 const latestUpdate = atualizacoes[0];
 
 const heroSponsors = patrocinadores.slice(0, 2);
@@ -213,9 +214,9 @@ const activeCategories = categoriasBlog.filter((cat) => (categoryCounts.get(cat.
 
       <div class="split-layout split-layout--ofertas">
         <div class="split-main">
-          {olderArticles.length > 0 ? (
+          {recentArticles.length > 0 ? (
             <div style="display: grid; gap: 16px;">
-              {olderArticles.map((art) => (
+              {recentArticles.map((art) => (
                 <CardArtigo
                   entry={art}
                   autorNome={autorMap.get(art.data.autor)}
@@ -228,9 +229,9 @@ const activeCategories = categoriasBlog.filter((cat) => (categoryCounts.get(cat.
             </div>
           ) : (
             <div class="card card--soft card--dashed">
-              <h2 style="font-size: 1.125rem; margin-bottom: 8px;">Mais artigos em breve</h2>
+              <h2 style="font-size: 1.125rem; margin-bottom: 8px;">Novos guias em produção</h2>
               <p>
-                Quando novos guias forem publicados, os artigos mais antigos passam a aparecer aqui.
+                Os guias e análises do Treezy estão sendo apurados e revisados antes da publicação.
                 Enquanto isso, conheça os temas ao lado ou leia a nossa
                 <a href="/politica-editorial/" style="color: var(--brand); text-decoration: underline;">política editorial</a>.
               </p>
