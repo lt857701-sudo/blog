@@ -4,6 +4,8 @@ import Pagina from '../../layouts/Pagina.astro';
 import Artigo from '../../layouts/Artigo.astro';
 import CardArtigo from '../../components/CardArtigo.astro';
 import AdSlot from '../../components/AdSlot.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Sumario, { type HeadingItem } from '../../components/Sumario.astro';
 import categoriasBlog from '../../data/categorias-blog.json';
 import { getPublishedAutores, getPublishedBlog } from '../../lib/conteudo';
 import { buildBreadcrumbJsonLd, buildCollectionPageJsonLd } from '../../lib/seo';
@@ -75,6 +77,27 @@ if (props.kind === 'article') {
 const adSlot = import.meta.env.PUBLIC_ADSENSE_SLOT_LISTAGEM || '';
 
 const category = props.kind === 'category' ? props.category : null;
+type GuideSection = {
+  titulo: string;
+  paragrafos?: string[];
+  itens?: string[];
+  tabela?: { cabecalho: string[]; linhas: string[][] };
+};
+const categoryImagem = category
+  ? (category as { imagem?: string; imagemAlt?: string })
+  : undefined;
+const categoryResumo = category
+  ? (category as { resumoItens?: string[] }).resumoItens
+  : undefined;
+const categorySecoes = category
+  ? (category as { secoes?: GuideSection[] }).secoes
+  : undefined;
+const categoryFaq = category
+  ? (category as { faq?: Array<{ pergunta: string; resposta: string }> }).faq
+  : undefined;
+const categoryLinks = category
+  ? (category as { links?: Array<{ label: string; href: string }> }).links
+  : undefined;
 const categoryArticles = props.kind === 'category' ? props.categoryArticles : [];
 const categoryTitle = category ? category.seoTitle ?? `${category.nome} — Blog Treezy` : '';
 const categoryCrumbs = category
@@ -84,6 +107,44 @@ const categoryCrumbs = category
       { label: category.nome },
     ]
   : [];
+const guideSlug = (text: string) =>
+  text
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+const guideHeadings: HeadingItem[] = [];
+if (categorySecoes) {
+  for (const secao of categorySecoes) {
+    guideHeadings.push({ depth: 2, slug: guideSlug(secao.titulo), text: secao.titulo });
+  }
+}
+if (categoryFaq && categoryFaq.length > 0) {
+  guideHeadings.push({ depth: 2, slug: 'perguntas-frequentes', text: 'Perguntas frequentes' });
+  for (const item of categoryFaq) {
+    guideHeadings.push({ depth: 3, slug: guideSlug(item.pergunta), text: item.pergunta });
+  }
+}
+if (categoryLinks && categoryLinks.length > 0) {
+  guideHeadings.push({ depth: 2, slug: 'leia-tambem', text: 'Leia também' });
+}
+const guideText = [
+  ...(categoryResumo ?? []),
+  ...(categorySecoes ?? []).flatMap((secao) => {
+    const tableRows = secao.tabela
+      ? [secao.tabela.cabecalho.join(' '), ...secao.tabela.linhas.map((linha) => linha.join(' '))]
+      : [];
+    return [
+      secao.titulo,
+      ...(secao.paragrafos ?? []),
+      ...(secao.itens ?? []),
+      ...tableRows,
+    ];
+  }),
+  ...(categoryFaq ?? []).flatMap((item) => [item.pergunta, item.resposta]),
+].join(' ');
+const guideReadingMin = Math.max(1, Math.ceil(guideText.split(/\s+/).filter(Boolean).length / 200));
 ---
 
 {category ? (
@@ -106,94 +167,217 @@ const categoryCrumbs = category
       }),
     ]}
   >
-    <section class="s s--hero s--tight">
-      <div class="w">
-        <p class="hero-eyebrow">Categoria do blog</p>
-        <h1>{category.nome}</h1>
-        <p class="lead" style="margin: 10px 0 18px; max-width: 66ch;">
-          {category.intro ?? category.descricao}
-        </p>
-        <div class="filter-bar">
-          <a class="filter-chip" href="/blog/">Todos</a>
-          {categoriasBlog.map((item) => (
-            <a
-              class="filter-chip"
-              class:list={[{ 'filter-chip--active': item.slug === category.slug }]}
-              href={`/blog/${item.slug}/`}
-              aria-current={item.slug === category.slug ? 'page' : undefined}
-            >
-              {item.nome}
-            </a>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section class="s s--alt">
-      <div class="w">
-        {categoryArticles.length > 0 && (
-          <h2 class="sr-only">Artigos da categoria {category.nome}</h2>
-        )}
-        <div style="display: grid; gap: 20px; max-width: 900px;">
-          {categoryArticles.length > 0 ? (
-            categoryArticles.map((art) => (
-              <CardArtigo
-                entry={art}
-                autorNome={autorMap.get(art.data.autor)?.data.nome}
-                horizontal={true}
-              />
-            ))
-          ) : (
-            <div class="card card--soft card--dashed">
-              <h2 style="font-size: 1.125rem; margin-bottom: 8px;">
-                Nenhum artigo publicado nesta categoria ainda
-              </h2>
-              <p>
-                Esta página permanece fora do índice do Google enquanto não houver conteúdo
-                editorial publicado para esta categoria.
+    {categorySecoes && categorySecoes.length > 0 ? (
+      <>
+        <Breadcrumbs items={categoryCrumbs} />
+        <section class="s">
+          <div class="w">
+            <article class="article-wrap" style="margin: 0 auto;">
+              <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+                <a class="cat-tag" href="/blog/">Blog</a>
+              </div>
+              <h1 style="margin: 8px 0 12px;">{category.nome}</h1>
+              <p class="meta">
+                Por <strong>Redação Treezy</strong> · Guia da categoria · Leitura: {guideReadingMin} min
               </p>
-            </div>
-          )}
-
-          <AdSlot slot={adSlot} label="Publicidade" />
-
-          {category.sobre && category.sobre.length > 0 && (
-            <div class="card card--soft" style="max-width: 900px; padding: 24px;">
-              <p class="section-label">Sobre a categoria</p>
-              <h2 style="font-size: 1.35rem; margin: 4px 0 10px;">{category.nome}</h2>
-              {category.sobre.map((paragraph) => (
-                <p style="margin-bottom: 10px;">{paragraph}</p>
-              ))}
-              {category.topicos && category.topicos.length > 0 && (
-                <>
-                  <p class="h-label" style="margin: 16px 0 8px;">
-                    Temas que você encontra aqui
-                  </p>
-                  <ul style="padding-left: 20px; display: grid; gap: 6px; margin: 0 0 14px;">
-                    {category.topicos.map((item) => (
-                      <li>{item}</li>
+              {categoryImagem?.imagem && (
+                <div class="card-media" style="margin: 20px 0;">
+                  <img
+                    src={categoryImagem.imagem}
+                    srcset={`${categoryImagem.imagem.replace(/\.webp$/i, '')}-320.webp 320w, ${categoryImagem.imagem.replace(/\.webp$/i, '')}-640.webp 640w, ${categoryImagem.imagem.replace(/\.webp$/i, '')}-960.webp 960w, ${categoryImagem.imagem} 1200w`}
+                    sizes="(max-width: 720px) calc(100vw - 40px), 720px"
+                    alt={categoryImagem.imagemAlt ?? category.nome}
+                    width="1200"
+                    height="670"
+                    loading="eager"
+                    fetchpriority="high"
+                    decoding="async"
+                  />
+                </div>
+              )}
+              <p class="lead" style="margin-bottom: 16px;">
+                {category.intro ?? category.descricao}
+              </p>
+              <Sumario headings={guideHeadings} />
+              <div class="prose">
+                {categoryResumo && categoryResumo.length > 0 && (
+                  <blockquote>
+                    <p><strong>Em resumo</strong></p>
+                    <ul>
+                      {categoryResumo.map((item) => (
+                        <li>{item}</li>
+                      ))}
+                    </ul>
+                  </blockquote>
+                )}
+                {categorySecoes.map((secao) => (
+                  <section>
+                    <h2 id={guideSlug(secao.titulo)}>{secao.titulo}</h2>
+                    {secao.paragrafos?.map((paragraph) => (
+                      <p>{paragraph}</p>
                     ))}
-                  </ul>
-                </>
+                    {secao.tabela && (
+                      <table>
+                        <thead>
+                          <tr>
+                            {secao.tabela.cabecalho.map((coluna) => (
+                              <th>{coluna}</th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {secao.tabela.linhas.map((linha) => (
+                            <tr>
+                              {linha.map((celula) => (
+                                <td>{celula}</td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    )}
+                    {secao.itens && secao.itens.length > 0 && (
+                      <ul>
+                        {secao.itens.map((item) => (
+                          <li>{item}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </section>
+                ))}
+                {categoryFaq && categoryFaq.length > 0 && (
+                  <section>
+                    <h2 id="perguntas-frequentes">Perguntas frequentes</h2>
+                    {categoryFaq.map((item) => (
+                      <section>
+                        <h3 id={guideSlug(item.pergunta)}>{item.pergunta}</h3>
+                        <p>{item.resposta}</p>
+                      </section>
+                    ))}
+                  </section>
+                )}
+                {categoryLinks && categoryLinks.length > 0 && (
+                  <section>
+                    <h2 id="leia-tambem">Leia também</h2>
+                    <ul>
+                      {categoryLinks.map((link) => (
+                        <li>
+                          <a href={link.href}>{link.label}</a>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
+              </div>
+            </article>
+          </div>
+        </section>
+      </>
+    ) : (
+      <>
+        <section class="s s--hero s--tight">
+          <div class="w">
+            <p class="hero-eyebrow">Categoria do blog</p>
+            <h1>{category.nome}</h1>
+            <p class="lead" style="margin: 10px 0 18px; max-width: 66ch;">
+              {category.intro ?? category.descricao}
+            </p>
+            <div class="filter-bar">
+              <a class="filter-chip" href="/blog/">Todos</a>
+              {categoriasBlog.map((item) => (
+                <a
+                  class="filter-chip"
+                  class:list={[{ 'filter-chip--active': item.slug === category.slug }]}
+                  href={`/blog/${item.slug}/`}
+                  aria-current={item.slug === category.slug ? 'page' : undefined}
+                >
+                  {item.nome}
+                </a>
+              ))}
+            </div>
+            {categoryImagem?.imagem && (
+              <figure style="margin: 20px 0 0; max-width: 920px;">
+                <img
+                  src={categoryImagem.imagem}
+                  alt={categoryImagem.imagemAlt ?? category.nome}
+                  width="1200"
+                  height="670"
+                  loading="eager"
+                  decoding="async"
+                  style="width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 18px; display: block;"
+                />
+              </figure>
+            )}
+          </div>
+        </section>
+
+        <section class="s s--alt">
+          <div class="w">
+            {categoryArticles.length > 0 && (
+              <h2 class="sr-only">Artigos da categoria {category.nome}</h2>
+            )}
+            <div style="display: grid; gap: 20px; max-width: 900px;">
+              {categoryArticles.length > 0 ? (
+                categoryArticles.map((art) => (
+                  <CardArtigo
+                    entry={art}
+                    autorNome={autorMap.get(art.data.autor)?.data.nome}
+                    horizontal={true}
+                  />
+                ))
+              ) : (
+                <div class="card card--soft card--dashed">
+                  <h2 style="font-size: 1.125rem; margin-bottom: 8px;">
+                    Nenhum artigo publicado nesta categoria ainda
+                  </h2>
+                  <p>
+                    Esta página permanece fora do índice do Google enquanto não houver conteúdo
+                    editorial publicado para esta categoria.
+                  </p>
+                </div>
               )}
-              {category.links && category.links.length > 0 && (
-                <p class="meta" style="margin: 0;">
-                  Leia também:{' '}
-                  {category.links.map((link, index) => (
-                    <span>
-                      {index > 0 ? ' · ' : ''}
-                      <a href={link.href} style="color: var(--brand); text-decoration: underline;">
-                        {link.label}
-                      </a>
-                    </span>
+
+              <AdSlot slot={adSlot} label="Publicidade" />
+
+              {category.sobre && category.sobre.length > 0 && (
+                <div class="card card--soft" style="max-width: 900px; padding: 24px;">
+                  <p class="section-label">Sobre a categoria</p>
+                  <h2 style="font-size: 1.35rem; margin: 4px 0 10px;">{category.nome}</h2>
+                  {category.sobre.map((paragraph) => (
+                    <p style="margin-bottom: 10px;">{paragraph}</p>
                   ))}
-                </p>
+                  {category.topicos && category.topicos.length > 0 && (
+                    <>
+                      <p class="h-label" style="margin: 16px 0 8px;">
+                        Temas que você encontra aqui
+                      </p>
+                      <ul style="padding-left: 20px; display: grid; gap: 6px; margin: 0 0 14px;">
+                        {category.topicos.map((item) => (
+                          <li>{item}</li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
+                  {category.links && category.links.length > 0 && (
+                    <p class="meta" style="margin: 0;">
+                      Leia também:{' '}
+                      {category.links.map((link, index) => (
+                        <span>
+                          {index > 0 ? ' · ' : ''}
+                          <a href={link.href} style="color: var(--brand); text-decoration: underline;">
+                            {link.label}
+                          </a>
+                        </span>
+                      ))}
+                    </p>
+                  )}
+                </div>
               )}
             </div>
-          )}
-        </div>
-      </div>
-    </section>
+          </div>
+        </section>
+      </>
+    )}
   </Pagina>
 ) : (
   articleRendered && (
