@@ -1777,6 +1777,26 @@ textarea {
   .featured-grid {
     grid-template-columns: 1fr;
   }
+
+  /* No celular/tablet o card de Atualizações é o último da seção:
+     artigo principal → 4 secundários → Atualizações. */
+  .featured-main {
+    display: contents;
+  }
+
+  .featured-grid > .featured-main > a.card {
+    order: 1;
+  }
+
+  .featured-grid > .featured-secondary {
+    order: 2;
+    height: auto;
+    grid-auto-rows: auto;
+  }
+
+  .featured-grid > .featured-main > .sidebar-about--updates {
+    order: 3;
+  }
 }
 
 /* Artigo / Conteudo Markdown */
