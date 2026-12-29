@@ -9,7 +9,6 @@ coverage/
 .DS_Store
 *.log
 .env*
-!.env.example
 # Variantes responsivas das capas do blog: geradas automaticamente por scripts/sync-blog-images.mjs
 public/img/blog/*/capa-320.webp
 public/img/blog/*/capa-640.webp
