@@ -1834,7 +1834,11 @@ textarea {
 }
 
 .prose table {
+  display: block;
   width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   border-collapse: collapse;
   margin: 20px 0;
   font-size: 0.875rem;
