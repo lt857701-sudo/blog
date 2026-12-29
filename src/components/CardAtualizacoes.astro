@@ -1,13 +1,14 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { formatDatePtBr } from '../lib/slugs';
+import CardArtigo from './CardArtigo.astro';
 
 export interface Props {
   latest?: CollectionEntry<'blog'>;
   total?: number;
+  autorNome?: string;
 }
 
-const { latest, total = 0 } = Astro.props;
+const { latest, total = 0, autorNome } = Astro.props;
 ---
 
 <div class="card sidebar-about sidebar-about--updates">
@@ -30,10 +31,9 @@ const { latest, total = 0 } = Astro.props;
   </p>
 
   {latest ? (
-    <div class="update-card__latest">
+    <div class="update-card__latest update-card__latest--article">
       <p class="h-label">Última atualização</p>
-      <a href={`/blog/${latest.id}/`}>{latest.data.titulo}</a>
-      <p class="meta">{formatDatePtBr(latest.data.dataPublicacao)}</p>
+      <CardArtigo entry={latest} autorNome={autorNome} horizontal={true} />
     </div>
   ) : (
     <p class="meta update-card__desc">As primeiras notas editoriais estão em apuração.</p>
