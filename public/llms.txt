@@ -25,6 +25,7 @@
 ## Categorias
 
 - [SEO e Marketing Digital](https://treezy.com.br/blog/seo-marketing-digital/): SEO técnico, SEO para IA, GEO/AEO, conteúdo, analytics e conversão.
+- [Marketing Digital e Mídia Paga](https://treezy.com.br/blog/marketing-digital/): guias para empresas sobre Google Ads, Meta Ads, tráfego pago, orçamento, criativos, mensuração e conversão de leads.
 - [Links e Redes Sociais](https://treezy.com.br/blog/links-redes-sociais/): link do WhatsApp com mensagem, link na bio do Instagram, parâmetros UTM, QR Code e redes sociais.
 - [Tecnologia e Desenvolvimento](https://treezy.com.br/blog/tecnologia-desenvolvimento/): web, criação de sites com IA, performance e imagens WebP.
 - [Produtividade Digital](https://treezy.com.br/blog/produtividade-digital/): automação com IA em empresas, n8n, processos repetitivos, integrações e produtividade.
@@ -44,6 +45,7 @@
 - [Google Meu Negócio em 2027: o que é, é grátis? Como cadastrar e aparecer no Google](https://treezy.com.br/blog/google-meu-negocio-como-cadastrar/): quem pode ter o Perfil da Empresa no Google, como cadastrar e verificar, o que editar e como aparecer no Google Maps.
 - [Link na bio do Instagram em 2027: onde fica, como colocar e quantos links dá para usar](https://treezy.com.br/blog/link-na-bio-instagram/): até cinco links nativos no app, como adicionar, reordenar, definir o principal, usar o Meta One e medir cliques com UTM.
 - [Search Console passa a mostrar cliques e CTR de IA generativa: o que mudou em dezembro de 2026](https://treezy.com.br/blog/search-console-cliques-ctr-ia-generativa/): mudanças do Google em 1º/12/2026 nos relatórios de IA generativa, grupos de consultas, propriedades de plataformas e grupos de propriedades, com o que fazer agora.
+- [Google Ads para empresas: como funciona, quanto custa e quando vale a pena](https://treezy.com.br/blog/google-ads-para-empresas/): leilão, orçamento diário e mensal, palavras-chave negativas, acompanhamento de conversões e critérios para decidir se vale a pena anunciar.
 
 ## Privacidade e cookies
 

@@ -33,9 +33,9 @@ const autorMap = new Map(autores.map((a) => [a.id, a.data.nome]));
 // A home destaca os guias mais recentes por data; atualizações ficam no card próprio
 // da editoria e seguem aparecendo normalmente em "Últimos artigos" e no blog.
 const featuredPool = articles.filter((a) => a.data.editoria !== 'atualizacoes');
-const featuredList = (featuredPool.length > 0 ? featuredPool : articles).slice(0, 4);
+const featuredList = (featuredPool.length > 0 ? featuredPool : articles).slice(0, 5);
 const mainFeatured = featuredList[0];
-const secondaryFeatured = featuredList.slice(1, 4);
+const secondaryFeatured = featuredList.slice(1, 5);
 const recentArticles = articles.slice(0, 6);
 const latestUpdate = atualizacoes[0];
 
@@ -170,7 +170,7 @@ const activeCategories = categoriasBlog.filter((cat) => (categoryCounts.get(cat.
           </div>
           <nav class="inline-tabs" aria-label="Atalhos por categoria do blog">
             <a class="is-active" href="/blog/">Todos</a>
-            {activeCategories.slice(0, 4).map((cat) => (
+            {activeCategories.map((cat) => (
               <a href={`/blog/${cat.slug}/`}>{cat.nome}</a>
             ))}
           </nav>

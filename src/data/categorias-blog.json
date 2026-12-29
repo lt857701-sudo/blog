@@ -21,10 +21,6 @@
         "href": "/blog/como-aparecer-no-chatgpt/"
       },
       {
-        "label": "Quanto custa um site profissional",
-        "href": "/blog/quanto-custa-um-site-profissional/"
-      },
-      {
         "label": "Search Console: cliques e CTR de IA generativa",
         "href": "/blog/search-console-cliques-ctr-ia-generativa/"
       }
@@ -50,10 +46,6 @@
       {
         "label": "Link do WhatsApp com mensagem",
         "href": "/blog/link-whatsapp-com-mensagem/"
-      },
-      {
-        "label": "Criar site com IA",
-        "href": "/blog/criar-site-com-ia/"
       },
       {
         "label": "Link na bio do Instagram",
@@ -174,6 +166,136 @@
       {
         "label": "Google Meu Negócio: como cadastrar",
         "href": "/blog/google-meu-negocio-como-cadastrar/"
+      }
+    ]
+  },
+  {
+    "slug": "marketing-digital",
+    "nome": "Marketing Digital e Mídia Paga",
+    "seoTitle": "Marketing Digital e Mídia Paga: guias para empresas — Treezy",
+    "imagem": "/img/blog/marketing-digital/capa.webp",
+    "imagemAlt": "Equipe de marketing de uma pequena empresa reunida ao redor de uma mesa enquanto uma gestora apresenta gráficos abstratos de campanhas em uma tela grande, em um escritório iluminado por luz natural",
+    "descricao": "Guias de marketing digital e mídia paga para empresas: Google Ads, Meta Ads, tráfego pago, orçamento, criativos, mensuração e conversão de leads.",
+    "intro": "Marketing digital e mídia paga reúnem as estratégias para gerar demanda, atrair clientes e vender mais com anúncios no Google, Instagram e Facebook. Aqui você encontra guias práticos para planejar o investimento, evitar desperdício de verba e medir o retorno.",
+    "sobre": [
+      "Anunciar sem uma página preparada, sem atendimento rápido e sem medição costuma transformar verba em cliques que não viram clientes. Os conteúdos desta categoria explicam o que cada plataforma faz, quais regras definem o custo e como conectar anúncio, site, CRM e atendimento.",
+      "Os guias partem de documentação oficial do Google e da Meta, com exemplos matemáticos claros e limites explícitos. Não prometemos resultado: mostramos como decidir, o que medir e quando faz sentido testar, pausar ou redirecionar o investimento."
+    ],
+    "topicos": [
+      "Google Ads para empresas: leilão, orçamento, palavras-chave e conversões",
+      "Meta Ads: como funcionam os anúncios no Instagram e Facebook e o que define o custo",
+      "Como calcular verba, evitar cliques desperdiçados e comparar canais",
+      "O papel da página de destino, do atendimento e do CRM para transformar cliques em vendas"
+    ],
+    "resumoItens": [
+      "Marketing digital combina presença orgânica (site, SEO e conteúdo) com mídia paga (Google Ads e Meta Ads) para atrair e converter clientes.",
+      "Google Ads captura quem já está pesquisando; Meta Ads desperta interesse no Instagram e no Facebook. Os dois funcionam por leilão.",
+      "O orçamento depende do leilão, da oferta e da página. Planeje o caixa pelo limite que a empresa consegue sustentar.",
+      "Sem página preparada, atendimento rápido e medição, o investimento em anúncios vira custo sem retorno claro."
+    ],
+    "secoes": [
+      {
+        "titulo": "O que é marketing digital para empresas",
+        "paragrafos": [
+          "Marketing digital reúne as ações que uma empresa usa nos canais digitais para ser encontrada, construir confiança e conquistar clientes. Isso inclui site, conteúdo, SEO, redes sociais, e-mail e mídia paga. Para uma empresa que precisa vender, o ponto de partida é entender como o cliente procura, compara e decide antes de comprar.",
+          "Existem duas lógicas que se complementam. Uma captura a demanda que já existe, quando alguém pesquisa no Google ou pergunta a uma inteligência artificial. A outra cria demanda, quando um anúncio ou conteúdo desperta o interesse de quem ainda não estava procurando. Site, SEO e conteúdo sustentam a confiança; os anúncios aceleram a chegada de oportunidades."
+        ]
+      },
+      {
+        "titulo": "Google Ads, Meta Ads e outras frentes: qual escolher?",
+        "paragrafos": [
+          "Google Ads aparece para quem já pesquisa por uma solução, com foco em intenção de busca. Meta Ads aparece no Instagram e no Facebook para interromper a navegação e despertar interesse. Os dois funcionam por leilão: não basta pagar mais, é preciso ter anúncio relevante e uma página que corresponda à promessa."
+        ],
+        "tabela": {
+          "cabecalho": ["Canal", "Melhor para", "Como funciona", "O que medir"],
+          "linhas": [
+            ["Google Ads", "Capturar demanda de quem já pesquisa", "Anúncio no leilão por palavras-chave", "Custo por lead e por cliente"],
+            ["Meta Ads", "Criar demanda no Instagram e no Facebook", "Anúncio no leilão por público e criativo", "Custo por conversa, lead e venda"],
+            ["SEO e conteúdo", "Construir autoridade e presença ao longo do tempo", "Conteúdo e página otimizados para busca e IA", "Impressões, tráfego orgânico e citações"]
+          ]
+        },
+        "itens": [
+          "Google Ads: captura procura existente, usa palavras-chave e dá controle detalhado do orçamento. Costuma ser um bom primeiro teste quando já existe demanda de busca pelo serviço.",
+          "Meta Ads: cria demanda e alcança públicos por interesse e comportamento. Funciona melhor com oferta visual, criativos claros e acompanhamento dos contatos.",
+          "SEO e conteúdo: constroem presença orgânica, autoridade e espaço em respostas de IA. Levam mais tempo e ajudam a reduzir a dependência de anúncios.",
+          "Site e landing page: são a base de todos os canais. Sem uma página clara, rápida e voltada ao contato, o clique não vira oportunidade."
+        ]
+      },
+      {
+        "titulo": "Quanto investir em anúncios?",
+        "paragrafos": [
+          "Não existe um valor único de investimento. O custo depende do leilão, da concorrência, da oferta, do público e da qualidade da página. O erro é escolher o orçamento com base em promessa de resultado garantido ou em médias de mercado sem fonte. O caminho mais seguro é definir quanto a empresa pode pagar por cliente e tratar o primeiro período como um teste com hipóteses claras.",
+          "No Google Ads, o orçamento diário médio pode chegar ao dobro em um dia, mas a cobrança mensal fica limitada a 30,4 vezes o valor diário na maioria das campanhas. Na Meta, o orçamento diário funciona como uma média ao longo da semana, com limites publicados na Central de Ajuda. Planeje o caixa pelo limite que a empresa consegue sustentar, não pelo melhor cenário."
+        ],
+        "itens": [
+          "Verba de mídia para o período de teste.",
+          "Produção de criativos, página de destino e eventuais ferramentas.",
+          "Folga para aprender com os dados antes de aumentar o investimento.",
+          "Tempo da equipe para responder os contatos e registrar o que aconteceu."
+        ]
+      },
+      {
+        "titulo": "O que precisa estar pronto antes de anunciar",
+        "paragrafos": [
+          "Anúncios amplificam o que já existe. Se a página é confusa ou o atendimento demora, o problema também é amplificado. Antes de ligar uma campanha, vale conferir se a base está no lugar."
+        ],
+        "itens": [
+          "Oferta e público definidos, com uma promessa que a empresa consegue cumprir.",
+          "Página de destino específica, rápida no celular e com um caminho claro para pedir orçamento ou conversar no WhatsApp.",
+          "Acompanhamento de conversões configurado para saber o que é um contato valioso.",
+          "Atendimento e CRM organizados para responder rápido e acompanhar cada oportunidade.",
+          "Cuidados com privacidade e LGPD: coletar só os dados necessários, informar a finalidade e respeitar o consentimento."
+        ]
+      },
+      {
+        "titulo": "Como medir se o marketing digital está funcionando",
+        "paragrafos": [
+          "Impressões e cliques mostram interesse. Clientes mostram se o investimento faz sentido. Acompanhe custo por lead, taxa de qualificação, custo por cliente, tempo de resposta, motivos de perda e retorno por canal.",
+          "Compare períodos e canais, não apenas o total. Sem dados organizados fica difícil saber se o gargalo está no anúncio, na página, na oferta, no atendimento ou no preço. Uma planilha simples já ajuda a começar; um CRM deixa a leitura mais confiável quando o volume cresce."
+        ]
+      },
+      {
+        "titulo": "Roteiro para começar sem desperdiçar verba",
+        "itens": [
+          "Escolha uma oferta específica e um público com dor ou desejo claro.",
+          "Defina quanto a empresa pode pagar por cliente antes de decidir o orçamento diário.",
+          "Prepare a página de destino, o acompanhamento de conversões e o roteiro de atendimento.",
+          "Comece por um canal principal e um teste com orçamento que consiga sustentar.",
+          "Revise os termos de pesquisa, os criativos e os contatos gerados toda semana.",
+          "Aumente o investimento apenas nos anúncios e públicos que apresentarem custo por cliente compatível com a margem."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "pergunta": "Marketing digital funciona para pequenas empresas?",
+        "resposta": "Pode funcionar quando existe uma oferta clara, demanda ou público alcançável, verba para testar e alguém para atender os contatos. Não há garantia de resultado: o acompanhamento de custo por lead e por cliente mostra se o canal faz sentido para o negócio."
+      },
+      {
+        "pergunta": "Preciso contratar uma agência para anunciar?",
+        "resposta": "A empresa pode operar os anúncios internamente ou contar com apoio especializado. Em qualquer cenário, vale ter acesso aos dados das campanhas, entender o que está sendo feito e manter claras as responsabilidades sobre página, criativos, atendimento e orçamento."
+      },
+      {
+        "pergunta": "Qual a diferença entre marketing digital e mídia paga?",
+        "resposta": "Marketing digital é o conjunto de ações digitais: site, conteúdo, SEO, redes sociais, e-mail e anúncios. Mídia paga é a parte de anúncios patrocinados, como Google Ads e Meta Ads. Ela pode acelerar resultados, mas funciona melhor ao lado de uma boa página e de um processo comercial organizado."
+      },
+      {
+        "pergunta": "Quanto tempo leva para ver resultados com anúncios?",
+        "resposta": "Depende do canal, da concorrência, da oferta, da página e do tempo necessário para reunir dados. Desconfie de prazos garantidos. Acompanhe custo por lead, custo por cliente e taxa de fechamento para decidir quando ajustar, pausar ou ampliar uma campanha."
+      }
+    ],
+    "links": [
+      {
+        "label": "Google Ads para empresas: como funciona e quanto custa",
+        "href": "/blog/google-ads-para-empresas/"
+      },
+      {
+        "label": "Criação de sites",
+        "href": "/servicos/criacao-de-sites/"
+      },
+      {
+        "label": "CRM e sistemas",
+        "href": "/servicos/crm-e-sistemas/"
       }
     ]
   }

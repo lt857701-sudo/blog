@@ -8,6 +8,7 @@ const categoriaBlogEnum = z.enum([
   'produtividade-digital',
   'inteligencia-artificial',
   'negocios-digitais',
+  'marketing-digital',
 ]);
 
 const blog = defineCollection({
