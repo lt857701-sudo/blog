@@ -1,32 +1,5 @@
 [
   {
-    "slug": "seo-marketing-digital",
-    "nome": "SEO e Marketing Digital",
-    "seoTitle": "SEO e Marketing Digital: guias práticos — Treezy",
-    "descricao": "Guias de SEO técnico, SEO para IA, conteúdo, tráfego orgânico, analytics e conversão para posicionar seu site no Google e atrair demanda qualificada.",
-    "intro": "SEO e marketing digital reúnem as estratégias para aparecer no Google, nas respostas de IA e transformar visitas em clientes. Aqui você encontra guias práticos de SEO técnico, GEO, conteúdo, analytics e conversão, com checklists e fontes oficiais.",
-    "sobre": [
-      "SEO e marketing digital mudam de regra com frequência: surgem novos formatos de busca, atualizações do Google e mudanças na forma como as pessoas pesquisam. Por isso, os conteúdos desta categoria partem de documentação oficial e de dados recentes antes de recomendar uma ação.",
-      "Os guias desta página ajudam a entender o que o Google valoriza, como medir resultados e como aplicar essa base em sites de empresas e projetos próprios. Cada texto explica o raciocínio por trás da recomendação, com limites claros e sem promessas de primeira posição."
-    ],
-    "topicos": [
-      "Como o Google descobre, rastreia e cita páginas em resultados tradicionais e com IA",
-      "SEO técnico, estrutura de conteúdo e escolhas de arquitetura que facilitam a indexação",
-      "Métricas de busca, analytics e formas de avaliar o retorno do trabalho",
-      "Uso responsável de conteúdo e dados, sem técnicas enganosas"
-    ],
-    "links": [
-      {
-        "label": "SEO para IA: como aparecer no ChatGPT e no Google AI Mode",
-        "href": "/blog/como-aparecer-no-chatgpt/"
-      },
-      {
-        "label": "Search Console: cliques e CTR de IA generativa",
-        "href": "/blog/search-console-cliques-ctr-ia-generativa/"
-      }
-    ]
-  },
-  {
     "slug": "links-redes-sociais",
     "nome": "Links e Redes Sociais",
     "seoTitle": "Links e Redes Sociais: WhatsApp, bio e QR Code — Treezy",
@@ -171,27 +144,27 @@
   },
   {
     "slug": "marketing-digital",
-    "nome": "Marketing Digital e Mídia Paga",
-    "seoTitle": "Marketing Digital e Mídia Paga: guias para empresas — Treezy",
+    "nome": "Marketing Digital",
+    "seoTitle": "Marketing Digital: guias para empresas — Treezy",
     "imagem": "/img/blog/marketing-digital/capa.webp",
     "imagemAlt": "Equipe de marketing de uma pequena empresa reunida ao redor de uma mesa enquanto uma gestora apresenta gráficos abstratos de campanhas em uma tela grande, em um escritório iluminado por luz natural",
-    "descricao": "Guias de marketing digital e mídia paga para empresas: Google Ads, Meta Ads, tráfego pago, orçamento, criativos, mensuração e conversão de leads.",
-    "intro": "Marketing digital e mídia paga reúnem as estratégias para gerar demanda, atrair clientes e vender mais com anúncios no Google, Instagram e Facebook. Aqui você encontra guias práticos para planejar o investimento, evitar desperdício de verba e medir o retorno.",
+    "descricao": "Guias de marketing digital para empresas: SEO, conteúdo, Google Ads, Meta Ads, tráfego pago, mensuração e conversão de leads.",
+    "intro": "Marketing digital reúne as estratégias para sua empresa ser encontrada, construir autoridade e vender mais. Aqui você encontra guias práticos de SEO, conteúdo, GEO/AEO, Google Ads, Meta Ads, mensuração e conversão de leads, com fontes oficiais e foco em decisões de negócio.",
     "sobre": [
-      "Anunciar sem uma página preparada, sem atendimento rápido e sem medição costuma transformar verba em cliques que não viram clientes. Os conteúdos desta categoria explicam o que cada plataforma faz, quais regras definem o custo e como conectar anúncio, site, CRM e atendimento.",
-      "Os guias partem de documentação oficial do Google e da Meta, com exemplos matemáticos claros e limites explícitos. Não prometemos resultado: mostramos como decidir, o que medir e quando faz sentido testar, pausar ou redirecionar o investimento."
+      "Marketing digital combina presença orgânica (site, SEO e conteúdo) com mídia paga (Google Ads e Meta Ads). Sem uma página preparada, atendimento rápido e medição, o investimento vira custo sem retorno claro.",
+      "Os guias partem de documentação oficial do Google e da Meta, com explicações práticas e limites explícitos. Não prometemos resultado: mostramos como decidir, o que medir e quando faz sentido testar, ajustar ou redirecionar o investimento."
     ],
     "topicos": [
+      "SEO técnico, conteúdo, GEO/AEO e presença no Google e nas respostas de IA",
       "Google Ads para empresas: leilão, orçamento, palavras-chave e conversões",
       "Meta Ads: como funcionam os anúncios no Instagram e Facebook e o que define o custo",
-      "Como calcular verba, evitar cliques desperdiçados e comparar canais",
-      "O papel da página de destino, do atendimento e do CRM para transformar cliques em vendas"
+      "Como calcular verba, evitar desperdícios e conectar anúncio, página, atendimento e CRM"
     ],
     "resumoItens": [
-      "Marketing digital combina presença orgânica (site, SEO e conteúdo) com mídia paga (Google Ads e Meta Ads) para atrair e converter clientes.",
-      "Google Ads captura quem já está pesquisando; Meta Ads desperta interesse no Instagram e no Facebook. Os dois funcionam por leilão.",
-      "O orçamento depende do leilão, da oferta e da página. Planeje o caixa pelo limite que a empresa consegue sustentar.",
-      "Sem página preparada, atendimento rápido e medição, o investimento em anúncios vira custo sem retorno claro."
+      "Marketing digital combina presença orgânica (site, SEO, conteúdo e GEO/AEO) com mídia paga (Google Ads e Meta Ads).",
+      "SEO e conteúdo constroem autoridade e presença ao longo do tempo; Google Ads captura demanda de busca e Meta Ads cria demanda no Instagram e Facebook.",
+      "O orçamento de anúncios depende do leilão, da oferta e da página. Planeje o caixa pelo limite que a empresa consegue sustentar.",
+      "Sem página preparada, atendimento rápido e medição, o investimento em marketing vira custo sem retorno claro."
     ],
     "secoes": [
       {
@@ -202,9 +175,9 @@
         ]
       },
       {
-        "titulo": "Google Ads, Meta Ads e outras frentes: qual escolher?",
+        "titulo": "SEO, Google Ads e Meta Ads: qual escolher?",
         "paragrafos": [
-          "Google Ads aparece para quem já pesquisa por uma solução, com foco em intenção de busca. Meta Ads aparece no Instagram e no Facebook para interromper a navegação e despertar interesse. Os dois funcionam por leilão: não basta pagar mais, é preciso ter anúncio relevante e uma página que corresponda à promessa."
+          "SEO trabalha a presença orgânica no Google e em respostas de IA, construindo autoridade ao longo do tempo. Google Ads aparece para quem já pesquisa por uma solução, com foco em intenção de busca. Meta Ads aparece no Instagram e no Facebook para interromper a navegação e despertar interesse. Os anúncios funcionam por leilão: não basta pagar mais, é preciso ter anúncio relevante e uma página que corresponda à promessa."
         ],
         "tabela": {
           "cabecalho": ["Canal", "Melhor para", "Como funciona", "O que medir"],
@@ -219,6 +192,13 @@
           "Meta Ads: cria demanda e alcança públicos por interesse e comportamento. Funciona melhor com oferta visual, criativos claros e acompanhamento dos contatos.",
           "SEO e conteúdo: constroem presença orgânica, autoridade e espaço em respostas de IA. Levam mais tempo e ajudam a reduzir a dependência de anúncios.",
           "Site e landing page: são a base de todos os canais. Sem uma página clara, rápida e voltada ao contato, o clique não vira oportunidade."
+        ]
+      },
+      {
+        "titulo": "Como aparecer no Google e nas respostas de IA",
+        "paragrafos": [
+          "Aparecer no Google depende de três bases: páginas indexadas, conteúdo que responde à intenção de quem pesquisa e sinais de autoridade e confiança. Um site com páginas específicas por serviço, títulos claros, links internos, dados estruturados e fontes oficiais tem mais chance de ranquear e de ser entendido por buscadores e assistentes de IA.",
+          "Para empresas locais, o Perfil da Empresa no Google (antigo Google Meu Negócio) completa a presença no Maps e na busca local. Para aparecer em respostas de IA como ChatGPT, Gemini e AI Overviews, o conteúdo precisa ser fácil de extrair: respostas diretas, subtítulos em forma de pergunta, dados com fonte e data, autoria identificada e atualização quando o fato muda."
         ]
       },
       {
@@ -282,12 +262,24 @@
       {
         "pergunta": "Quanto tempo leva para ver resultados com anúncios?",
         "resposta": "Depende do canal, da concorrência, da oferta, da página e do tempo necessário para reunir dados. Desconfie de prazos garantidos. Acompanhe custo por lead, custo por cliente e taxa de fechamento para decidir quando ajustar, pausar ou ampliar uma campanha."
+      },
+      {
+        "pergunta": "Como aparecer no Google e no ChatGPT?",
+        "resposta": "O caminho começa por indexação, conteúdo útil e páginas estruturadas para perguntas reais. SEO técnico, conteúdo, links internos, fontes oficiais, autoria e presença externa da marca ajudam tanto no Google quanto nas respostas de IA. Não existe cadastro pago que garanta recomendação automática."
       }
     ],
     "links": [
       {
         "label": "Google Ads para empresas: como funciona e quanto custa",
         "href": "/blog/google-ads-para-empresas/"
+      },
+      {
+        "label": "SEO para IA: como aparecer no ChatGPT e no Google AI Mode",
+        "href": "/blog/como-aparecer-no-chatgpt/"
+      },
+      {
+        "label": "Search Console: cliques e CTR de IA generativa",
+        "href": "/blog/search-console-cliques-ctr-ia-generativa/"
       },
       {
         "label": "Criação de sites",

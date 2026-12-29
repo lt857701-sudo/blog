@@ -4,5 +4,7 @@
   { "source": "/en/blog", "destination": "/blog/", "statusCode": 301 },
   { "source": "/en/blog/", "destination": "/blog/", "statusCode": 301 },
   { "source": "/en/blog/feed", "destination": "/rss.xml", "statusCode": 301 },
-  { "source": "/en/blog/feed/", "destination": "/rss.xml", "statusCode": 301 }
+  { "source": "/en/blog/feed/", "destination": "/rss.xml", "statusCode": 301 },
+  { "source": "/blog/seo-marketing-digital", "destination": "/blog/marketing-digital/", "statusCode": 301 },
+  { "source": "/blog/seo-marketing-digital/", "destination": "/blog/marketing-digital/", "statusCode": 301 }
 ]

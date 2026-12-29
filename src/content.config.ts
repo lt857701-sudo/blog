@@ -2,7 +2,6 @@ import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
 const categoriaBlogEnum = z.enum([
-  'seo-marketing-digital',
   'links-redes-sociais',
   'tecnologia-desenvolvimento',
   'produtividade-digital',

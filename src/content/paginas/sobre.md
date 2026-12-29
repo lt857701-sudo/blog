@@ -10,8 +10,7 @@ O **Treezy** é um blog editorial independente sobre SEO, marketing digital, int
 
 ## Temas que cobrimos
 
-- **SEO e Marketing Digital**: SEO técnico, conteúdo, tráfego orgânico, analytics e conversão.
-- **Marketing Digital e Mídia Paga**: Google Ads, Meta Ads, tráfego pago, orçamento, criativos, mensuração e conversão de leads.
+- **Marketing Digital**: SEO técnico, conteúdo, tráfego orgânico, GEO/AEO, Google Ads, Meta Ads, tráfego pago, orçamento, criativos, mensuração e conversão de leads.
 - **Links e Redes Sociais**: parâmetros UTM, [link na bio](/blog/link-na-bio-instagram/), QR Code, WhatsApp e rastreamento de links.
 - **Tecnologia e Desenvolvimento**: desenvolvimento web, hospedagem, DNS, segurança, Core Web Vitals, APIs e infraestrutura.
 - **Produtividade Digital**: organização, automação pessoal, senhas seguras, gestão de acessos e fluxos digitais.

@@ -24,8 +24,7 @@
 
 ## Categorias
 
-- [SEO e Marketing Digital](https://treezy.com.br/blog/seo-marketing-digital/): SEO técnico, SEO para IA, GEO/AEO, conteúdo, analytics e conversão.
-- [Marketing Digital e Mídia Paga](https://treezy.com.br/blog/marketing-digital/): guias para empresas sobre Google Ads, Meta Ads, tráfego pago, orçamento, criativos, mensuração e conversão de leads.
+- [Marketing Digital](https://treezy.com.br/blog/marketing-digital/): SEO técnico, conteúdo, GEO/AEO, Google Ads, Meta Ads, tráfego pago, orçamento, criativos, mensuração e conversão de leads.
 - [Links e Redes Sociais](https://treezy.com.br/blog/links-redes-sociais/): link do WhatsApp com mensagem, link na bio do Instagram, parâmetros UTM, QR Code e redes sociais.
 - [Tecnologia e Desenvolvimento](https://treezy.com.br/blog/tecnologia-desenvolvimento/): web, criação de sites com IA, performance e imagens WebP.
 - [Produtividade Digital](https://treezy.com.br/blog/produtividade-digital/): automação com IA em empresas, n8n, processos repetitivos, integrações e produtividade.
