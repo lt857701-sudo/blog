@@ -1736,6 +1736,13 @@ textarea {
   align-items: start;
 }
 
+.featured-main {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  min-width: 0;
+}
+
 .featured-secondary {
   display: grid;
   gap: 16px;
