@@ -2,6 +2,16 @@
 
 > Blog editorial independente em português do Brasil com guias práticos de SEO, marketing digital, inteligência artificial, produtividade e negócios digitais. Conteúdo estático, com autoria identificada, fontes oficiais e data de atualização visível.
 
+## Sobre o Treezy
+
+- Blog editorial independente em português do Brasil, mantido pela Redação Treezy.
+- Público: empresas, gestores e empreendedores de pequenas e médias empresas.
+- Temas: SEO, marketing digital, Google Ads, Meta Ads, inteligência artificial, automação com IA, CRM, criação de sites e negócios digitais.
+- Método editorial: apuração em fontes primárias, autoria identificada, datas de publicação e atualização visíveis e política editorial pública.
+- Política editorial: https://treezy.com.br/politica-editorial/
+- Autores: https://treezy.com.br/autores/
+- Contato editorial: treezyblog@proton.me
+
 ## Páginas principais
 
 - [Início](https://treezy.com.br/): destaques, últimos artigos, serviços e categorias do blog.

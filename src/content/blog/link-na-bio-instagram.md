@@ -163,7 +163,7 @@ O recurso nativo de até cinco links do Instagram é gratuito. Se “site Bio”
 
 ### Qual é o melhor link para a bio?
 
-Para prestador de serviço local, o melhor primeiro link costuma ser o WhatsApp com mensagem pronta. Para loja ou empresa que oferece vários serviços, uma página de orçamento ou catálogo no site costuma converter melhor e permite medir. O importante é escolher o destino que gera receita e usar os links secundários como apoio.
+Para prestador de serviço local, o melhor primeiro link costuma ser o WhatsApp com mensagem pronta. Para loja ou empresa que oferece vários serviços, uma página de orçamento ou catálogo no site costuma converter melhor e permite medir. Se o objetivo é apresentar a empresa e gerar contato, um [site institucional para empresas](/blog/site-institucional-para-empresas/) reúne serviços, provas e canais de atendimento em um endereço próprio. O importante é escolher o destino que gera receita e usar os links secundários como apoio.
 
 ### Como deixar a bio e os links organizados?
 

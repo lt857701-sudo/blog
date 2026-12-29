@@ -168,7 +168,7 @@ A Central de Ajuda diz que você pode definir uma categoria principal e mais nov
 
 ### Como aparecer nas primeiras posições do Google Maps?
 
-O Google diz que o resultado local combina relevância, distância e destaque. Complete a ficha com informações verdadeiras, escolha categorias específicas, colete avaliações de clientes reais, responda a elas, mantenha fotos atualizadas e tenha um site coerente. O Google afirma que não vende posição no ranking local e que a distância de onde o usuário está faz parte do resultado.
+O Google diz que o resultado local combina relevância, distância e destaque. Complete a ficha com informações verdadeiras, escolha categorias específicas, colete avaliações de clientes reais, responda a elas, mantenha fotos atualizadas e tenha um [site institucional](/blog/site-institucional-para-empresas/) coerente. O Google afirma que não vende posição no ranking local e que a distância de onde o usuário está faz parte do resultado. Para disputar buscas de serviço que não dependem da localização, veja [como aparecer no topo do Google](/blog/como-aparecer-no-topo-do-google/).
 
 ### Quanto tempo leva para o perfil aparecer no Google?
 

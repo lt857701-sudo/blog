@@ -5,6 +5,17 @@ const siteOrigin = site.url.replace(/\/+$/, '');
 const organizationId = `${siteOrigin}/#organization`;
 const websiteId = `${siteOrigin}/#website`;
 const blogId = `${siteOrigin}/blog/#blog`;
+const organizationTopics = [
+  'SEO',
+  'Marketing digital',
+  'Google Ads',
+  'Meta Ads',
+  'Inteligência artificial',
+  'Automação com IA',
+  'CRM',
+  'Criação de sites',
+  'LGPD',
+];
 
 export function buildCanonicalUrl(pathname: string, siteUrl = site.url): string {
   const base = siteUrl.replace(/\/+$/, '');
@@ -36,6 +47,7 @@ export function buildOrganizationJsonLd(params?: { services?: Array<{ name: stri
     description: site.descricao,
     publishingPrinciples: buildCanonicalUrl('/politica-editorial/'),
     sameAs: [site.redesSociais.instagram, site.redesSociais.facebook],
+    knowsAbout: organizationTopics,
     ...(params?.services && params.services.length > 0
       ? {
           hasOfferCatalog: {
@@ -218,6 +230,10 @@ export function buildProfilePageJsonLd(params: {
 
   if (type === 'Person') {
     mainEntity.jobTitle = params.jobTitle;
+  }
+
+  if (type === 'Organization') {
+    mainEntity.knowsAbout = organizationTopics;
   }
 
   return {

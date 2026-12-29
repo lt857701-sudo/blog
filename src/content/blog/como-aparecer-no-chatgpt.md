@@ -6,7 +6,7 @@ categoria: "marketing-digital"
 tags: ["seo", "geo", "aeo", "chatgpt", "inteligencia-artificial", "marketing-digital"]
 autor: "redacao-treezy"
 dataPublicacao: 2026-12-15
-dataAtualizacao: 2026-12-17
+dataAtualizacao: 2026-12-29
 imagem: "/img/blog/como-aparecer-no-chatgpt/capa.webp"
 imagemAlt: "Mulher de camisa azul-clara digitando em um notebook sobre mesa de madeira, com caderno, café e celular ao lado, em escritório iluminado por luz natural"
 destaque: true
@@ -81,6 +81,30 @@ Há dois erros opostos a evitar. O primeiro é bloquear todos os robôs “de IA
 6. **Trabalhe a presença fora do site.** Avaliações reais, participação em comunidades, aparições em veículos e conteúdo em vídeo ajudam a IA a confirmar o que sua página afirma. Comprar menções ou inflar avaliações é risco de reputação e de política, além de produzir um sinal frágil.
 7. **Entregue HTML legível.** O conteúdo principal deve estar no HTML que o servidor entrega. Ele não deve depender de um script que só renderiza depois de várias requisições. Use títulos hierárquicos, listas, tabelas e textos alternativos reais.
 8. **Atualize quando o assunto muda.** Trocas de preço, regra de plataforma ou mudança de documentação merecem revisão com registro da data. Mudar apenas o ano no título não é atualização.
+
+## Por que sua empresa ainda aparece pouco nas respostas de IA?
+
+Na maioria dos casos, o gargalo está em indexação, intenção de busca, ranking, consenso externo ou no índice que alimenta o assistente. Um arquivo especial para IA não resolve essas etapas. Antes de publicar mais conteúdo, vale identificar qual delas está travando a sua marca.
+
+| O que aparece no diagnóstico | Causa provável | Primeiro passo |
+| --- | --- | --- |
+| A página nova ainda não aparece na Inspeção de URL | Ainda não foi rastreada ou indexada | Solicitar indexação, enviar o sitemap e criar links internos para ela |
+| Há impressões na busca comum, mas nenhuma no relatório de IA | Página fora das primeiras posições ou trecho difícil de citar | Reforçar a resposta direta, os H2 em forma de pergunta e as fontes |
+| O relatório de IA mostra só páginas de curiosidade | O conteúdo não cobre a pergunta de quem contrata | Criar páginas para as dúvidas reais de decisão do cliente |
+| O Google mostra a marca, mas o Bing não tem URLs indexadas | O Copilot fica sem base e o ChatGPT com busca perde uma de suas fontes | Trabalhar o Bing Webmaster Tools, o sitemap e o IndexNow |
+| A marca é citada, mas não recomendada | Falta consenso de terceiros | Investir em presença real, cases e relacionamento, sem comprar menções |
+
+O relatório de IA generativa do Search Console mostra apenas o que o Google já exibiu. Se as impressões se concentram em uma página que atrai curioso e não em quem contrata, o problema é de intenção e posicionamento, não de quantidade de texto. Para entender o que o relatório mede, veja [o que mudou no Search Console com cliques e CTR de IA generativa](/blog/search-console-cliques-ctr-ia-generativa/).
+
+Cinco perguntas para um diagnóstico rápido:
+
+- A página está indexada e liberada para aparecer com trecho?
+- Ela responde à pergunta principal nos primeiros parágrafos, em um bloco que faz sentido fora do site?
+- Ela já aparece entre os primeiros resultados do Google para o tema?
+- Existe alguma menção real à marca fora do site, em uma fonte que o cliente também lê?
+- O Bing indexou o site e as páginas prioritárias?
+
+Se a resposta for “não” em mais de uma pergunta, corrija primeiro a base de busca. Publicar mais artigos sem resolver indexação, intenção e autoridade multiplica o esforço sem aumentar a chance de citação. O caminho para melhorar a base está em [como aparecer no topo do Google](/blog/como-aparecer-no-topo-do-google/).
 
 ## Como medir SEO para IA sem se enganar
 
