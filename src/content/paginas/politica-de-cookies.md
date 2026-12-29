@@ -2,7 +2,7 @@
 titulo: "Política de cookies"
 seoTitle: "Política de cookies — Treezy"
 resumo: "Entenda quais cookies e armazenamento local o Treezy usa, para que servem (consentimento, análise e publicidade) e como gerenciar suas preferências."
-dataAtualizacao: 2026-12-15
+dataAtualizacao: 2026-12-29
 noindex: false
 ---
 
@@ -22,7 +22,7 @@ Cookies são pequenos arquivos gravados pelo navegador quando você visita um si
 
 - O site usa o **Google Consent Mode v2**: por padrão, armazenamento para análise e publicidade fica **negado**.
 - O **Google Analytics 4** só é carregado quando você autoriza a categoria "Análise e desempenho".
-- O **Google AdSense**, quando configurado, carrega o script de forma controlada, mas os espaços publicitários só são solicitados depois que você autoriza a categoria "Publicidade".
+- O **Google AdSense**, quando configurado, só carrega o script e solicita os espaços publicitários depois que você autoriza a categoria "Publicidade".
 - Sua escolha fica salva apenas neste navegador, na chave `treezy_privacy_consent_v3`, e pode ser alterada a qualquer momento na central abaixo.
 
 ## Chaves e cookies de terceiros

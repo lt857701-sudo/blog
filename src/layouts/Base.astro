@@ -10,10 +10,6 @@ export interface Props extends SeoProps {
 }
 
 const { activeNav = '', ...seoProps } = Astro.props;
-const adsenseClient = (import.meta.env.PUBLIC_ADSENSE_CLIENT || '').trim();
-const adsenseEnabled = /^ca-pub-\d{16}$/.test(adsenseClient);
-const googleFontsHref =
-  'https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap';
 ---
 
 <!doctype html>
@@ -24,20 +20,8 @@ const googleFontsHref =
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title="Treezy — RSS" href="/rss.xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link id="google-fonts-css" rel="preload" as="style" href={googleFontsHref} />
-    <script is:inline>
-      (function () {
-        var preload = document.getElementById('google-fonts-css');
-        if (!preload) return;
-        var link = document.createElement('link');
-        link.rel = 'stylesheet';
-        link.href = preload.getAttribute('href') || '';
-        document.head.appendChild(link);
-      })();
-    </script>
-    <noscript><link href={googleFontsHref} rel="stylesheet" /></noscript>
+    <link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />
     <SEO {...seoProps} />
     <noscript><style>.site-loader{display:none !important}</style></noscript>
 
@@ -71,14 +55,6 @@ const googleFontsHref =
         }
       };
     </script>
-    {adsenseEnabled && (
-      <script
-        is:inline
-        async
-        src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`}
-        crossorigin="anonymous"
-      ></script>
-    )}
   </head>
   <body>
     <div id="site-loader" class="site-loader" role="status" aria-live="polite">

@@ -2,7 +2,7 @@
 titulo: "Política de privacidade"
 seoTitle: "Política de privacidade — Treezy"
 resumo: "Como o blog Treezy trata dados de navegação e cookies opcionais (LGPD), com consentimento para análise e publicidade e canal para exercer seus direitos."
-dataAtualizacao: 2026-12-17
+dataAtualizacao: 2026-12-29
 noindex: false
 ---
 
@@ -29,12 +29,14 @@ Se canais de atendimento por e-mail forem utilizados, o envio é sempre voluntá
 
 Como em qualquer site, a infraestrutura de hospedagem e entrega de conteúdo (CDN) processa temporariamente metadados técnicos necessários para entregar as páginas e proteger o serviço contra ataques, como endereço IP, data e hora da requisição, navegador utilizado e página solicitada. Esses registros seguem as políticas de segurança do provedor de hospedagem.
 
+As fontes tipográficas do Treezy são hospedadas no próprio domínio (`/fonts`), em formato woff2. O carregamento das páginas não faz requisição ao Google Fonts nem a outros servidores de fontes.
+
 ## 4. Cookies, consentimento, medição e publicidade
 
 O Treezy usa armazenamento local no navegador para registrar a sua escolha de consentimento. O site adota o **Google Consent Mode v2**: por padrão, armazenamento para análise e publicidade fica negado até você decidir.
 
 - **Google Analytics 4** (medição de audiência): o script só é carregado se você autorizar a categoria "Análise e desempenho".
-- **Google AdSense** (publicidade): quando configurado, os anúncios só são solicitados depois que você autoriza a categoria "Publicidade". O Google pode tratar dados conforme as políticas próprias do fornecedor.
+- **Google AdSense** (publicidade): quando configurado, o script do AdSense só é carregado e os anúncios só são solicitados depois que você autoriza a categoria "Publicidade". O Google pode tratar dados conforme as políticas próprias do fornecedor.
 
 Você pode revisar ou alterar suas preferências a qualquer momento na [Política de cookies](/politica-de-cookies/#preferencias).
 

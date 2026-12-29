@@ -117,6 +117,24 @@ const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT || '';
         }
       }
 
+      if (adsAllowed && !document.getElementById('treezy-adsense-script')) {
+        var ads = document.createElement('script');
+        ads.id = 'treezy-adsense-script';
+        ads.async = true;
+        ads.src =
+          'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' +
+          encodeURIComponent(adsenseClient);
+        ads.crossOrigin = 'anonymous';
+        ads.onload = function () {
+          if (typeof window.treezyPushAds === 'function') {
+            try {
+              window.treezyPushAds();
+            } catch (e) {}
+          }
+        };
+        document.head.appendChild(ads);
+      }
+
       if (adsAllowed && typeof window.treezyPushAds === 'function') {
         try {
           window.treezyPushAds();
