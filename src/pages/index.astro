@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import CardArtigo from '../components/CardArtigo.astro';
 import CardServico from '../components/CardServico.astro';
+import CardAtualizacoes from '../components/CardAtualizacoes.astro';
 import OfertasSidebar from '../components/OfertasSidebar.astro';
 import SobreTreezyCard from '../components/SobreTreezyCard.astro';
 import categoriasBlog from '../data/categorias-blog.json';
@@ -188,10 +189,10 @@ const activeCategories = categoriasBlog.filter((cat) => (categoryCounts.get(cat.
               featured={true}
             />
             {latestUpdate && (
-              <CardArtigo
-                entry={latestUpdate}
+              <CardAtualizacoes
+                latest={latestUpdate}
+                total={atualizacoes.length}
                 autorNome={autorMap.get(latestUpdate.data.autor)}
-                horizontal={true}
               />
             )}
           </div>
@@ -201,7 +202,6 @@ const activeCategories = categoriasBlog.filter((cat) => (categoryCounts.get(cat.
                 entry={item}
                 autorNome={autorMap.get(item.data.autor)}
                 horizontal={true}
-                compact={true}
               />
             ))}
           </div>

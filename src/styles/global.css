@@ -851,6 +851,21 @@ a.kicker:hover {
   border-radius: 10px;
 }
 
+.update-card__latest--article {
+  gap: 10px;
+}
+
+.update-card__latest--article .card {
+  padding: 0 !important;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.update-card__latest--article .card:hover {
+  background: transparent;
+}
+
 .update-card__latest .h-label {
   margin: 0;
   font-size: 0.6875rem;
@@ -879,6 +894,7 @@ a.kicker:hover {
 
 .update-card__cta {
   width: 100%;
+  margin-top: auto;
   justify-content: center;
 }
 
@@ -1731,25 +1747,33 @@ textarea {
 /* Destaques */
 .featured-grid {
   display: grid;
-  grid-template-columns: 1.25fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 24px;
-  align-items: start;
+  align-items: stretch;
 }
 
 .featured-main {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 16px;
-  align-content: start;
   min-width: 0;
+}
+
+.featured-main > .sidebar-about--updates {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
 }
 
 .featured-secondary {
   display: grid;
+  grid-auto-rows: 1fr;
   gap: 16px;
-  align-content: start;
+  align-content: stretch;
+  height: 100%;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1159px) {
   .featured-grid {
     grid-template-columns: 1fr;
   }
