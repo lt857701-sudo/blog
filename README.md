@@ -33,7 +33,7 @@ npm run preview          # Preview local do build estático (porta 3000)
 - `PUBLIC_ADSENSE_CLIENT`: `ca-pub-XXXXXXXXXXXXXXXX` (ativa meta, script, `/ads.txt` e espaços de anúncio).
 - `PUBLIC_ADSENSE_SLOT_ARTIGO` e `PUBLIC_ADSENSE_SLOT_LISTAGEM`: IDs numéricos dos blocos de anúncio.
 
-Detalhes em `.env.example` e `docs/GUIA-DE-DEPLOY.md`.
+Detalhes em `docs/GUIA-DE-DEPLOY.md`.
 
 ## Documentação adicional
 

@@ -123,7 +123,7 @@ Todas as meta descriptions foram reescritas com a palavra-chave principal, propo
 - **`Base.astro`**: carrega `adsbygoogle.js` com `async` e `crossorigin="anonymous"` quando o cliente é válido; define Consent Mode v2 com `ad_storage`, `ad_user_data`, `ad_personalization` e `analytics_storage` como `denied` por padrão; `ads_data_redaction` e `url_passthrough` ativos; função `treezyPushAds` só preenche blocos pendentes.
 - **`CookieBanner.astro` e `politica-de-cookies.astro`**: gravam a escolha em `treezy_privacy_consent_v3`, atualizam `gtag('consent','update', ...)`, carregam o GA4 somente após consentimento de análise e só habilitam os anúncios (`html.ads-enabled`) após consentimento de publicidade.
 - **`AdSlot.astro`**: renderiza `<ins class="adsbygoogle">` apenas quando cliente e slot numérico são válidos; usado no fim dos artigos (`PUBLIC_ADSENSE_SLOT_ARTIGO`) e nas listagens (`PUBLIC_ADSENSE_SLOT_LISTAGEM`). Sem IDs reais, nenhum espaço vazio aparece.
-- **Documentação**: variáveis e passo a passo em `.env.example` e `docs/GUIA-DE-DEPLOY.md`.
+- **Documentação**: variáveis e passo a passo em `docs/GUIA-DE-DEPLOY.md`.
 
 ## 7. Verificação executada
 
