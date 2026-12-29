@@ -44,6 +44,10 @@
     ],
     "links": [
       {
+        "label": "Site institucional para empresas",
+        "href": "/blog/site-institucional-para-empresas/"
+      },
+      {
         "label": "Criar site com IA",
         "href": "/blog/criar-site-com-ia/"
       },
@@ -102,6 +106,14 @@
     ],
     "links": [
       {
+        "label": "Atendimento com IA: IA de vendas 24h",
+        "href": "/blog/atendimento-com-ia/"
+      },
+      {
+        "label": "Inteligência artificial para empresas",
+        "href": "/blog/inteligencia-artificial-para-empresas/"
+      },
+      {
         "label": "Agente de IA para WhatsApp",
         "href": "/blog/agente-de-ia-no-whatsapp/"
       },
@@ -131,6 +143,10 @@
       {
         "label": "CRM com IA para pequenas empresas",
         "href": "/blog/crm-para-pequenas-empresas/"
+      },
+      {
+        "label": "CRM com IA e WhatsApp",
+        "href": "/blog/crm-com-ia-whatsapp/"
       },
       {
         "label": "Quanto custa um site profissional",
@@ -272,6 +288,14 @@
       {
         "label": "Google Ads para empresas: como funciona e quanto custa",
         "href": "/blog/google-ads-para-empresas/"
+      },
+      {
+        "label": "Meta Ads para empresas: anunciar no Instagram e Facebook",
+        "href": "/blog/meta-ads-para-empresas/"
+      },
+      {
+        "label": "Como aparecer no topo do Google",
+        "href": "/blog/como-aparecer-no-topo-do-google/"
       },
       {
         "label": "SEO para IA: como aparecer no ChatGPT e no Google AI Mode",

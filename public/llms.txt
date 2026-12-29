@@ -26,13 +26,18 @@
 
 - [Marketing Digital](https://treezy.com.br/blog/marketing-digital/): SEO técnico, conteúdo, GEO/AEO, Google Ads, Meta Ads, tráfego pago, orçamento, criativos, mensuração e conversão de leads.
 - [Links e Redes Sociais](https://treezy.com.br/blog/links-redes-sociais/): link do WhatsApp com mensagem, link na bio do Instagram, parâmetros UTM, QR Code e redes sociais.
-- [Tecnologia e Desenvolvimento](https://treezy.com.br/blog/tecnologia-desenvolvimento/): web, criação de sites com IA, performance e imagens WebP.
+- [Tecnologia e Desenvolvimento](https://treezy.com.br/blog/tecnologia-desenvolvimento/): web, site institucional, criação de sites com IA, performance e imagens WebP.
 - [Produtividade Digital](https://treezy.com.br/blog/produtividade-digital/): automação com IA em empresas, n8n, processos repetitivos, integrações e produtividade.
-- [Inteligência Artificial](https://treezy.com.br/blog/inteligencia-artificial/): agentes de IA para WhatsApp, custos, automação, supervisão humana e privacidade.
-- [Negócios Digitais](https://treezy.com.br/blog/negocios-digitais/): CRM com IA para pequenas empresas, Google Meu Negócio, custos de site, vendas, operação e sistemas.
+- [Inteligência Artificial](https://treezy.com.br/blog/inteligencia-artificial/): agentes de IA para WhatsApp, atendimento com IA, IA de vendas 24h, inteligência artificial para empresas, custos, supervisão humana e privacidade.
+- [Negócios Digitais](https://treezy.com.br/blog/negocios-digitais/): CRM com IA para pequenas empresas, CRM com IA e WhatsApp, Google Meu Negócio, custos de site, vendas, operação e sistemas.
 
 ## Artigos publicados
 
+- [Site institucional para empresas: o que deve ter e como contratar sem retrabalho](https://treezy.com.br/blog/site-institucional-para-empresas/): páginas essenciais, conteúdo de confiança, WhatsApp e formulário, SEO técnico, acessibilidade, LGPD, prazos e checklist para comparar propostas.
+- [Inteligência artificial para empresas: por onde começar (guia para PMEs)](https://treezy.com.br/blog/inteligencia-artificial-para-empresas/): casos de uso com retorno, limites da IA, custos, LGPD, governança e roteiro de piloto.
+- [Atendimento com IA: como ter uma IA de vendas 24h e não perder cliente por demora](https://treezy.com.br/blog/atendimento-com-ia/): tempo de resposta, custos no WhatsApp oficial, implantação em 7 passos, LGPD e indicadores.
+- [Como aparecer no topo do Google: guia prático para empresas](https://treezy.com.br/blog/como-aparecer-no-topo-do-google/): rastreamento, indexação, palavras-chave, estrutura de página, conteúdo útil, GEO/AEO e como medir no Search Console.
+- [CRM com IA e WhatsApp: como usar para vender mais sem perder lead](https://treezy.com.br/blog/crm-com-ia-whatsapp/): integração oficial, custos por mensagem, usos de IA no funil, LGPD e implantação em etapas.
 - [SEO para IA: como aparecer no ChatGPT, Gemini e Google AI Mode em 2027](https://treezy.com.br/blog/como-aparecer-no-chatgpt/): o que o Google exige, como funcionam os rastreadores e como medir cliques, CTR, citações e presença em IA sem se enganar.
 - [Agente de IA para WhatsApp: quanto custa, como funciona e vale a pena em 2027](https://treezy.com.br/blog/agente-de-ia-no-whatsapp/): tarifas oficiais da Meta, custo de IA, plataforma, implantação, exemplos de conta e critérios para decidir.
 - [Criar site com IA em 2027: vale a pena, quanto custa e quando contratar um profissional](https://treezy.com.br/blog/criar-site-com-ia/): caminhos, preços públicos, limites da IA, checklist de aceite e quando contratar um profissional.
@@ -45,6 +50,7 @@
 - [Link na bio do Instagram em 2027: onde fica, como colocar e quantos links dá para usar](https://treezy.com.br/blog/link-na-bio-instagram/): até cinco links nativos no app, como adicionar, reordenar, definir o principal, usar o Meta One e medir cliques com UTM.
 - [Search Console passa a mostrar cliques e CTR de IA generativa: o que mudou em dezembro de 2026](https://treezy.com.br/blog/search-console-cliques-ctr-ia-generativa/): mudanças do Google em 1º/12/2026 nos relatórios de IA generativa, grupos de consultas, propriedades de plataformas e grupos de propriedades, com o que fazer agora.
 - [Google Ads para empresas: como funciona, quanto custa e quando vale a pena](https://treezy.com.br/blog/google-ads-para-empresas/): leilão, orçamento diário e mensal, palavras-chave negativas, acompanhamento de conversões e critérios para decidir se vale a pena anunciar.
+- [Meta Ads para empresas: como anunciar no Instagram e Facebook sem desperdiçar verba](https://treezy.com.br/blog/meta-ads-para-empresas/): leilão da Meta, orçamento diário e vitalício, limites de gasto, campanhas, público, criativos, página de destino e mensuração de leads.
 
 ## Privacidade e cookies
 
