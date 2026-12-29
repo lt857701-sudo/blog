@@ -177,11 +177,14 @@ const activeCategories = categoriasBlog.filter((cat) => (categoryCounts.get(cat.
         </div>
 
         <div class="featured-grid">
-          <CardArtigo
-            entry={mainFeatured}
-            autorNome={autorMap.get(mainFeatured.data.autor)}
-            featured={true}
-          />
+          <div class="featured-main">
+            <CardArtigo
+              entry={mainFeatured}
+              autorNome={autorMap.get(mainFeatured.data.autor)}
+              featured={true}
+            />
+            <CardAtualizacoes latest={latestUpdate} total={atualizacoes.length} />
+          </div>
           <div class="featured-secondary">
             {secondaryFeatured.map((item) => (
               <CardArtigo
@@ -191,7 +194,6 @@ const activeCategories = categoriasBlog.filter((cat) => (categoryCounts.get(cat.
                 compact={true}
               />
             ))}
-            <CardAtualizacoes latest={latestUpdate} total={atualizacoes.length} />
           </div>
         </div>
       </div>
