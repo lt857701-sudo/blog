@@ -110,7 +110,7 @@ O [Google recomenda](https://developers.google.com/search/docs/fundamentals/seo-
 - As imagens devem ser leves, ter dimensões definidas e texto alternativo descritivo.
 - Sitemap, `robots.txt` e dados estruturados devem descrever o que realmente está visível na página.
 
-Desempenho também entra na conta. O [Core Web Vitals](https://web.dev/articles/vitals) acompanha três pontos: LCP (velocidade de carregamento do maior elemento), INP (resposta a interações) e CLS (estabilidade visual). Um site bonito que trava no celular perde visita e posição. Para se aprofundar, veja [como aparecer no topo do Google](/blog/como-aparecer-no-topo-do-google/).
+Desempenho também entra na conta. O [Core Web Vitals](https://web.dev/articles/vitals) acompanha três pontos: LCP (velocidade de carregamento do maior elemento), INP (resposta a interações) e CLS (estabilidade visual). Um site bonito que trava no celular perde visita e posição. Para se aprofundar, veja [como aparecer no topo do Google](/blog/como-aparecer-no-topo-do-google/). Para disputar respostas de assistentes como ChatGPT e Google AI Mode, o caminho está em [SEO para IA: como aparecer no ChatGPT](/blog/como-aparecer-no-chatgpt/).
 
 ## Acessibilidade e LGPD
 
